@@ -97,11 +97,12 @@ rep("      var name = document.getElementById('c-name').value.trim(), due = docu
 rep("members:[{name:S.me, part:'기획 총괄',", "members:[{name:S.me, part:'',")
 
 # ── 링크로 들어오기: 빈 이름, 같은 이름 막기 ──
-rep('<input class="field" id="j-name" value="이수아"><p class="err" id="j-err" hidden>이름을 적어 주세요.</p>',
+rep('<input class="field" id="j-name" placeholder="예: 이수아" value="\' + (S.scen && S.scen.id===\'H\' ? \'\' : \'이수아\') + \'"><p class="err" id="j-err" hidden>이름을 적어 주세요.</p>',
     '<input class="field" id="j-name" placeholder="예: 이수아" value="\' + esc(S.me) + \'"><p class="err" id="j-err" hidden>이름을 적어 주세요.</p>')
 rep("""      if (nm !== '이수아'){ var mk = team('mkt'), mm = mk.members.filter(function(x){ return x.name===nm; })[0], su = mk.members.filter(function(x){ return x.name==='이수아'; })[0];
+        if (mm && S.scen && (S.scen.id==='B' || S.scen.id==='H')){ var je = document.getElementById('j-err'); je.textContent = '같은 이름의 팀원이 이미 있어요. 성을 붙이거나 다른 이름으로 적어 주세요.'; je.hidden = false; return; }
         if (mm) S.me = nm;
-        else if (S.scen && S.scen.id==='B' && su){ su.name = nm; S.me = nm; }
+        else if (S.scen && (S.scen.id==='B' || S.scen.id==='H') && su){ su.name = nm; S.me = nm; }
         else { S.me = nm; mk.members.push({name:nm, part:'', cells:mk.stages.map(function(s){ return s.due < TODAY ? {s:'pre'} : {s:'todo'}; })}); } }""",
     """      if (['김민수','한도윤','정예린'].indexOf(nm) >= 0){ var je = document.getElementById('j-err'); je.textContent = '같은 이름의 팀원이 이미 있어요. 성을 붙이거나 다른 이름으로 적어 주세요.'; je.hidden = false; return; }
       S.me = nm; appJoin(nm);""")

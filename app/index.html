@@ -337,7 +337,9 @@ var SCEN = [
   {id:'F', me:'김민수', title:'팀장 김민수, 제출 전에 최종본 확인과 기여 기록을 본다', why:'“누가 언제 뭘 했는지 기록이 자동으로 남았으면” (P4-60a)', start:['home'],
     steps:[['home','‘마케팅원론 기획서’를 누르세요'],['team','아래 ‘결과물 모아보기’를 누르세요'],['files','최종본 확인 현황을 보고 ‘기여 기록 보기’'],['contrib','‘한눈에 보기’로 차트를 열어 보세요'],['cchart','막대를 눌러 값을 보고 ‘동료평가용으로 정리하기’']]},
   {id:'G', me:'김민수', title:'처음 여는 김민수, 앱 소개를 보고 첫 팀을 만든다', why:'“도구가 문제가 아니라 사람이 안 들어와요” (P4-24a) 처음 몇 초 안에 쓰는 이유를 보여 주기', start:['onboard', {i:0}],
-    steps:[['onboard','‘다음’을 눌러 소개 세 장을 보세요'],['create','마지막 장에서 ‘새 팀 만들기’'],['share','팀을 만들고 링크를 받으면 끝']]}
+    steps:[['onboard','‘다음’을 눌러 소개 세 장을 보세요'],['create','마지막 장에서 ‘새 팀 만들기’'],['share','팀을 만들고 링크를 받으면 끝']]},
+  {id:'H', me:'이수아', title:'처음 여는 팀원, 받은 링크로 팀에 들어가 파트를 맡는다', why:'“가입하고 설치하는 게 귀찮아요” (P5-26a) 처음 들어와서 내 자리를 찾기까지', start:['onboard', {i:0}],
+    steps:[['onboard','소개를 넘기고 마지막 장에서 ‘받은 링크로 들어가기’'],['join','이름을 적고 ‘팀 들어가기’'],['team','‘아직 맡은 파트가 없어요’에서 ‘파트 맡기’'],['stages','남은 파트 ‘4P 분석’을 고르고 ‘저장’'],['team2','내 줄에 파트가 생긴 걸 확인']]}
 ];
 
 /* ───────── 상태 ───────── */
@@ -383,7 +385,8 @@ function reset(scen){
     S.mine.mkt = [{k:'me', text:'내일(11/16 월)이 ‘초안’ 기한이에요.', sub:'올렸거나 늦어질 것 같으면 지금 알려 주세요. 놓치면 기한 6시간 전에 한 번 더 알려 드려요. 11/17까지 소식이 없으면 그때 팀에도 알림이 가요.', when:'오늘 09:00', stage:1}, {k:'ack', text:'이수아님이 내 ‘자료조사’를 확인했어요.', when:'어제 21:15', m:2, i:0}];
   }
   // 시나리오 B: 이수아는 방금 링크로 들어온 사람. 올린 것도, 확인한 것도 없다 (UT F4)
-  if (scen && scen.id === 'B') freshJoiner(team('mkt'), '이수아');
+  if (scen && (scen.id === 'B' || scen.id === 'H')) freshJoiner(team('mkt'), '이수아');
+  if (scen && scen.id === 'H'){ var hm = team('mkt'); hm.members.forEach(function(m){ if (m.name === '이수아') m.part = ''; }); hm.openParts = ['4P 분석']; }
   // 팀 알림 중 예시용 숨김 제거
   S.teamAlerts.mkt = S.teamAlerts.mkt.filter(function(a){ return !a.hidden; });
 }
@@ -1031,6 +1034,9 @@ function finish(){ if (S.scen){ S.step = S.scen.steps.length; S.flags.finished =
 
 /* ───────── 사람 UT 모드 (ut/plan.md 과제 1~3) ───────── */
 var UTT = [
+  {n:0, scen:'H', title:'앱을 처음 열고 팀에 들어가 파트 맡기', who:'팀원 (이름은 참가자가 정함)', start:'00 온보딩', goal:'04에서 팀에 들어가고, 05에서 파트를 골라 저장해 06에 내 파트가 보임', expect:7,
+    say:'조장이 단톡방에 팀 링크를 올려서 이 앱을 처음 깔았어요. 앱을 열어서 그 팀에 들어가고, 내가 맡을 파트를 정해 주세요.',
+    ok:function(){ var t = team('mkt'), m = t && meIn(t); return S.cur.name==='team' && S.cur.p.team==='mkt' && m && !!m.part; }},
   {n:1, scen:'B', title:'팀에 들어가 초안 올리기', who:'팀원 이수아', start:'04 링크로 들어오기', goal:'07에서 확인을 보내고, 08에서 ‘초안’ 칸에 올려 06-b 도착', expect:9,
     say:'조장이 단톡방에 팀 링크를 올렸어요. 팀에 들어가서 다른 팀원들이 어디까지 했는지 보고, 먼저 올린 사람의 것을 봤다고 알려 주세요. 그다음 내가 써 둔 초안을 팀에 올려 주세요.',
     ok:function(){ return S.cur.name==='team' && S.cur.p.posted && S.cur.p.posted.i===1; }},
@@ -1039,7 +1045,10 @@ var UTT = [
     ok:function(){ var m = meIn(team('mkt')); return S.cur.name==='team' && S.cur.p.team==='mkt' && m && m.cells[1].s==='ext'; }},
   {n:3, scen:'free', title:'여러 과제 중 가장 급한 일 찾기', who:'조장 김민수 (팀 3개)', start:'01 홈 · 내 팀 목록', goal:'‘마케팅원론 기획서’의 ‘완성’(11/19) 올리기 화면 08 도착', expect:2,
     say:'과제가 세 개나 겹쳐서 정신이 없어요. 오늘 가장 먼저 해야 할 일이 뭔지 찾아보고, 그 일을 하러 가 보세요.',
-    ok:function(){ return S.cur.name==='upload' && S.cur.p.team==='mkt' && S.flags.upload && S.flags.upload.stage===2; }}
+    ok:function(){ return S.cur.name==='upload' && S.cur.p.team==='mkt' && S.flags.upload && S.flags.upload.stage===2; }},
+  {n:4, scen:'free', title:'기한 지난 팀원 챙기기', who:'조장 김민수 (팀 3개)', start:'01 홈 · 내 팀 목록', goal:'07-c에서 도울 수 있어요, 일정 다시 잡기, 이 단계 넘겨받기 중 하나를 함. 앱 밖으로 연락하겠다는 말은 그대로 기록', expect:4,
+    say:'마케팅원론 기획서 팀에 기한이 지났는데 아무 소식이 없는 팀원이 있대요. 그 팀원이 누구인지 확인하고, 조장으로서 어떻게 할지 정해서 해 보세요.',
+    ok:function(){ var t = team('mkt'), m = t && t.members.filter(function(x){ return x.name==='정예린'; })[0], c = m && m.cells[0]; return !!c && (c.s==='ext' || c.s==='taken' || !!c.helped); }}
 ];
 var UTS = {task:null, key:null, taps:0, t0:0, path:[], done:null, fold:false};
 function utStart(){
@@ -1047,13 +1056,13 @@ function utStart(){
   h += '<div class="sec-h"><h2>과제 (순서대로)</h2></div><div class="sheet">';
   UTT.forEach(function(x){ h += '<button class="line" data-a="uttask" data-n="' + x.n + '"><span class="av" aria-hidden="true">' + x.n + '</span><div class="grow"><div class="t">' + esc(x.title) + '</div><div class="s">' + esc(x.who) + ' · 시작: ' + esc(x.start) + '</div><div class="utsay">“' + esc(x.say) + '”</div></div>' + IC.chev + '</button>'; });
   h += '</div><div class="sec-h"><h2>그 밖의 기능 (과제 뒤 자유 탐색용)</h2></div><div class="sheet">';
-  SCEN.filter(function(sc){ return sc.id!=='B' && sc.id!=='C'; }).forEach(function(sc){ h += '<button class="line" data-a="utscen" data-id="' + sc.id + '">' + av(sc.me, PERSONA_COL[sc.me]) + '<div class="grow"><div class="t">' + esc(sc.title) + '</div></div>' + IC.chev + '</button>'; });
+  SCEN.filter(function(sc){ return sc.id!=='B' && sc.id!=='C' && sc.id!=='H'; }).forEach(function(sc){ h += '<button class="line" data-a="utscen" data-id="' + sc.id + '">' + av(sc.me, PERSONA_COL[sc.me]) + '<div class="grow"><div class="t">' + esc(sc.title) + '</div></div>' + IC.chev + '</button>'; });
   h += '<button class="line" data-a="utfree"><span class="av" aria-hidden="true">+</span><div class="grow"><div class="t">자유롭게 둘러보기</div><div class="s">팀장 김민수의 홈에서 시작해요</div></div>' + IC.chev + '</button></div></div>';
   return h;
 }
 function utBegin(n, key){
-  var x = n ? UTT[n-1] : null; key = key || (x && x.scen);
-  UTS = {task:x || {n:0, title: key==='free' ? '자유롭게 둘러보기' : (SCEN.filter(function(s){ return s.id===key; })[0] || {}).title}, key:key, taps:0, t0:Date.now(), path:[], done:null, fold:UTS.fold};
+  var x = (n != null) ? UTT.filter(function(u){ return u.n === n; })[0] || null : null; key = key || (x && x.scen);
+  UTS = {task:x || {n:null, title: key==='free' ? '자유롭게 둘러보기' : (SCEN.filter(function(s){ return s.id===key; })[0] || {}).title}, key:key, taps:0, t0:Date.now(), path:[], done:null, fold:UTS.fold};
   if (key === 'free'){ reset(null); S.stack = []; S.cur = {name:'home', p:{}}; render(); }
   else startScen(SCEN.filter(function(s){ return s.id===key; })[0]);
 }
@@ -1070,7 +1079,7 @@ function renderUT(){
   h = sidLine() + '<h2>진행자 메뉴</h2>';
   if (!x) h += '<p style="margin:0">왼쪽(휴대폰에서는 위) 화면에서 과제를 골라 주세요. 참가자에게 넘길 때 이 메뉴를 접거나 종이로 가려 주세요.</p>';
   else {
-    h += '<p style="margin:0;font-weight:700">' + (x.n ? '과제 ' + x.n + '. ' : '') + esc(x.title || '') + '</p>';
+    h += '<p style="margin:0;font-weight:700">' + (x.n != null ? '과제 ' + x.n + '. ' : '') + esc(x.title || '') + '</p>';
     if (x.say) h += '<div class="utsay">“' + esc(x.say) + '”</div>';
     if (x.goal) h += '<p class="hint" style="margin:8px 0 0">성공 기준: ' + esc(x.goal) + ' (예상 ' + x.expect + '번)</p>';
     h += '<div class="stat"><span>걸린 시간</span><b id="ut-time">' + mmss(UTS.done ? UTS.done.sec : Math.round((Date.now()-UTS.t0)/1000)) + '</b><span>누른 횟수</span><b>' + UTS.taps + '번</b></div>';
@@ -1092,6 +1101,7 @@ function startScen(sc){
   if (sc.id==='B'){ S.stack = []; S.cur = {name:'join', p:{}}; render(); return; }
   if (sc.id==='E'){ S.stack = []; S.cur = {name:'errlink', p:{}}; render(); return; }
   if (sc.id==='G'){ S.flags.firstRun = true; S.stack = []; S.cur = {name:'onboard', p:{i:0}}; render(); return; }
+  if (sc.id==='H'){ S.stack = []; S.cur = {name:'onboard', p:{i:0}}; render(); return; }
   S.cur = {name:st[0], p:st[1]||{}}; render();
 }
 document.addEventListener('click', function(e){
@@ -1101,9 +1111,9 @@ document.addEventListener('click', function(e){
   if (UT && UTS.task && b.closest('#app')) UTS.taps++;
   switch(a){
     case 'uttask': utBegin(+d.n); break;
-    case 'utscen': utBegin(0, d.id); break;
-    case 'utfree': utBegin(0, 'free'); break;
-    case 'utredo': utBegin(UTS.task ? UTS.task.n : 0, UTS.key); break;
+    case 'utscen': utBegin(null, d.id); break;
+    case 'utfree': utBegin(null, 'free'); break;
+    case 'utredo': utBegin(UTS.task && UTS.task.goal ? UTS.task.n : null, UTS.key); break;
     case 'uthome': UTS.task = null; UTS.key = null; reset(null); S.stack = []; S.cur = {name:'start', p:{}}; render(); break;
     case 'utfold': UTS.fold = !UTS.fold; renderUT(); break;
     case 'scen': startScen(SCEN.filter(function(s){ return s.id===d.id; })[0]); break;
@@ -1324,6 +1334,7 @@ back = function(){
   if (sc.id==='B' && S.cur.name==='team' && S.step >= 2) advance('team2');
   if (sc.id==='D' && S.cur.name==='alerts' && S.step >= 4) finish();
   if (sc.id==='D' && S.cur.name==='team' && S.step >= 4) finish();
+  if (sc.id==='H' && S.cur.name==='team' && S.step >= 4) finish();
   renderGuide();
 };
 // resetTo 이후 시나리오 A: 팀 시작 시 마지막 단계
