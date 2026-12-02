@@ -110,7 +110,7 @@ footer{font-size:13px;color:var(--sub)}
   <header>
     <span class="eyebrow">어디까지 했어? · 사람 UT</span>
     <h1>사람 UT 인터뷰지</h1>
-    <p class="lead">질문 바로 아래 칸에 참가자의 답을 들은 그대로 적어요. 노란 칸은 참가자 앞에서 그대로 읽는 말이고, 회색 칸은 진행하는 사람만 보는 메모예요.</p>
+    <p class="lead">질문 바로 아래 칸에 참가자의 답을 들은 그대로 적습니다. 노란 칸은 참가자 앞에서 그대로 읽는 말이고, 회색 칸은 진행하는 사람만 보는 메모입니다.</p>
     <div class="legend">
       <span><i class="sw"></i>그대로 읽는 말</span>
       <span><i class="sw n"></i>진행자 메모</span>
@@ -121,11 +121,11 @@ footer{font-size:13px;color:var(--sub)}
   <div class="box">
     <h2>물을 때 지킬 것</h2>
     <ul>
-      <li>질문은 "말씀해 주세요"로 끝맺어 참가자가 길게 이야기하게 해요. "있었어요?"처럼 예, 아니요로 끝나게 묻지 않아요.</li>
-      <li>한 번에 하나만 묻고, 답을 다 들은 뒤에 다음 질문으로 넘어가요.</li>
-      <li>답이 짧으면 "그때 이야기를 조금 더 해 주실 수 있어요?", "예를 들면요?" 정도만 덧붙여요.</li>
-      <li>맞다, 틀리다는 반응을 하지 않아요. "네, 알겠어요" 정도로만 받아요.</li>
-      <li>답은 고쳐 쓰지 말고 참가자가 한 말 그대로 적어요.</li>
+      <li>질문은 "말씀해 주십시오"로 끝맺어 참가자가 길게 이야기하게 합니다. "있었습니까?"처럼 예, 아니요로 끝나게 묻지 않습니다.</li>
+      <li>한 번에 하나만 묻고, 답을 다 들은 뒤에 다음 질문으로 넘어갑니다.</li>
+      <li>답이 짧으면 "그때 이야기를 조금 더 해 주시겠습니까?", "예를 들면 어떤 것입니까?" 정도만 덧붙입니다.</li>
+      <li>맞다, 틀리다는 반응을 하지 않습니다. "네, 알겠습니다" 정도로만 받습니다.</li>
+      <li>답은 고쳐 쓰지 말고 참가자가 한 말 그대로 적습니다.</li>
     </ul>
   </div>
 
@@ -141,7 +141,7 @@ footer{font-size:13px;color:var(--sub)}
       <input type="text" id="m-mod" placeholder="진행" aria-label="진행한 사람">
       <input type="text" id="m-rec" placeholder="기록" aria-label="기록한 사람">
     </div>
-    <span class="saved" id="saved">적은 내용은 이 브라우저에 참가자별로 자동 저장돼요.</span>
+    <span class="saved" id="saved">적은 내용은 이 브라우저에 참가자별로 자동 저장됩니다.</span>
   </div>
 
   <nav aria-label="바로가기">
@@ -152,14 +152,14 @@ footer{font-size:13px;color:var(--sub)}
 
   <section id="done" aria-labelledby="h-done">
     <div class="sh"><span class="tag">끝난 뒤</span><h2 id="h-done">기록 옮기기</h2></div>
-    <p class="role">참가자가 가고 나면 빈칸을 채운 뒤 아래 버튼으로 복사해 ut/notes/P1.md~P3.md에 붙여 넣어요. 이 페이지의 저장은 지금 쓰는 브라우저에만 남아서 다른 기기나 팀원에게는 보이지 않아요.</p>
+    <p class="role">참가자가 가고 나면 빈칸을 채운 뒤 아래 버튼으로 복사해 ut/notes/P1.md~P3.md에 붙여 넣습니다. 이 페이지의 저장은 지금 쓰는 브라우저에만 남아서 다른 기기나 팀원에게는 보이지 않습니다.</p>
     <div class="tools">
       <span class="status" id="cstatus" role="status"></span>
       <button type="button" class="btn" id="clear">이 참가자 기록 지우기</button>
       <button type="button" class="btn primary" id="copy">이 참가자 기록 복사</button>
     </div>
     <div class="confirm" id="confirm" hidden>
-      <span>정말 이 참가자의 기록을 모두 지울까요?</span>
+      <span>정말 이 참가자의 기록을 모두 지우시겠습니까?</span>
       <button type="button" class="btn" id="clear-no">취소</button>
       <button type="button" class="btn primary" id="clear-yes">지우기</button>
     </div>
@@ -173,34 +173,34 @@ footer{font-size:13px;color:var(--sub)}
 (function(){
   var RATE = {k:'rate'}, OBS = {k:'obs'};
   var P = function(t, c){ return {t:t, c:c}; };
-  var STUCK = ['하시면서 멈칫하거나 헷갈렸던 순간을 떠올려서 말씀해 주세요.', P('그 순간에 어떤 생각이 드셨는지 말씀해 주세요.', '그런 순간이 있었으면')];
-  var REASON = '그 점수를 주신 이유를 말씀해 주세요.';
+  var STUCK = ['하시면서 멈칫하거나 헷갈렸던 순간을 떠올려서 말씀해 주십시오.', P('그 순간에 어떤 생각이 드셨는지 말씀해 주십시오.', '그런 순간이 있었으면')];
+  var REASON = '그 점수를 주신 이유를 말씀해 주십시오.';
   var S = [
-    {id:'pre', tag:'시작 전', title:'시작 전 질문', say:['시작하기 전에 몇 가지만 여쭤볼게요.'],
-      qs:['이번 학기에 하고 있는 조별과제를 어떤 과목인지까지 말씀해 주세요.','팀원들이 어디까지 했는지 보통 어떻게 확인하시는지, 최근 과제를 떠올려서 말씀해 주세요.','조별과제에서 주로 맡는 역할과, 그 역할을 맡게 되는 과정을 말씀해 주세요.','맡은 부분을 보통 언제쯤, 어떤 식으로 끝내시는지 최근 과제를 예로 들어 말씀해 주세요.']},
+    {id:'pre', tag:'시작 전', title:'시작 전 질문', say:['시작하기 전에 몇 가지만 여쭤보겠습니다.'],
+      qs:['이번 학기에 하고 있는 조별과제를 어떤 과목인지까지 말씀해 주십시오.','팀원들이 어디까지 했는지 보통 어떻게 확인하시는지, 최근 과제를 떠올려서 말씀해 주십시오.','조별과제에서 주로 맡는 역할과, 그 역할을 맡게 되는 과정을 말씀해 주십시오.','맡은 부분을 보통 언제쯤, 어떤 식으로 끝내시는지 최근 과제를 예로 들어 말씀해 주십시오.']},
     {id:'t0', tag:'과제 0', title:'앱을 처음 열고 팀에 들어가 파트 맡기', role:'막 초대받은 팀원 · 시작 화면 00 온보딩',
-      memo:'진행자 화면에서 과제 0을 누르고 기기를 넘겨요.',
-      say:['이번에는 조별과제 팀에 막 초대받은 팀원이 되어 볼게요. 이름은 편하게 정하셔도 돼요.','조장이 단톡방에 팀 링크를 올려서 이 앱을 처음 깔았어요. 앱을 열어서 그 팀에 들어가고, 내가 맡을 파트를 정해 주세요.','다 하셨다고 생각되면 다 했어요 하고 말씀해 주세요.'],
-      qs:[OBS, RATE, REASON,'앱을 처음 열었을 때 나온 소개 화면에서 기억나는 것을 말씀해 주세요.','소개를 보고 이 앱이 무엇을 하는 앱이라고 생각하셨는지 말씀해 주세요.'].concat(STUCK, ['팀에 들어간 다음 처음 본 화면에서 가장 먼저 눈에 들어온 것과, 왜 그게 눈에 들어왔는지 말씀해 주세요.','여기까지 해 보시고, 이 앱을 계속 쓴다면 어떨 것 같은지 말씀해 주세요.', P('어떤 점 때문에 그렇게 느끼셨는지 말씀해 주세요.', '망설이거나 안 쓸 것 같다고 하면')])},
+      memo:'진행자 화면에서 과제 0을 누르고 기기를 넘깁니다.',
+      say:['이번에는 조별과제 팀에 막 초대받은 팀원이 되어 보겠습니다. 이름은 편하게 정하셔도 됩니다.','조장이 단톡방에 팀 링크를 올려서 이 앱을 처음 설치했습니다. 앱을 열어서 그 팀에 들어가고, 내가 맡을 파트를 정해 주십시오.','다 하셨다고 생각되면 "다 했습니다"라고 말씀해 주십시오.'],
+      qs:[OBS, RATE, REASON,'앱을 처음 열었을 때 나온 소개 화면에서 기억나는 것을 말씀해 주십시오.','소개를 보고 이 앱이 무엇을 하는 앱이라고 생각하셨는지 말씀해 주십시오.'].concat(STUCK, ['팀에 들어간 다음 처음 본 화면에서 가장 먼저 눈에 들어온 것과, 왜 그게 눈에 들어왔는지 말씀해 주십시오.','여기까지 해 보시고, 이 앱을 계속 쓴다면 어떨 것 같은지 말씀해 주십시오.', P('어떤 점 때문에 그렇게 느끼셨는지 말씀해 주십시오.', '망설이거나 안 쓸 것 같다고 하면')])},
     {id:'t1', tag:'과제 1', title:'팀에 들어가 초안 올리기', role:'팀원 이수아 · 시작 화면 04 링크로 들어오기',
-      memo:'진행자 화면에서 과제 1을 누르고 기기를 넘겨요.',
-      say:['이번에는 이수아라는 팀원이 되어 볼게요.','조장이 단톡방에 팀 링크를 올렸어요. 팀에 들어가서 다른 팀원들이 어디까지 했는지 보고, 먼저 올린 사람 것을 봤다고 알려 주세요. 그다음 내가 써 둔 초안을 팀에 올려 주세요.','다 하셨다고 생각되면 다 했어요 하고 말씀해 주세요.'],
-      qs:[OBS, RATE, REASON].concat(STUCK, ['다른 팀원 결과물을 봤다고 알릴 때 어떻게 하셨는지 순서대로 말씀해 주세요.','그렇게 하고 나면 상대방에게 무엇이 어떻게 보일 거라고 생각하셨는지 말씀해 주세요.','올리기 전에 지금 상태를 고르는 곳에서 어떤 걸 고르셨는지 말씀해 주세요.','그걸 고르신 이유를 말씀해 주세요.'])},
+      memo:'진행자 화면에서 과제 1을 누르고 기기를 넘깁니다.',
+      say:['이번에는 이수아라는 팀원이 되어 보겠습니다.','조장이 단톡방에 팀 링크를 올렸습니다. 팀에 들어가서 다른 팀원들이 어디까지 했는지 보고, 먼저 올린 사람 것을 봤다고 알려 주십시오. 그다음 내가 써 둔 초안을 팀에 올려 주십시오.','다 하셨다고 생각되면 "다 했습니다"라고 말씀해 주십시오.'],
+      qs:[OBS, RATE, REASON].concat(STUCK, ['다른 팀원 결과물을 봤다고 알릴 때 어떻게 하셨는지 순서대로 말씀해 주십시오.','그렇게 하고 나면 상대방에게 무엇이 어떻게 보일 거라고 생각하셨는지 말씀해 주십시오.','올리기 전에 지금 상태를 고르는 곳에서 어떤 걸 고르셨는지 말씀해 주십시오.','그걸 고르신 이유를 말씀해 주십시오.'])},
     {id:'t2', tag:'과제 2', title:'하루 늦어진다고 알리고 마감 늘리기', role:'팀원 한도윤 · 시작 화면 10-b 알림 · 나에게만',
-      memo:'진행자 화면에서 과제 2를 누르고 기기를 넘겨요.',
-      say:['이번에는 한도윤이라는 팀원이 되어 볼게요.','내일이 내가 맡은 부분 마감인데, 다른 과제 때문에 하루가 더 필요해요. 팀원들한테 따로 말하지 않고 늦어진다는 걸 알리고 마감을 늘려 보세요.','다 하셨다고 생각되면 다 했어요 하고 말씀해 주세요.'],
-      qs:[OBS, RATE, REASON].concat(STUCK, ['마감을 늘리는 버튼을 누르기 전에, 누르면 어떻게 될 거라고 생각하셨는지 말씀해 주세요.','마감을 늘린 걸 팀원들이 어떻게 알게 될 것 같은지 말씀해 주세요.','실제 조별과제에서 이렇게 알린다면 마음이 어떨 것 같은지 말씀해 주세요.'])},
+      memo:'진행자 화면에서 과제 2를 누르고 기기를 넘깁니다.',
+      say:['이번에는 한도윤이라는 팀원이 되어 보겠습니다.','내일이 내가 맡은 부분 마감인데, 다른 과제 때문에 하루가 더 필요합니다. 팀원들에게 따로 말하지 않고 늦어진다는 걸 알리고 마감을 늘려 보십시오.','다 하셨다고 생각되면 "다 했습니다"라고 말씀해 주십시오.'],
+      qs:[OBS, RATE, REASON].concat(STUCK, ['마감을 늘리는 버튼을 누르기 전에, 누르면 어떻게 될 거라고 생각하셨는지 말씀해 주십시오.','마감을 늘린 걸 팀원들이 어떻게 알게 될 것 같은지 말씀해 주십시오.','실제 조별과제에서 이렇게 알린다면 마음이 어떨 것 같은지 말씀해 주십시오.'])},
     {id:'t3', tag:'과제 3', title:'여러 과제 중 가장 급한 일 찾기', role:'조장 김민수 (팀 3개) · 시작 화면 01 홈 · 내 팀 목록',
-      memo:'진행자 화면에서 과제 3을 누르고 기기를 넘겨요.',
-      say:['이번에는 조별과제 세 개를 맡고 있는 조장 김민수가 되어 볼게요.','과제가 세 개나 겹쳐서 정신이 없어요. 오늘 가장 먼저 해야 할 일이 뭔지 찾아보고, 그 일을 하러 가 보세요.','다 하셨다고 생각되면 다 했어요 하고 말씀해 주세요.'],
-      qs:[OBS, RATE, REASON].concat(STUCK, ['가장 먼저 할 일을 어떻게 찾으셨는지 순서대로 말씀해 주세요.','첫 화면에서 가장 먼저 눈에 들어온 것과, 왜 그게 눈에 들어왔는지 말씀해 주세요.','팀 목록을 보면서 더 알고 싶었던 것과, 그걸 왜 알고 싶으셨는지 말씀해 주세요.'])},
+      memo:'진행자 화면에서 과제 3을 누르고 기기를 넘깁니다.',
+      say:['이번에는 조별과제 세 개를 맡고 있는 조장 김민수가 되어 보겠습니다.','과제가 세 개나 겹쳐서 정신이 없습니다. 오늘 가장 먼저 해야 할 일이 뭔지 찾아보고, 그 일을 하러 가 보십시오.','다 하셨다고 생각되면 "다 했습니다"라고 말씀해 주십시오.'],
+      qs:[OBS, RATE, REASON].concat(STUCK, ['가장 먼저 할 일을 어떻게 찾으셨는지 순서대로 말씀해 주십시오.','첫 화면에서 가장 먼저 눈에 들어온 것과, 왜 그게 눈에 들어왔는지 말씀해 주십시오.','팀 목록을 보면서 더 알고 싶었던 것과, 그걸 왜 알고 싶으셨는지 말씀해 주십시오.'])},
     {id:'t4', tag:'과제 4', title:'기한 지난 팀원 챙기기', role:'조장 김민수 (팀 3개) · 시작 화면 01 홈 · 내 팀 목록',
-      memo:'진행자 화면에서 과제 4를 누르고 기기를 넘겨요.',
-      say:['이번에도 조장 김민수예요.','마케팅원론 기획서 팀에 기한이 지났는데 아무 소식이 없는 팀원이 있대요. 그 팀원이 누구인지 확인하고, 조장으로서 어떻게 할지 정해서 해 보세요.','다 하셨다고 생각되면 다 했어요 하고 말씀해 주세요.'],
-      qs:[OBS, RATE, REASON].concat(STUCK, ['늦은 팀원이 누구인지 어떻게 알게 되셨는지 말씀해 주세요.','그 팀원 화면에서 무엇을 하셨는지 말씀해 주세요.','그걸 고르신 이유를 말씀해 주세요.','그렇게 하고 나면 그 팀원은 어떻게 알게 될 것 같은지 말씀해 주세요.','실제 조별과제였다면 이 앱 말고 따로 하셨을 것 같은 일을 말씀해 주세요.'])},
-    {id:'end', tag:'마무리', title:'마무리 질문', say:['마지막으로 몇 가지만 여쭤볼게요.'],
-      qs:['오늘 해 보신 것 중 가장 헷갈렸던 곳과, 왜 헷갈렸는지 말씀해 주세요.','오늘 해 보신 것 중 가장 좋았던 곳과, 어떤 점이 좋았는지 말씀해 주세요.','실제 조별과제에서 이걸 쓰라고 하면 어떻게 하실 것 같은지 말씀해 주세요.', P('어느 부분에서 그만두실 것 같은지 말씀해 주세요.', '안 쓸 것 같다고 하면'), P('어떤 때 열어 보실 것 같은지 말씀해 주세요.', '쓸 것 같다고 하면'),'처음 쓸 때 꼭 있어야 한다고 느낀 기능과 그 이유를 말씀해 주세요.','처음에는 몰라도 괜찮겠다 싶은 기능과 그 이유를 말씀해 주세요.','오늘 이야기 말고 더 하고 싶은 말씀이 있으면 편하게 해 주세요.'],
-      close:'오늘 시간 내 주셔서 고마워요. 말씀해 주신 건 앱을 고치는 데 그대로 쓸게요.'}
+      memo:'진행자 화면에서 과제 4를 누르고 기기를 넘깁니다.',
+      say:['이번에도 조장 김민수입니다.','마케팅원론 기획서 팀에 기한이 지났는데 아무 소식이 없는 팀원이 있다고 합니다. 그 팀원이 누구인지 확인하고, 조장으로서 어떻게 할지 정해서 해 보십시오.','다 하셨다고 생각되면 "다 했습니다"라고 말씀해 주십시오.'],
+      qs:[OBS, RATE, REASON].concat(STUCK, ['늦은 팀원이 누구인지 어떻게 알게 되셨는지 말씀해 주십시오.','그 팀원 화면에서 무엇을 하셨는지 말씀해 주십시오.','그걸 고르신 이유를 말씀해 주십시오.','그렇게 하고 나면 그 팀원은 어떻게 알게 될 것 같은지 말씀해 주십시오.','실제 조별과제였다면 이 앱 말고 따로 하셨을 것 같은 일을 말씀해 주십시오.'])},
+    {id:'end', tag:'마무리', title:'마무리 질문', say:['마지막으로 몇 가지만 여쭤보겠습니다.'],
+      qs:['오늘 해 보신 것 중 가장 헷갈렸던 곳과, 왜 헷갈렸는지 말씀해 주십시오.','오늘 해 보신 것 중 가장 좋았던 곳과, 어떤 점이 좋았는지 말씀해 주십시오.','실제 조별과제에서 이걸 쓰라고 하면 어떻게 하실 것 같은지 말씀해 주십시오.', P('어느 부분에서 그만두실 것 같은지 말씀해 주십시오.', '안 쓸 것 같다고 하면'), P('어떤 때 열어 보실 것 같은지 말씀해 주십시오.', '쓸 것 같다고 하면'),'처음 쓸 때 꼭 있어야 한다고 느낀 기능과 그 이유를 말씀해 주십시오.','처음에는 몰라도 괜찮겠다 싶은 기능과 그 이유를 말씀해 주십시오.','오늘 이야기 말고 더 하고 싶은 말씀이 있으면 편하게 해 주십시오.'],
+      close:'오늘 시간 내 주셔서 감사합니다. 말씀해 주신 내용은 앱을 고치는 데 그대로 쓰겠습니다.'}
   ];
   var RL = ['아주 어렵다','어렵다','보통','쉽다','아주 쉽다'];
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -216,7 +216,7 @@ footer{font-size:13px;color:var(--sub)}
     s.qs.forEach(function(q){
       if (q === OBS){
         var b = s.id;
-        h += '<div class="obs"><h3>관찰 기록 (진행자 메뉴 숫자를 받아 적어요)</h3>' +
+        h += '<div class="obs"><h3>관찰 기록 (진행자 메뉴 숫자를 받아 적습니다)</h3>' +
           '<div class="row"><span>결과</span><div class="seg">' + ['성공','도움받아 성공','실패'].map(function(v, i){ return '<label><input type="radio" name="' + b + '-res" id="' + b + '-res-' + i + '" value="' + v + '"><span>' + v + '</span></label>'; }).join('') + '</div></div>' +
           '<div class="row"><span>걸린 시간</span><input type="text" id="' + b + '-time" placeholder="예: 2분 10초"><span>누른 횟수</span><input type="text" id="' + b + '-taps" placeholder="예: 9번"></div>' +
           '<label class="row" for="' + b + '-stuck" style="flex-direction:column;align-items:stretch"><span>막힌 곳 (화면 번호, 무엇에서) · 표정, 망설임</span><textarea class="ans" id="' + b + '-stuck" placeholder="예: 08에서 ‘지금 상태’ 앞에서 10초 정도 멈춤"></textarea></label></div>';
@@ -225,13 +225,13 @@ footer{font-size:13px;color:var(--sub)}
       n++;
       if (q === RATE){
         var rn = s.id + '-rate';
-        h += '<div class="q"><div class="qh"><span class="no">' + n + '</span><div class="qt" id="' + rn + '-l">“방금 과제는 얼마나 쉬웠어요? 1은 아주 어렵다, 5는 아주 쉽다예요.”</div></div>' +
+        h += '<div class="q"><div class="qh"><span class="no">' + n + '</span><div class="qt" id="' + rn + '-l">“방금 과제는 얼마나 쉬웠습니까? 1은 아주 어렵다, 5는 아주 쉽다입니다.”</div></div>' +
           '<div class="rate" role="radiogroup" aria-labelledby="' + rn + '-l">' + [1,2,3,4,5].map(function(v){ return '<label><input type="radio" name="' + rn + '" id="' + rn + '-' + v + '" value="' + v + '"><span><b>' + v + '</b><small>' + RL[v-1] + '</small></span></label>'; }).join('') + '</div></div>';
         return;
       }
       var o = typeof q === 'string' ? {t:q} : q, id = 'a-' + s.id + '-' + n;
       h += '<div class="q' + (o.c ? ' sub' : '') + '"><div class="qh"><span class="no">' + n + '</span><label class="qt" for="' + id + '">' + (o.c ? '<span class="if">(' + esc(o.c) + ')</span>' : '') + '<span>“' + esc(o.t) + '”</span></label></div>' +
-        '<textarea class="ans" id="' + id + '" data-q="' + esc(o.t) + '" placeholder="참가자가 한 말을 그대로 적어요"></textarea></div>';
+        '<textarea class="ans" id="' + id + '" data-q="' + esc(o.t) + '" placeholder="참가자가 한 말을 그대로 적습니다"></textarea></div>';
     });
     if (s.close) h += '<p class="close">“' + esc(s.close) + '”</p>';
     h += '</section>';
@@ -253,14 +253,14 @@ footer{font-size:13px;color:var(--sub)}
   }
   var savedEl = document.getElementById('saved'), timer;
   function save(){
-    try { localStorage.setItem(KEY + pid(), JSON.stringify(collect())); savedEl.textContent = pid() + ' 기록을 이 브라우저에 저장했어요.'; }
-    catch(e){ savedEl.textContent = '이 브라우저에서는 자동 저장이 안 돼요. 끝나면 꼭 ‘기록 복사’로 옮겨 주세요.'; }
+    try { localStorage.setItem(KEY + pid(), JSON.stringify(collect())); savedEl.textContent = pid() + ' 기록을 이 브라우저에 저장했습니다.'; }
+    catch(e){ savedEl.textContent = '이 브라우저에서는 자동 저장이 되지 않습니다. 끝나면 꼭 ‘기록 복사’로 옮겨 주십시오.'; }
   }
   function load(){
     var d = {};
     try { d = JSON.parse(localStorage.getItem(KEY + pid()) || '{}') || {}; } catch(e){ d = {}; }
     apply(d);
-    savedEl.textContent = pid() + ' 기록을 적는 중이에요. 이 브라우저에 자동 저장돼요.';
+    savedEl.textContent = pid() + ' 기록을 적는 중입니다. 이 브라우저에 자동 저장됩니다.';
   }
   document.addEventListener('input', function(e){
     if (e.target.name === 'pid') return;
@@ -289,9 +289,9 @@ footer{font-size:13px;color:var(--sub)}
   document.getElementById('copy').addEventListener('click', function(){
     var text = md();
     box.value = text;
-    function fallback(){ box.hidden = false; box.focus(); box.select(); st.textContent = '아래 칸의 글이 선택됐어요. 복사해서 붙여 넣어 주세요.'; }
+    function fallback(){ box.hidden = false; box.focus(); box.select(); st.textContent = '아래 칸의 글이 선택되었습니다. 복사해서 붙여 넣어 주십시오.'; }
     try {
-      navigator.clipboard.writeText(text).then(function(){ box.hidden = true; st.textContent = pid() + ' 기록을 복사했어요. ut/notes/' + pid() + '.md에 붙여 넣어 주세요.'; }, fallback);
+      navigator.clipboard.writeText(text).then(function(){ box.hidden = true; st.textContent = pid() + ' 기록을 복사했습니다. ut/notes/' + pid() + '.md에 붙여 넣어 주십시오.'; }, fallback);
     } catch(e){ fallback(); }
   });
   var cf = document.getElementById('confirm');
@@ -299,7 +299,7 @@ footer{font-size:13px;color:var(--sub)}
   document.getElementById('clear-no').addEventListener('click', function(){ cf.hidden = true; });
   document.getElementById('clear-yes').addEventListener('click', function(){
     apply({}); try { localStorage.removeItem(KEY + pid()); } catch(e){}
-    cf.hidden = true; box.hidden = true; st.textContent = pid() + ' 기록을 지웠어요.';
+    cf.hidden = true; box.hidden = true; st.textContent = pid() + ' 기록을 지웠습니다.';
   });
 
   load();
