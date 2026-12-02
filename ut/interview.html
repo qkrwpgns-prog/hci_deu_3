@@ -3,38 +3,56 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
 <style>
-/* 레이아웃: 한 줄 세로 읽기 문서. 진행자가 위에서 아래로 읽어 내려가고, 읽을 말은 노란 말풍선, 진행자 메모는 회색 */
+/* 레이아웃: 한 줄 세로 기록 문서. 질문(노란 칸에 읽을 말) 바로 아래 답 적는 칸, 과제마다 쉬움 점수와 관찰 기록 */
 :root{
-  --bg:#FFFFFF; --pill:#F2F2F3; --line:#E6E6E8; --ink:#1A1A1C; --sub:#6B6B70;
-  --say:#FBF3C4; --say-ink:#5E5129; --black:#111113; --on-black:#FFFFFF; --cond:#9A4AA3;
+  --bg:#FFFFFF; --pill:#F2F2F3; --line:#E3E3E6; --ink:#1A1A1C; --sub:#66666C;
+  --say:#FBF3C4; --say-ink:#5E5129; --black:#111113; --on-black:#FFFFFF; --cond:#8E3F97; --field:#FAFAFB; --ok:#2F7D4A;
   --f:'Noto Sans KR',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#151517; --pill:#232326; --line:#2E2E32; --ink:#ECECEE; --sub:#A3A3A9;
-  --say:#3A3420; --say-ink:#F1E3A8; --black:#ECECEE; --on-black:#151517; --cond:#D59BDC; color-scheme:dark}}
+  --bg:#151517; --pill:#232326; --line:#34343A; --ink:#ECECEE; --sub:#A3A3A9;
+  --say:#3A3420; --say-ink:#F1E3A8; --black:#ECECEE; --on-black:#151517; --cond:#D59BDC; --field:#1C1C1F; --ok:#7CC793; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#151517; --pill:#232326; --line:#2E2E32; --ink:#ECECEE; --sub:#A3A3A9;
-  --say:#3A3420; --say-ink:#F1E3A8; --black:#ECECEE; --on-black:#151517; --cond:#D59BDC; color-scheme:dark}
+  --bg:#151517; --pill:#232326; --line:#34343A; --ink:#ECECEE; --sub:#A3A3A9;
+  --say:#3A3420; --say-ink:#F1E3A8; --black:#ECECEE; --on-black:#151517; --cond:#D59BDC; --field:#1C1C1F; --ok:#7CC793; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
-.wrap{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--black);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:36px}
 header{display:flex;flex-direction:column;gap:12px}
 .eyebrow{font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--sub)}
 h1{margin:0;font-size:30px;font-weight:800;line-height:1.3;text-wrap:balance}
 .lead{margin:0;color:var(--sub)}
-.rules{background:var(--pill);border-radius:16px;padding:18px 20px}
-.rules h2{margin:0 0 8px;font-size:15px;font-weight:800}
-.rules ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:15px}
+.box{background:var(--pill);border-radius:16px;padding:18px 20px}
+.box h2{margin:0 0 8px;font-size:15px;font-weight:800}
+.box ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:15px}
 .legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--sub)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .sw{width:14px;height:14px;border-radius:4px;background:var(--say)}
-.sw.n{background:var(--pill)}
+.sw.n{background:var(--pill);border:1px solid var(--line)}
+
+/* 참가자 막대 */
+.who{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.who .lbl{font-size:14px;font-weight:700}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;margin:0}
+.seg span{display:inline-flex;align-items:center;justify-content:center;min-width:52px;min-height:40px;padding:0 14px;border-radius:999px;background:var(--pill);font-size:14px;font-weight:600;cursor:pointer}
+.seg input:checked + span{background:var(--black);color:var(--on-black)}
+.seg input:focus-visible + span{outline:2px solid var(--black);outline-offset:2px}
+.who .meta{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 220px;min-width:0}
+.who .meta input{flex:1 1 120px;min-width:0;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--field);padding:0 12px;font-size:14px}
+.saved{font-size:12px;color:var(--sub);width:100%}
+
 nav{display:flex;flex-wrap:wrap;gap:6px}
 nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:var(--pill);color:var(--ink);text-decoration:none;font-size:14px;font-weight:500}
 nav a:hover{background:var(--line)}
-nav a:focus-visible,.q label:focus-within{outline:2px solid var(--black);outline-offset:2px}
-section{display:flex;flex-direction:column;gap:14px;scroll-margin-top:16px}
+
+#sheet{display:flex;flex-direction:column;gap:56px}
+section{display:flex;flex-direction:column;gap:16px;scroll-margin-top:96px}
 .sh{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--black);padding-bottom:10px}
 .tag{flex:none;display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:var(--black);color:var(--on-black);font-size:13px;font-weight:700}
 .sh h2{margin:0;font-size:20px;font-weight:800;line-height:1.35;text-wrap:balance}
@@ -42,89 +60,151 @@ section{display:flex;flex-direction:column;gap:14px;scroll-margin-top:16px}
 .say{background:var(--say);color:var(--say-ink);border-radius:14px;padding:14px 16px;margin:0;display:flex;flex-direction:column;gap:8px}
 .say p{margin:0}
 .memo{margin:0;font-size:14px;color:var(--sub);background:var(--pill);border-radius:10px;padding:10px 14px}
-.after{margin:6px 0 0;font-size:13px;font-weight:700;color:var(--sub);letter-spacing:.02em}
-ol.qs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.q{border-top:1px solid var(--line)}
-.q:first-child{border-top:none}
-.q label{display:grid;grid-template-columns:28px 22px minmax(0,1fr);gap:10px;align-items:start;padding:12px 4px;cursor:pointer;border-radius:8px}
-.q .no{font-size:13px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums;padding-top:2px}
-.q input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--black)}
-.q .txt{display:flex;flex-direction:column;gap:2px}
-.q .if{font-size:12px;font-weight:700;color:var(--cond)}
-.q.sub label{padding-left:24px}
-.q input:checked ~ .txt{color:var(--sub);text-decoration:line-through;text-decoration-color:var(--line)}
-.close{background:var(--pill);border-radius:16px;padding:18px 20px;font-weight:500}
-.tools{display:flex;justify-content:flex-end}
-.tools button{font:inherit;font-size:14px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.tools button:focus-visible{outline:2px solid var(--black);outline-offset:2px}
+.after{margin:4px 0 0;font-size:13px;font-weight:800;color:var(--sub);letter-spacing:.02em}
+
+/* 질문과 답 */
+.q{display:flex;flex-direction:column;gap:8px;padding-top:4px}
+.q.sub{padding-left:22px;border-left:3px solid var(--line);margin-left:6px}
+.qh{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:start}
+.no{font-size:13px;font-weight:800;color:var(--sub);font-variant-numeric:tabular-nums;padding-top:2px}
+.qt{display:flex;flex-direction:column;gap:2px;font-weight:500}
+.if{font-size:12px;font-weight:700;color:var(--cond)}
+.probe{font-size:13px;color:var(--sub)}
+.ans{width:100%;min-height:96px;resize:vertical;border:1px solid var(--line);border-radius:12px;background:var(--field);padding:12px 14px;font-size:15px;line-height:1.6}
+.ans::placeholder{color:var(--sub);opacity:.8}
+.ans:focus{outline:none;border-color:var(--black)}
+.q.sub .ans{min-height:72px}
+
+/* 쉬움 점수 */
+.rate{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.rate label{position:relative}
+.rate input{position:absolute;opacity:0;inset:0;margin:0}
+.rate span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;border-radius:12px;background:var(--pill);cursor:pointer;text-align:center;padding:6px 4px}
+.rate b{font-size:20px;font-weight:800;line-height:1}
+.rate small{font-size:11px;color:var(--sub);line-height:1.3}
+.rate input:checked + span{background:var(--black);color:var(--on-black)}
+.rate input:checked + span small{color:var(--on-black);opacity:.75}
+.rate input:focus-visible + span{outline:2px solid var(--black);outline-offset:2px}
+.scale{display:flex;justify-content:space-between;font-size:12px;color:var(--sub)}
+
+/* 관찰 기록 */
+.obs{border:1px dashed var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.obs h3{margin:0;font-size:14px;font-weight:800}
+.obs .row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.obs .row > span{font-size:13px;color:var(--sub);min-width:64px}
+.obs input[type=text]{height:40px;border:1px solid var(--line);border-radius:10px;background:var(--field);padding:0 12px;font-size:14px;width:140px;max-width:100%}
+.obs .ans{min-height:64px}
+
+.close{background:var(--pill);border-radius:16px;padding:18px 20px;font-weight:500;margin:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-items:center}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:14px;font-weight:600;cursor:pointer}
+.btn.primary{background:var(--black);color:var(--on-black);border-color:var(--black)}
+.status{font-size:13px;color:var(--ok);font-weight:600}
+.confirm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+#copybox{width:100%;min-height:200px;font-family:ui-monospace,Menlo,monospace;font-size:12px}
 footer{font-size:13px;color:var(--sub)}
-@media (max-width:480px){h1{font-size:25px}.sh h2{font-size:18px}}
+@media (max-width:480px){h1{font-size:25px}.sh h2{font-size:18px}.rate small{display:none}.rate span{min-height:52px}}
 </style>
 
 <div class="wrap">
   <header>
     <span class="eyebrow">어디까지 했어? · 사람 UT</span>
     <h1>사람 UT 인터뷰지</h1>
-    <p class="lead">과제와 질문을 진행 순서대로 정리했어요. 노란 칸은 진행하는 사람이 참가자 앞에서 그대로 읽는 말이고, 회색 칸은 진행하는 사람만 보는 메모라 읽지 않아요.</p>
+    <p class="lead">질문 바로 아래 칸에 참가자의 답을 들은 그대로 적어요. 노란 칸은 참가자 앞에서 그대로 읽는 말이고, 회색 칸은 진행하는 사람만 보는 메모예요.</p>
     <div class="legend">
       <span><i class="sw"></i>그대로 읽는 말</span>
       <span><i class="sw n"></i>진행자 메모</span>
-      <span style="color:var(--cond);font-weight:700">(있으면)</span><span>앞의 답에 맞을 때만 묻는 질문</span>
+      <span><b style="color:var(--cond)">(조건)</b> 앞의 답에 맞을 때만 묻는 꼬리 질문</span>
     </div>
   </header>
 
-  <div class="rules">
-    <h2>읽을 때 지킬 것</h2>
+  <div class="box">
+    <h2>물을 때 지킬 것</h2>
     <ul>
+      <li>질문은 "말씀해 주세요"로 끝맺어 참가자가 길게 이야기하게 해요. "있었어요?"처럼 예, 아니요로 끝나게 묻지 않아요.</li>
       <li>한 번에 하나만 묻고, 답을 다 들은 뒤에 다음 질문으로 넘어가요.</li>
-      <li>답이 짧으면 "조금 더 말씀해 주실 수 있어요?"만 덧붙여요.</li>
-      <li>참가자의 답에 맞다, 틀리다는 반응을 하지 않아요. "네, 알겠어요" 정도로만 받아요.</li>
-      <li>표시가 없는 질문은 꼭 묻고, (있으면)처럼 괄호 조건이 붙은 질문은 앞의 답에 맞을 때만 물어요.</li>
-      <li>물어본 질문은 왼쪽 칸에 체크해 두면 빠뜨리지 않아요. 체크는 이 화면에만 보이고 저장되지 않아요.</li>
+      <li>답이 짧으면 "그때 이야기를 조금 더 해 주실 수 있어요?", "예를 들면요?" 정도만 덧붙여요.</li>
+      <li>맞다, 틀리다는 반응을 하지 않아요. "네, 알겠어요" 정도로만 받아요.</li>
+      <li>답은 고쳐 쓰지 말고 참가자가 한 말 그대로 적어요.</li>
     </ul>
   </div>
 
+  <div class="who" role="group" aria-label="참가자">
+    <span class="lbl">참가자</span>
+    <div class="seg" id="pseg">
+      <label><input type="radio" name="pid" value="P1" checked><span>P1</span></label>
+      <label><input type="radio" name="pid" value="P2"><span>P2</span></label>
+      <label><input type="radio" name="pid" value="P3"><span>P3</span></label>
+    </div>
+    <div class="meta">
+      <input type="text" id="m-date" placeholder="날짜" aria-label="날짜">
+      <input type="text" id="m-mod" placeholder="진행" aria-label="진행한 사람">
+      <input type="text" id="m-rec" placeholder="기록" aria-label="기록한 사람">
+    </div>
+    <span class="saved" id="saved">적은 내용은 이 브라우저에 참가자별로 자동 저장돼요.</span>
+  </div>
+
   <nav aria-label="바로가기">
-    <a href="#pre">시작 전</a><a href="#t0">과제 0</a><a href="#t1">과제 1</a><a href="#t2">과제 2</a><a href="#t3">과제 3</a><a href="#t4">과제 4</a><a href="#end">마무리</a>
+    <a href="#pre">시작 전</a><a href="#t0">과제 0</a><a href="#t1">과제 1</a><a href="#t2">과제 2</a><a href="#t3">과제 3</a><a href="#t4">과제 4</a><a href="#end">마무리</a><a href="#done">기록 옮기기</a>
   </nav>
 
   <div id="sheet"></div>
 
-  <div class="tools"><button type="button" id="clear">체크 모두 지우기</button></div>
-  <footer>원본: ut/interview.md · 진행 순서와 대본 전체는 ut/guide.md</footer>
+  <section id="done" aria-labelledby="h-done">
+    <div class="sh"><span class="tag">끝난 뒤</span><h2 id="h-done">기록 옮기기</h2></div>
+    <p class="role">참가자가 가고 나면 빈칸을 채운 뒤 아래 버튼으로 복사해 ut/notes/P1.md~P3.md에 붙여 넣어요. 이 페이지의 저장은 지금 쓰는 브라우저에만 남아서 다른 기기나 팀원에게는 보이지 않아요.</p>
+    <div class="tools">
+      <span class="status" id="cstatus" role="status"></span>
+      <button type="button" class="btn" id="clear">이 참가자 기록 지우기</button>
+      <button type="button" class="btn primary" id="copy">이 참가자 기록 복사</button>
+    </div>
+    <div class="confirm" id="confirm" hidden>
+      <span>정말 이 참가자의 기록을 모두 지울까요?</span>
+      <button type="button" class="btn" id="clear-no">취소</button>
+      <button type="button" class="btn primary" id="clear-yes">지우기</button>
+    </div>
+    <textarea id="copybox" class="ans" readonly hidden aria-label="복사할 기록"></textarea>
+  </section>
+
+  <footer>원본 질문: ut/interview.md · 진행 순서와 대본 전체는 ut/guide.md</footer>
 </div>
 
 <script>
 (function(){
-  var C = function(t){ return {t:t, c:true}; };
+  var RATE = {k:'rate'}, OBS = {k:'obs'};
+  var P = function(t, c){ return {t:t, c:c}; };
+  var STUCK = ['하시면서 멈칫하거나 헷갈렸던 순간을 떠올려서 말씀해 주세요.', P('그 순간에 어떤 생각이 드셨는지 말씀해 주세요.', '그런 순간이 있었으면')];
+  var REASON = '그 점수를 주신 이유를 말씀해 주세요.';
   var S = [
     {id:'pre', tag:'시작 전', title:'시작 전 질문', say:['시작하기 전에 몇 가지만 여쭤볼게요.'],
-      qs:['이번 학기에 조별과제를 몇 개 하고 계세요?','팀원들이 어디까지 했는지는 보통 어떻게 확인하세요?','조별과제에서는 주로 어떤 역할을 맡으세요?','맡은 부분은 보통 언제쯤 끝내세요?']},
+      qs:['이번 학기에 하고 있는 조별과제를 어떤 과목인지까지 말씀해 주세요.','팀원들이 어디까지 했는지 보통 어떻게 확인하시는지, 최근 과제를 떠올려서 말씀해 주세요.','조별과제에서 주로 맡는 역할과, 그 역할을 맡게 되는 과정을 말씀해 주세요.','맡은 부분을 보통 언제쯤, 어떤 식으로 끝내시는지 최근 과제를 예로 들어 말씀해 주세요.']},
     {id:'t0', tag:'과제 0', title:'앱을 처음 열고 팀에 들어가 파트 맡기', role:'막 초대받은 팀원 · 시작 화면 00 온보딩',
       memo:'진행자 화면에서 과제 0을 누르고 기기를 넘겨요.',
       say:['이번에는 조별과제 팀에 막 초대받은 팀원이 되어 볼게요. 이름은 편하게 정하셔도 돼요.','조장이 단톡방에 팀 링크를 올려서 이 앱을 처음 깔았어요. 앱을 열어서 그 팀에 들어가고, 내가 맡을 파트를 정해 주세요.','다 하셨다고 생각되면 다 했어요 하고 말씀해 주세요.'],
-      qs:['방금 과제는 얼마나 쉬웠어요? 1은 아주 어렵다, 5는 아주 쉽다예요.','그 점수를 주신 이유가 뭐예요?','앱을 처음 열었을 때 나온 소개 화면에서 기억나는 게 있어요?','소개를 보고 이 앱이 뭘 하는 앱이라고 생각하셨어요?','팀에 들어가기까지 멈췄던 곳이 있었어요?',{t:'그때 무슨 생각이 드셨어요?', c:'있으면'},'팀에 들어간 다음 처음 본 화면에서 가장 먼저 눈에 들어온 게 뭐였어요?','여기까지 해 보시고, 이 앱을 계속 써 볼 마음이 드세요?',{t:'어떤 점 때문에 그러세요?', c:'아니라고 하면'}]},
+      qs:[OBS, RATE, REASON,'앱을 처음 열었을 때 나온 소개 화면에서 기억나는 것을 말씀해 주세요.','소개를 보고 이 앱이 무엇을 하는 앱이라고 생각하셨는지 말씀해 주세요.'].concat(STUCK, ['팀에 들어간 다음 처음 본 화면에서 가장 먼저 눈에 들어온 것과, 왜 그게 눈에 들어왔는지 말씀해 주세요.','여기까지 해 보시고, 이 앱을 계속 쓴다면 어떨 것 같은지 말씀해 주세요.', P('어떤 점 때문에 그렇게 느끼셨는지 말씀해 주세요.', '망설이거나 안 쓸 것 같다고 하면')])},
     {id:'t1', tag:'과제 1', title:'팀에 들어가 초안 올리기', role:'팀원 이수아 · 시작 화면 04 링크로 들어오기',
       memo:'진행자 화면에서 과제 1을 누르고 기기를 넘겨요.',
       say:['이번에는 이수아라는 팀원이 되어 볼게요.','조장이 단톡방에 팀 링크를 올렸어요. 팀에 들어가서 다른 팀원들이 어디까지 했는지 보고, 먼저 올린 사람 것을 봤다고 알려 주세요. 그다음 내가 써 둔 초안을 팀에 올려 주세요.','다 하셨다고 생각되면 다 했어요 하고 말씀해 주세요.'],
-      qs:['방금 과제는 얼마나 쉬웠어요? 1은 아주 어렵다, 5는 아주 쉽다예요.','그 점수를 주신 이유가 뭐예요?','하시다가 멈췄던 곳이 있었어요?',{t:'그때 무슨 생각이 드셨어요?', c:'있으면'},'다른 팀원 결과물을 봤다고 알릴 때 어떻게 하셨는지 말씀해 주실 수 있어요?','그걸로 상대방한테 알려졌다고 생각하세요?','올리기 전에 지금 상태를 고르는 곳이 있었는데, 거기서는 어떤 걸 고르셨어요?','그걸 고르신 이유가 뭐예요?']},
+      qs:[OBS, RATE, REASON].concat(STUCK, ['다른 팀원 결과물을 봤다고 알릴 때 어떻게 하셨는지 순서대로 말씀해 주세요.','그렇게 하고 나면 상대방에게 무엇이 어떻게 보일 거라고 생각하셨는지 말씀해 주세요.','올리기 전에 지금 상태를 고르는 곳에서 어떤 걸 고르셨는지 말씀해 주세요.','그걸 고르신 이유를 말씀해 주세요.'])},
     {id:'t2', tag:'과제 2', title:'하루 늦어진다고 알리고 마감 늘리기', role:'팀원 한도윤 · 시작 화면 10-b 알림 · 나에게만',
       memo:'진행자 화면에서 과제 2를 누르고 기기를 넘겨요.',
       say:['이번에는 한도윤이라는 팀원이 되어 볼게요.','내일이 내가 맡은 부분 마감인데, 다른 과제 때문에 하루가 더 필요해요. 팀원들한테 따로 말하지 않고 늦어진다는 걸 알리고 마감을 늘려 보세요.','다 하셨다고 생각되면 다 했어요 하고 말씀해 주세요.'],
-      qs:['방금 과제는 얼마나 쉬웠어요? 1은 아주 어렵다, 5는 아주 쉽다예요.','그 점수를 주신 이유가 뭐예요?','하시다가 멈췄던 곳이 있었어요?',{t:'그때 무슨 생각이 드셨어요?', c:'있으면'},'마감을 늘리는 버튼을 누르기 전에, 누르면 어떻게 될 거라고 생각하셨어요?','마감을 늘린 걸 팀원들은 어떻게 알게 될 것 같아요?','실제로 이렇게 알린다면 마음이 어떨 것 같아요?']},
+      qs:[OBS, RATE, REASON].concat(STUCK, ['마감을 늘리는 버튼을 누르기 전에, 누르면 어떻게 될 거라고 생각하셨는지 말씀해 주세요.','마감을 늘린 걸 팀원들이 어떻게 알게 될 것 같은지 말씀해 주세요.','실제 조별과제에서 이렇게 알린다면 마음이 어떨 것 같은지 말씀해 주세요.'])},
     {id:'t3', tag:'과제 3', title:'여러 과제 중 가장 급한 일 찾기', role:'조장 김민수 (팀 3개) · 시작 화면 01 홈 · 내 팀 목록',
       memo:'진행자 화면에서 과제 3을 누르고 기기를 넘겨요.',
       say:['이번에는 조별과제 세 개를 맡고 있는 조장 김민수가 되어 볼게요.','과제가 세 개나 겹쳐서 정신이 없어요. 오늘 가장 먼저 해야 할 일이 뭔지 찾아보고, 그 일을 하러 가 보세요.','다 하셨다고 생각되면 다 했어요 하고 말씀해 주세요.'],
-      qs:['방금 과제는 얼마나 쉬웠어요? 1은 아주 어렵다, 5는 아주 쉽다예요.','그 점수를 주신 이유가 뭐예요?','가장 먼저 할 일은 어떻게 찾으셨어요?','첫 화면에서 가장 먼저 눈에 들어온 게 뭐였어요?','팀 목록을 보면서 더 알고 싶었던 게 있었어요?',{t:'그건 왜 알고 싶으셨어요?', c:'있으면'}]},
+      qs:[OBS, RATE, REASON].concat(STUCK, ['가장 먼저 할 일을 어떻게 찾으셨는지 순서대로 말씀해 주세요.','첫 화면에서 가장 먼저 눈에 들어온 것과, 왜 그게 눈에 들어왔는지 말씀해 주세요.','팀 목록을 보면서 더 알고 싶었던 것과, 그걸 왜 알고 싶으셨는지 말씀해 주세요.'])},
     {id:'t4', tag:'과제 4', title:'기한 지난 팀원 챙기기', role:'조장 김민수 (팀 3개) · 시작 화면 01 홈 · 내 팀 목록',
       memo:'진행자 화면에서 과제 4를 누르고 기기를 넘겨요.',
       say:['이번에도 조장 김민수예요.','마케팅원론 기획서 팀에 기한이 지났는데 아무 소식이 없는 팀원이 있대요. 그 팀원이 누구인지 확인하고, 조장으로서 어떻게 할지 정해서 해 보세요.','다 하셨다고 생각되면 다 했어요 하고 말씀해 주세요.'],
-      qs:['방금 과제는 얼마나 쉬웠어요? 1은 아주 어렵다, 5는 아주 쉽다예요.','그 점수를 주신 이유가 뭐예요?','늦은 팀원이 누구인지는 어떻게 아셨어요?','그 팀원 화면에서 어떤 걸 하셨어요?','그걸 고르신 이유가 뭐예요?','그렇게 하고 나면 그 팀원은 어떻게 알게 될 것 같아요?','실제 조별과제였다면 이 앱 말고 따로 하셨을 것 같은 일이 있어요?',{t:'어떤 걸 하셨을 것 같아요?', c:'있으면'}]},
+      qs:[OBS, RATE, REASON].concat(STUCK, ['늦은 팀원이 누구인지 어떻게 알게 되셨는지 말씀해 주세요.','그 팀원 화면에서 무엇을 하셨는지 말씀해 주세요.','그걸 고르신 이유를 말씀해 주세요.','그렇게 하고 나면 그 팀원은 어떻게 알게 될 것 같은지 말씀해 주세요.','실제 조별과제였다면 이 앱 말고 따로 하셨을 것 같은 일을 말씀해 주세요.'])},
     {id:'end', tag:'마무리', title:'마무리 질문', say:['마지막으로 몇 가지만 여쭤볼게요.'],
-      qs:['오늘 해 보신 것 중에 헷갈렸던 곳이 있었어요?',{t:'어디였어요?', c:'있으면'},{t:'왜 헷갈렸는지 말씀해 주실 수 있어요?', c:'있으면'},'오늘 해 보신 것 중에 좋았던 곳이 있었어요?',{t:'어떤 점이 좋았어요?', c:'있으면'},'실제 조별과제에서 이걸 쓰라고 하면 쓰실 것 같아요?',{t:'어느 부분에서 그만두실 것 같아요?', c:'안 쓸 것 같다고 하면'},{t:'어떤 때 열어 보실 것 같아요?', c:'쓸 것 같다고 하면'},'처음 쓸 때 꼭 있어야 한다고 느낀 기능이 있었어요?',{t:'어떤 거였어요?', c:'있으면'},'처음에는 몰라도 괜찮겠다 싶은 기능이 있었어요?',{t:'어떤 거였어요?', c:'있으면'},'더 하고 싶은 말씀 있으세요?'],
+      qs:['오늘 해 보신 것 중 가장 헷갈렸던 곳과, 왜 헷갈렸는지 말씀해 주세요.','오늘 해 보신 것 중 가장 좋았던 곳과, 어떤 점이 좋았는지 말씀해 주세요.','실제 조별과제에서 이걸 쓰라고 하면 어떻게 하실 것 같은지 말씀해 주세요.', P('어느 부분에서 그만두실 것 같은지 말씀해 주세요.', '안 쓸 것 같다고 하면'), P('어떤 때 열어 보실 것 같은지 말씀해 주세요.', '쓸 것 같다고 하면'),'처음 쓸 때 꼭 있어야 한다고 느낀 기능과 그 이유를 말씀해 주세요.','처음에는 몰라도 괜찮겠다 싶은 기능과 그 이유를 말씀해 주세요.','오늘 이야기 말고 더 하고 싶은 말씀이 있으면 편하게 해 주세요.'],
       close:'오늘 시간 내 주셔서 고마워요. 말씀해 주신 건 앱을 고치는 데 그대로 쓸게요.'}
   ];
+  var RL = ['아주 어렵다','어렵다','보통','쉽다','아주 쉽다'];
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
   var h = '';
   S.forEach(function(s){
     h += '<section id="' + s.id + '" aria-labelledby="h-' + s.id + '"><div class="sh"><span class="tag">' + s.tag + '</span><h2 id="h-' + s.id + '">' + esc(s.title) + '</h2></div>';
@@ -132,21 +212,96 @@ footer{font-size:13px;color:var(--sub)}
     if (s.memo) h += '<p class="memo">' + esc(s.memo) + '</p>';
     h += '<blockquote class="say">' + s.say.map(function(p){ return '<p>“' + esc(p) + '”</p>'; }).join('') + '</blockquote>';
     if (s.memo) h += '<p class="after">과제가 끝난 뒤</p>';
-    h += '<ol class="qs">';
     var n = 0;
     s.qs.forEach(function(q){
-      n++; var o = typeof q === 'string' ? {t:q} : q, id = 'q-' + s.id + '-' + n;
-      h += '<li class="q' + (o.c ? ' sub' : '') + '"><label for="' + id + '"><span class="no">' + n + '</span><input type="checkbox" id="' + id + '"><span class="txt">' + (o.c ? '<span class="if">(' + esc(o.c) + ')</span>' : '') + '<span>“' + esc(o.t) + '”</span></span></label></li>';
+      if (q === OBS){
+        var b = s.id;
+        h += '<div class="obs"><h3>관찰 기록 (진행자 메뉴 숫자를 받아 적어요)</h3>' +
+          '<div class="row"><span>결과</span><div class="seg">' + ['성공','도움받아 성공','실패'].map(function(v, i){ return '<label><input type="radio" name="' + b + '-res" id="' + b + '-res-' + i + '" value="' + v + '"><span>' + v + '</span></label>'; }).join('') + '</div></div>' +
+          '<div class="row"><span>걸린 시간</span><input type="text" id="' + b + '-time" placeholder="예: 2분 10초"><span>누른 횟수</span><input type="text" id="' + b + '-taps" placeholder="예: 9번"></div>' +
+          '<label class="row" for="' + b + '-stuck" style="flex-direction:column;align-items:stretch"><span>막힌 곳 (화면 번호, 무엇에서) · 표정, 망설임</span><textarea class="ans" id="' + b + '-stuck" placeholder="예: 08에서 ‘지금 상태’ 앞에서 10초 정도 멈춤"></textarea></label></div>';
+        return;
+      }
+      n++;
+      if (q === RATE){
+        var rn = s.id + '-rate';
+        h += '<div class="q"><div class="qh"><span class="no">' + n + '</span><div class="qt" id="' + rn + '-l">“방금 과제는 얼마나 쉬웠어요? 1은 아주 어렵다, 5는 아주 쉽다예요.”</div></div>' +
+          '<div class="rate" role="radiogroup" aria-labelledby="' + rn + '-l">' + [1,2,3,4,5].map(function(v){ return '<label><input type="radio" name="' + rn + '" id="' + rn + '-' + v + '" value="' + v + '"><span><b>' + v + '</b><small>' + RL[v-1] + '</small></span></label>'; }).join('') + '</div></div>';
+        return;
+      }
+      var o = typeof q === 'string' ? {t:q} : q, id = 'a-' + s.id + '-' + n;
+      h += '<div class="q' + (o.c ? ' sub' : '') + '"><div class="qh"><span class="no">' + n + '</span><label class="qt" for="' + id + '">' + (o.c ? '<span class="if">(' + esc(o.c) + ')</span>' : '') + '<span>“' + esc(o.t) + '”</span></label></div>' +
+        '<textarea class="ans" id="' + id + '" data-q="' + esc(o.t) + '" placeholder="참가자가 한 말을 그대로 적어요"></textarea></div>';
     });
-    h += '</ol>';
     if (s.close) h += '<p class="close">“' + esc(s.close) + '”</p>';
     h += '</section>';
   });
   var sheet = document.getElementById('sheet');
-  sheet.style.cssText = 'display:flex;flex-direction:column;gap:48px';
   sheet.innerHTML = h;
-  document.getElementById('clear').addEventListener('click', function(){
-    sheet.querySelectorAll('input[type=checkbox]').forEach(function(c){ c.checked = false; });
+
+  /* 저장: 참가자별로 이 브라우저에만 */
+  var KEY = 'ut-interview-v2-';
+  function pid(){ return document.querySelector('input[name=pid]:checked').value; }
+  function fields(){ return Array.prototype.slice.call(document.querySelectorAll('#sheet textarea, #sheet input, .meta input')); }
+  function collect(){
+    var d = {};
+    fields().forEach(function(el){ if (el.type === 'radio'){ if (el.checked) d[el.name] = el.value; } else d[el.id] = el.value; });
+    return d;
+  }
+  function apply(d){
+    fields().forEach(function(el){ if (el.type === 'radio') el.checked = d[el.name] === el.value; else el.value = d[el.id] || ''; });
+  }
+  var savedEl = document.getElementById('saved'), timer;
+  function save(){
+    try { localStorage.setItem(KEY + pid(), JSON.stringify(collect())); savedEl.textContent = pid() + ' 기록을 이 브라우저에 저장했어요.'; }
+    catch(e){ savedEl.textContent = '이 브라우저에서는 자동 저장이 안 돼요. 끝나면 꼭 ‘기록 복사’로 옮겨 주세요.'; }
+  }
+  function load(){
+    var d = {};
+    try { d = JSON.parse(localStorage.getItem(KEY + pid()) || '{}') || {}; } catch(e){ d = {}; }
+    apply(d);
+    savedEl.textContent = pid() + ' 기록을 적는 중이에요. 이 브라우저에 자동 저장돼요.';
+  }
+  document.addEventListener('input', function(e){
+    if (e.target.name === 'pid') return;
+    if (e.target.closest('#sheet') || e.target.closest('.meta')){ clearTimeout(timer); timer = setTimeout(save, 400); }
   });
+  document.addEventListener('change', function(e){
+    if (e.target.name === 'pid'){ load(); document.getElementById('copybox').hidden = true; document.getElementById('cstatus').textContent = ''; return; }
+    if (e.target.type === 'radio') save();
+  });
+
+  /* 마크다운으로 복사 */
+  function md(){
+    var d = collect(), p = pid(), out = ['# 사람 UT 기록: ' + p, '', '날짜: ' + (d['m-date']||'') + ' / 진행: ' + (d['m-mod']||'') + ' / 기록: ' + (d['m-rec']||''), ''];
+    S.forEach(function(s){
+      out.push('## ' + s.tag + '. ' + s.title, '');
+      if (s.memo){
+        out.push('- 결과: ' + (d[s.id + '-res'] || ''), '- 걸린 시간: ' + (d[s.id + '-time'] || ''), '- 누른 횟수: ' + (d[s.id + '-taps'] || ''), '- 막힌 곳: ' + (d[s.id + '-stuck'] || '').replace(/\n/g, ' '), '- 쉬움 점수: ' + (d[s.id + '-rate'] || ''), '');
+      }
+      sheet.querySelectorAll('#' + s.id + ' textarea[data-q]').forEach(function(t){
+        out.push('**Q. ' + t.getAttribute('data-q') + '**', '', (t.value.trim() ? '> ' + t.value.trim().replace(/\n/g, '\n> ') : '(답 없음)'), '');
+      });
+    });
+    return out.join('\n');
+  }
+  var st = document.getElementById('cstatus'), box = document.getElementById('copybox');
+  document.getElementById('copy').addEventListener('click', function(){
+    var text = md();
+    box.value = text;
+    function fallback(){ box.hidden = false; box.focus(); box.select(); st.textContent = '아래 칸의 글이 선택됐어요. 복사해서 붙여 넣어 주세요.'; }
+    try {
+      navigator.clipboard.writeText(text).then(function(){ box.hidden = true; st.textContent = pid() + ' 기록을 복사했어요. ut/notes/' + pid() + '.md에 붙여 넣어 주세요.'; }, fallback);
+    } catch(e){ fallback(); }
+  });
+  var cf = document.getElementById('confirm');
+  document.getElementById('clear').addEventListener('click', function(){ cf.hidden = false; });
+  document.getElementById('clear-no').addEventListener('click', function(){ cf.hidden = true; });
+  document.getElementById('clear-yes').addEventListener('click', function(){
+    apply({}); try { localStorage.removeItem(KEY + pid()); } catch(e){}
+    cf.hidden = true; box.hidden = true; st.textContent = pid() + ' 기록을 지웠어요.';
+  });
+
+  load();
 })();
 </script>
