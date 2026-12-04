@@ -848,7 +848,7 @@ V.stages = function(p){
   t.stages.forEach(function(s, i){
     h += '<div style="display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:8px 0"><span class="numc">' + (i+1) + '</span><label class="sr" for="sn' + i + '">단계 ' + (i+1) + ' 이름</label><input class="field" style="flex:1 1 auto;min-width:0;height:44px;padding:0 10px;font-size:15px;font-weight:600" id="sn' + i + '" data-a="sname" maxlength="12" value="' + esc(s.label) + '"><label class="sr" for="sd' + i + '">' + esc(s.label) + ' 기한</label><input class="field" style="width:148px;height:44px;font-size:15px" type="date" id="sd' + i + '" data-a="sdate" data-i="' + i + '" value="' + iso(s.due) + '"><button class="iconbtn" data-a="sdel" data-i="' + i + '" aria-label="' + esc(s.label) + ' 단계 빼기">✕</button></div>';
   });
-  h += '<button class="btn text small" style="margin-top:4px;padding:0" data-a="sadd">단계 추가</button><p class="err" id="s-err" hidden></p></div></div>';
+  h += '<button class="btn text small" style="margin-top:4px;padding:0" data-a="sadd">추가</button><p class="err" id="s-err" hidden></p></div></div>';
   h += '<div class="sheet"><div class="sheet-h"><h2>파트</h2></div><div class="pad" style="padding-top:8px"><label class="label" for="mypart">내 파트</label><input class="field" id="mypart" placeholder="예: 4P 분석" value="' + esc(myPart) + '">';
   if (parts.length) h += '<div class="chips" style="margin-top:8px">' + parts.map(function(x, i){ return '<button class="chip" data-a="ppick" data-i="' + i + '" aria-pressed="' + (myPart===x) + '">' + esc(x) + '</button>'; }).join('') + '</div>';
   if (!p.edit){
