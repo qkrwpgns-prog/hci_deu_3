@@ -879,7 +879,7 @@ V.team = function(p){
     h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">' + (missing > 0 ? '<button class="btn small" data-a="reshare" data-team="' + t.id + '">' + IC.share + ' 링크 다시 공유</button>' : '') + '<button class="btn small primary" data-a="upload" data-team="' + t.id + '">내 결과물 올리기</button></div></div>';
   }
   var ni = nextIdx(m), allDone = ni < 0 || S.flags.allDone, cols = 'minmax(0,1fr) repeat(' + t.stages.length + ', ' + (t.stages.length > 3 ? 50 : 60) + 'px)';
-  h += '<div class="sec-h"><h2>진행 보드</h2><span>칸을 누르면 결과물을 봐요</span></div><section class="sheet" aria-label="팀 진행 보드"><div class="board-h" style="grid-template-columns:' + cols + '"><span>팀원</span>';
+  h += '<div class="sec-h"><h2>진행 보드</h2></div><section class="sheet" aria-label="팀 진행 보드"><div class="board-h" style="grid-template-columns:' + cols + '"><span>팀원</span>';
   t.stages.forEach(function(s){ h += '<span class="bh"><b>' + esc(s.label) + '</b>~' + md(s.due) + '</span>'; });
   h += '</div>';
   t.members.forEach(function(mm, mi){
@@ -888,7 +888,7 @@ V.team = function(p){
     mm.cells.forEach(function(c, i){ h += stamp(t, mm, i, col, isMe); });
     h += '</button>';
   });
-  h += '<div class="legend"><span>' + clover('var(--cat)','check',16) + '올림</span><span>' + clover('var(--black)','up',16) + '내 차례</span><span>' + clover('var(--empty)','',16) + '기한 전</span><span>' + clover('var(--act-repeat)','ext',16) + '연장</span><span>' + clover('var(--sunday)','late',16) + '내 지남</span><span>' + clover('var(--late-soft)','late',16) + '팀원 지남</span></div></section>';
+  h += '</section>'; /* 범례 줄은 뺌 (12/04 팀 요청: 칸 글자와 같은 말을 한 번 더 보여줌) */
   var notes = [];
   t.members.forEach(function(mm){ mm.cells.forEach(function(c,i){ if (c.s==='ext') notes.push(mm.name + '님 ‘' + t.stages[i].label + '’ ' + dueTime(c.due) + '까지 연장, ' + c.reason); if (c.s==='taken') notes.push(c.by + '님이 ' + mm.name + '님의 ‘' + t.stages[i].label + '’를 이어서 맡아요'); }); });
   if (notes.length) h += '<p class="hint" style="padding:0 20px">' + notes.map(esc).join('<br>') + '</p>';
