@@ -446,6 +446,11 @@ html,body{background:#E7EAF3}
 .fab{background:var(--grad);box-shadow:0 6px 16px rgba(108,79,232,.35)}
 .tile:active,.tgrid button:active{background:#F7F5FD}
 .guide .now{background:var(--primary)}
+
+/* 날짜 칸: 폰에서 누르면 기기 시스템 달력이 뜸 (iOS 확대 막으려 16px, 칸 어디를 눌러도 열림) */
+input[type="date"]{font-size:16px!important;cursor:pointer;-webkit-appearance:none;appearance:none;display:block;line-height:normal;text-align:left;color:var(--ink)}
+input[type="date"]::-webkit-date-and-time-value{text-align:left;margin:0}
+input[type="date"]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.6}
 </style>
 </head>
 <body>
@@ -1307,6 +1312,7 @@ function startScen(sc){
   S.cur = {name:st[0], p:st[1]||{}}; render();
 }
 document.addEventListener('click', function(e){
+  var dt = e.target.closest && e.target.closest('input[type="date"]'); if (dt && dt.showPicker) { try { dt.showPicker(); } catch (er) {} }
   var b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
   var a = b.getAttribute('data-a'), d = b.dataset;
   var t = d.team ? team(d.team) : null;
