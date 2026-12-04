@@ -492,6 +492,12 @@ input[type="date"]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.6}
 .bn .clv{flex:none}
 .bn b{display:block;font-size:14px;font-weight:700;color:var(--orange-text)}
 .bn span{display:block;margin-top:2px;font-size:12px;color:var(--ink)}
+
+/* 프로필 동그라미 (사진·기본 프로필) */
+.av.pf{background:none!important;padding:0;overflow:hidden}
+.av.pf svg{display:block}
+.stack .av.pf{border-color:#fff}
+.hero .stack .av.pf{border:2px solid rgba(255,255,255,.7)}
 </style>
 </head>
 <body>
@@ -688,7 +694,10 @@ function clover(fill, glyph, size){
   return '<svg class="clv" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" aria-hidden="true"><g style="fill:' + fill + '"><circle cx="8" cy="8" r="6.2"/><circle cx="16" cy="8" r="6.2"/><circle cx="8" cy="16" r="6.2"/><circle cx="16" cy="16" r="6.2"/></g>' + g + '</svg>';
 }
 function colOf(t, mi){ var nm = t.members[mi].name; return PERSONA_COL[nm] || COLS[mi % COLS.length]; }
-function av(name, col, small){ return '<span class="av' + (small ? ' sm' : '') + '" style="--c:' + col + '" aria-hidden="true">' + esc(name.charAt(0)) + '</span>'; }
+/* 동그라미 = 프로필. 나는 프로필 사진(그림), 팀원은 기본 프로필 (12/04 팀 요청: 성 글자 대신) */
+var PF_ME = '<svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#CFE0FF"/><path d="M6 40c1.5-8 7-12 14-12s12.5 4 14 12z" fill="#3E5FD9"/><path d="M17 26h6v4a3 3 0 0 1-6 0z" fill="#F3C9A8"/><circle cx="20" cy="18" r="8" fill="#F8D7BC"/><path d="M11.6 18.5c-.6-6 3.2-10 8.6-10 5.5 0 9 3.6 8.2 9.6-1.4-3-3.8-4.6-7-5-1.2 1.8-4.6 3.6-9.8 5.4z" fill="#2B2730"/><circle cx="17.2" cy="19.4" r=".9" fill="#2B2730"/><circle cx="22.8" cy="19.4" r=".9" fill="#2B2730"/><path d="M18.2 22.6c1.1.8 2.5.8 3.6 0" fill="none" stroke="#C9826B" stroke-width="1" stroke-linecap="round"/></svg>';
+var PF_BASIC = '<svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#E4E7F0"/><circle cx="20" cy="16" r="7" fill="#AEB5C6"/><path d="M7 37c2-7 7-10.5 13-10.5S31 30 33 37a20 20 0 0 1-26 0z" fill="#AEB5C6"/></svg>';
+function av(name, col, small){ return '<span class="av pf' + (small ? ' sm' : '') + '" aria-hidden="true">' + (name === S.me ? PF_ME : PF_BASIC) + '</span>'; }
 function longDate(d){ return (d.getMonth()+1) + '월 ' + d.getDate() + '일 ' + DOW[d.getDay()] + '요일'; }
 function dueTime(d){ return mdw(d) + ' 밤 12시'; }
 function demoBar(items){ if (UT) return ''; return '<div class="demo"><span>다른 모습 보기 (시연용)</span>' + items.map(function(x){ return '<button data-a="demo" data-k="' + x[0] + '" aria-pressed="' + !!S.flags[x[0]] + '">' + x[1] + '</button>'; }).join('') + '</div>'; }
@@ -750,7 +759,7 @@ function stageBar(t, done, total){
 
 V.home = function(){
   var ts = S.flags.emptyHome ? [] : S.flags.firstRun ? myTeams().filter(function(t){ return t.id.indexOf('new') === 0; }) : myTeams();
-  var h = '<header class="top home-top"><span class="logo" aria-hidden="true"></span><div class="ttl" style="margin-left:8px"><h1 style="font-size:16px">Baton</h1></div><button class="avbtn" data-a="me" aria-label="내 정보">' + av('나', PERSONA_COL[S.me]) + '</button><div class="hello"><h2>' + esc(S.me.slice(1)) + '님, 안녕하세요</h2>' + (ts.length ? '<p aria-label="조별과제 ' + ts.length + '개">' + IC.team + '조별과제 ' + ts.length + '</p>' : '') + '</div></header>';
+  var h = '<header class="top home-top"><span class="logo" aria-hidden="true"></span><div class="ttl" style="margin-left:8px"><h1 style="font-size:16px">Baton</h1></div><button class="avbtn" data-a="me" aria-label="내 정보">' + av(S.me, PERSONA_COL[S.me]) + '</button><div class="hello"><h2>' + esc(S.me.slice(1)) + '님, 안녕하세요</h2>' + (ts.length ? '<p aria-label="조별과제 ' + ts.length + '개">' + IC.team + '조별과제 ' + ts.length + '</p>' : '') + '</div></header>';
   h += '<div class="scroll" style="padding-bottom:96px">';
   if (!ts.length){
     h += '<div class="empty"><div class="ghost-row" aria-hidden="true"><i></i><i></i><i></i></div><h2>첫 팀 만들기</h2><p>받은 링크가 있다면 그 링크로</p><button class="btn primary" style="margin-top:20px;width:100%" data-a="create">새 팀 만들기</button></div>';
@@ -784,7 +793,7 @@ var ONB = [
 ];
 function onbKeys(o){ return '<ul class="onb-k">' + o.k().map(function(x){ return '<li><span class="onb-ic">' + x[0] + '</span>' + x[1] + '</li>'; }).join('') + '</ul>'; }
 function onbArt(i){
-  var row = function(n, c1, g1, c2, g2, c3, g3){ return '<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--pill)"><span class="av sm" style="--c:' + PERSONA_COL[n] + '">' + n.charAt(0) + '</span><span style="flex:1 1 auto;font-size:13px;font-weight:700">' + n + '</span>' + clover(c1, g1, 26) + clover(c2, g2, 26) + clover(c3, g3, 26) + '</div>'; };
+  var row = function(n, c1, g1, c2, g2, c3, g3){ return '<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--pill)">' + av(n, '', true) + '<span style="flex:1 1 auto;font-size:13px;font-weight:700">' + n + '</span>' + clover(c1, g1, 26) + clover(c2, g2, 26) + clover(c3, g3, 26) + '</div>'; };
   if (i === 0) return '<div class="sheet" style="margin:0;padding:6px 16px 8px">' + row('김민수','var(--cat)','check','var(--cat)','check','var(--black)','up') + row('이수아','var(--cat)','check','var(--empty)','','var(--empty)','') + row('정예린','var(--sunday)','late','var(--empty)','','var(--empty)','') + '</div>';
   if (i === 1) return '<div class="sheet" style="margin:0;padding:18px 16px;display:flex;align-items:center;gap:12px"><div style="flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px;background:var(--pill);border-radius:999px;padding:10px 14px;font-size:13px;white-space:nowrap;overflow:hidden">' + IC.file + '<span style="overflow:hidden;text-overflow:ellipsis">4P_분석_초안.docx</span></div><span aria-hidden="true" style="font-weight:700">›</span>' + clover('var(--cat)','check',36) + '</div>';
   return '<div class="sheet" style="margin:0;padding:16px;display:flex;flex-direction:column;gap:10px"><div class="chips"><span class="chip" aria-pressed="true" style="pointer-events:none;display:inline-flex;align-items:center">알바·일정 겹침</span><span class="chip" style="pointer-events:none;display:inline-flex;align-items:center">다른 과제 마감</span></div><div style="display:flex;align-items:center;gap:10px;background:var(--pill);border-radius:16px;padding:10px 12px;font-size:13px">' + clover('var(--act-repeat)','ext',24) + '한도윤님이 ‘초안’ 칸을 1일 연장했어요</div></div>';
@@ -1057,7 +1066,7 @@ V.me = function(){
   var sw = function(k, label, icon){ return '<button class="mp-row" role="switch" aria-checked="' + !!n[k] + '" data-a="mtoggle" data-k="' + k + '">' + icon + '<span class="grow">' + label + '</span><span class="sw" aria-hidden="true"></span></button>'; };
   var h = top('내 정보');
   h += '<div class="scroll" style="padding-bottom:32px">';
-  h += '<div class="mp-card"><button class="mp-prof" data-a="rename" aria-label="이름 바꾸기, 지금 ' + esc(S.me) + '">' + av('나', PERSONA_COL[S.me]) + '<span class="grow"><span class="nm">' + esc(S.me) + '</span><span class="sb" style="display:block">카카오로 로그인됨</span></span>' + IC.chev + '</button>';
+  h += '<div class="mp-card"><button class="mp-prof" data-a="rename" aria-label="이름 바꾸기, 지금 ' + esc(S.me) + '">' + av(S.me, PERSONA_COL[S.me]) + '<span class="grow"><span class="nm">' + esc(S.me) + '</span><span class="sb" style="display:block">카카오로 로그인됨</span></span>' + IC.chev + '</button>';
   h += '<div class="mp-stats"><div><span>조별과제</span><b>' + st.teams + '개</b></div><div><span>올린 칸</span><b>' + st.up + '칸</b></div><div><span>지난 칸</span><b' + (st.late ? ' class="red"' : '') + '>' + st.late + '칸</b></div></div></div>';
   h += '<div class="mp-cap">계정</div><div class="mp-card"><button class="mp-row" data-a="rename">' + IC.pen + '<span class="grow">이름 바꾸기</span><span class="val">' + esc(S.me) + '</span>' + IC.chev + '</button></div>';
   h += '<div class="mp-cap">알림</div><div class="mp-card">' + sw('due', '마감 하루 전 알림', IC.bell) + sw('team', '팀원이 올리면 알림', IC.user) + sw('kakao', '카톡으로도 받기', IC.chat) + '</div>';
