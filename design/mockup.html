@@ -1529,7 +1529,7 @@ document.addEventListener('click', function(e){
     case 'onbnext': S.cur.p.i = (S.cur.p.i || 0) + 1; render(); break;
     case 'onbprev': S.cur.p.i = Math.max(0, (S.cur.p.i || 0) - 1); render(); break;
     case 'onbskip': reset(null); resetTo([['home']]); break;
-    case 'onbcreate': S.flags.firstRun = true; S.flags.create = null; resetTo([['home'], ['create']]); if (S.scen && S.scen.id==='G') { advance('create'); renderGuide(); } break;
+    case 'onbcreate': S.flags.create = null; resetTo([['home'], ['create']]); if (S.scen && S.scen.id==='G') { advance('create'); renderGuide(); } break;
     case 'copymsg': toast('복사했어요. 단톡방에 붙여 넣어 주세요.'); break;
     case 'sharekakao': {
       var again = d.again === '1', tid = d.team;

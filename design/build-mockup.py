@@ -39,6 +39,9 @@ rep("reset(null); S.cur = {name:'start', p:{}}; render();\n})();",
 # 건너뛰기: 이미 쓰고 있는 사람(김민수)의 홈으로. 받은 링크로 들어가기: 처음 들어오는 팀원으로
 rep("case 'onbskip': S.flags.firstRun = true; resetTo([['home']]); break;",
     "case 'onbskip': reset(null); resetTo([['home']]); break;")
+# 소개에서 새 팀 만들기: 새 팀을 만들어도 기존 팀이 홈에 다 보이게 (12/04 팀 요청). 새 팀은 맨 앞에 붙음
+rep("case 'onbcreate': S.flags.firstRun = true; S.flags.create = null;",
+    "case 'onbcreate': S.flags.create = null;")
 rep("case 'tojoin': resetTo([['join']]); break;",
     "case 'tojoin': reset(SCEN.filter(function(x){ return x.id === 'H'; })[0]); resetTo([['join']]); break;")
 
