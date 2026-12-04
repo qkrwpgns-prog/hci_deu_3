@@ -844,7 +844,7 @@ V.stages = function(p){
   var t = team(p.team), m = meIn(t), parts = t.openParts || (t.openParts = []);
   var myPart = m.partDraft != null ? m.partDraft : m.part;
   var h = top(p.edit ? '단계와 파트 고치기' : (t.stages.length ? '이렇게 나눠 볼까요?' : '단계를 만들어 주세요'), esc(t.name) + ', 팀 마감 ' + longDate(t.due));
-  h += '<div class="scroll"><div class="sheet"><div class="sheet-h"><h2>단계 (모든 파트 공통)</h2></div><div class="pad" style="padding-top:4px"><p class="hint" style="margin:0 0 8px">' + (t.stages.length ? '' : '‘단계 추가’로 만들어 주세요') + '</p>';
+  h += '<div class="scroll"><div class="sheet"><div class="sheet-h"><h2>단계 (모든 파트 공통)</h2></div><div class="pad" style="padding-top:4px"><p class="hint" style="margin:0 0 8px">' + (t.stages.length ? '' : '‘추가’로 단계를 만들어 주세요') + '</p>';
   t.stages.forEach(function(s, i){
     h += '<div style="display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:8px 0"><span class="numc">' + (i+1) + '</span><label class="sr" for="sn' + i + '">단계 ' + (i+1) + ' 이름</label><input class="field" style="flex:1 1 auto;min-width:0;height:44px;padding:0 10px;font-size:15px;font-weight:600" id="sn' + i + '" data-a="sname" maxlength="12" value="' + esc(s.label) + '"><label class="sr" for="sd' + i + '">' + esc(s.label) + ' 기한</label><input class="field" style="width:148px;height:44px;font-size:15px" type="date" id="sd' + i + '" data-a="sdate" data-i="' + i + '" value="' + iso(s.due) + '"><button class="iconbtn" data-a="sdel" data-i="' + i + '" aria-label="' + esc(s.label) + ' 단계 빼기">✕</button></div>';
   });
