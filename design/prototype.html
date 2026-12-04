@@ -485,6 +485,13 @@ input[type="date"]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.6}
 .login h1{margin:18px 0 6px;font-size:30px;font-weight:700}
 .login p{margin:0;color:var(--text-2);font-size:15px}
 .btn.kakao{background:#FEE500;border:none;color:#191600}
+
+/* 06 보드 아래 연장 소식: 알림 느낌 */
+.bnote{display:flex;flex-direction:column;gap:8px;padding:12px 0 14px;border-top:1px solid #EBEDF3}
+.bn{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:#FFF3E8;border-left:4px solid var(--act-repeat)}
+.bn .clv{flex:none}
+.bn b{display:block;font-size:14px;font-weight:700;color:var(--orange-text)}
+.bn span{display:block;margin-top:2px;font-size:12px;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -887,10 +894,14 @@ V.team = function(p){
     mm.cells.forEach(function(c, i){ h += stamp(t, mm, i, col, isMe); });
     h += '</button>';
   });
-  h += '</section>'; /* 범례 줄은 뺌 (12/04 팀 요청: 칸 글자와 같은 말을 한 번 더 보여줌) */
+  /* 연장·이어 맡음 소식: 보드 카드 맨 아래에 알림처럼 (12/04 팀 요청) */
   var notes = [];
-  t.members.forEach(function(mm){ mm.cells.forEach(function(c,i){ if (c.s==='ext') notes.push(mm.name + '님 ‘' + t.stages[i].label + '’ ' + dueTime(c.due) + '까지 연장, ' + c.reason); if (c.s==='taken') notes.push(c.by + '님이 ' + mm.name + '님의 ‘' + t.stages[i].label + '’를 이어서 맡아요'); }); });
-  if (notes.length) h += '<p class="hint" style="padding:0 20px">' + notes.map(esc).join('<br>') + '</p>';
+  t.members.forEach(function(mm){ mm.cells.forEach(function(c,i){
+    if (c.s==='ext') notes.push({ic:clover('var(--act-repeat)','ext',22), html:'<b>' + esc(mm.name) + '님 ‘' + esc(t.stages[i].label) + '’ 연장</b><span>' + esc(dueTime(c.due)) + '까지 · ' + esc(c.reason) + '</span>'});
+    if (c.s==='taken') notes.push({ic:clover('var(--act-repeat)','up',22), html:'<b>' + esc(c.by) + '님이 ‘' + esc(t.stages[i].label) + '’ 이어 맡음</b><span>' + esc(mm.name) + '님 파트</span>'});
+  }); });
+  if (notes.length) h += '<div class="bnote" role="status">' + notes.map(function(n){ return '<div class="bn">' + n.ic + '<div>' + n.html + '</div></div>'; }).join('') + '</div>';
+  h += '</section>';
   h += '<div class="tools tgrid"><button data-a="editstages" data-team="' + t.id + '"><span class="tic" style="--c:#3E5FD9">' + IC.stages + '</span>단계·파트</button><button data-a="files" data-team="' + t.id + '"><span class="tic" style="--c:#6C4FE8">' + IC.box + '</span>결과물</button><button data-a="contrib" data-team="' + t.id + '"><span class="tic" style="--c:#B3519E">' + IC.chart + '</span>기여 기록</button></div>';
   h += demoBar([['noPart','맡은 파트가 없을 때'],['allDone','내 칸을 다 올렸을 때']]);
   h += '</div>';
