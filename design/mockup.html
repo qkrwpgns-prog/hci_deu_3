@@ -259,7 +259,7 @@ textarea.field{height:92px;padding:12px 14px;resize:none;line-height:1.5}
 .sid{display:inline-flex;align-items:center;height:20px;font:700 12px/20px var(--f);padding:0 8px;border-radius:999px;background:var(--black);color:#fff;margin-right:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-/* ───────── 2026-12 디자인 개편: 칸반 보드 느낌 ─────────
+/* ───────── 2026-12 디자인 개편: 칸반 보드 느낌 (아래 '디자인 개편 2'가 덮어씀) ─────────
    참고: 팀이 고른 예시(색 그라데이션 바탕 위 흰 카드 보드). 로고·화면 구성은 따라 하지 않고 분위기만 가져옴.
    바탕 = 파랑→보라→분홍의 옅은 그라데이션, 묶음 = 그림자 있는 흰 카드, 주 버튼과 팀 머리 = 진한 그라데이션.
    그대로 둔 것: 상태 색 규칙(내 급한 일만 빨강, F13), 클로버 아이콘, 팀별 색, 화면 배치와 흐름.
@@ -319,6 +319,55 @@ html,body{background:#E7EAF3}
 .note{margin-left:16px;margin-right:16px;border-radius:var(--r-card)}
 .note:not(.warn){background:#fff;box-shadow:var(--card-shadow)}
 .note:not(.warn) .btn.small:not(.primary){background:var(--pill)}
+
+/* ───────── 2026-12 디자인 개편 2: 파란 머리 + 흰 타일 ─────────
+   참고: 팀이 고른 두 번째 예시(업무용 모바일 앱: 파란 머리 띠, 옅은 회색 바탕, 흰 타일 카드). 로고·아이콘·화면 구성은 따라 하지 않고 분위기만 가져옴.
+   위 "디자인 개편" 블록 값을 덮어씀. 그대로 둔 것: 상태 색 규칙(F13), 클로버, 팀별 색, 화면 배치와 흐름 */
+:root{
+  --black:#1F2329; --ink:#1F2329; --text-2:#6B7280; --pill:#F1F3F6; --avatar:#E8ECF2; --empty:#D3D8E0;
+  --primary:#1F6FE5; --primary-2:#3D8BF2;
+  --hdr:linear-gradient(90deg,#1F6FE5 0%,#3D8BF2 100%);
+  --grad:linear-gradient(135deg,#1F6FE5 0%,#3D8BF2 100%);
+  --bg-grad:#F2F4F7;
+  --card-shadow:0 1px 3px rgba(16,24,40,.08),0 1px 2px rgba(16,24,40,.04);
+  --r-card:12px; --r-in:10px;
+}
+html,body{background:#E9EDF2}
+.phone{background:#F2F4F7}
+.screen{padding-top:0}
+.top{background:var(--hdr);color:#fff;padding-top:22px;min-height:78px}
+.top h1,.top .iconbtn,.top .btn.text{color:#fff}
+.top .sub{color:rgba(255,255,255,.88)}
+.top .logo{background:#fff}
+.top .av{background:rgba(255,255,255,.22);color:#fff}
+.top .me{background:#fff;color:var(--primary)}
+.top .iconbtn:active{background:rgba(255,255,255,.16)}
+.badge{box-shadow:0 0 0 2px #2A78EC}
+.screen:has(.onb-in) .top{background:transparent}
+.screen:has(.onb-in) .top .iconbtn{color:var(--ink)}
+.screen:has(.onb-in) .top .btn.text{color:var(--text-2)}
+.screen:has(.onb-in) .top .logo{background:var(--primary)}
+.big{padding-top:20px}
+.sheet{border-radius:var(--r-card)}
+.sheet-h h2{border-radius:8px}
+.hero{background:var(--grad);border-radius:var(--r-card);box-shadow:0 4px 14px rgba(31,111,229,.25)}
+.btn{border-radius:var(--r-in);background:#fff;box-shadow:none;border:1px solid #DCE1E8}
+.btn.primary{background:var(--primary);border:none;box-shadow:none}
+.btn.small{border-radius:8px;border:none;background:var(--pill)}
+.btn.small.primary{background:var(--primary)}
+.btn.text{border:none}
+.sheet .btn:not(.primary):not(.small){border:none}
+.bar{background:linear-gradient(rgba(242,244,247,0),#F2F4F7 32%)}
+.chip{border-radius:8px;box-shadow:none;border:1px solid #DCE1E8}
+.sheet .chip{border:none}
+.chip[aria-pressed="true"],.sheet .chip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary)}
+.seg button{border-radius:8px;background:#fff;border:1px solid #DCE1E8}
+.seg button[aria-selected="true"]{background:var(--primary);border-color:var(--primary)}
+.kpi{border-radius:10px}
+.onb-k li{border-radius:var(--r-card)}
+.ribbon{border-radius:var(--r-card)}
+.toast{background:#1F2329;border-radius:12px}
+.guide .now{background:var(--primary)}
 
 /* ───────── 최종 목업: 휴대폰 화면 하나만 꽉 차게 ───────── */
 html,body{background:var(--bg-grad);min-height:100%}
