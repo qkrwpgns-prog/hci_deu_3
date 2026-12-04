@@ -201,6 +201,14 @@ textarea.field{height:92px;padding:12px 14px;resize:none;line-height:1.5}
 /* 토스트 */
 .toast{position:absolute;left:20px;right:20px;bottom:96px;background:var(--ink);color:#fff;padding:14px 20px;font-size:14px;line-height:1.5;border-radius:20px;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none;z-index:5}
 .toast.on{opacity:1;transform:none}
+.stg{display:flex;gap:4px;margin-top:10px}
+.stg-i{flex:1 1 0;min-width:0}
+.stg-i i{display:block;height:6px;border-radius:3px;background:var(--canvas)}
+.stg-i.done i{background:var(--cat)}
+.stg-i.part i{background:var(--cat);opacity:.3}
+.stg-i.now i{background:linear-gradient(90deg,var(--cat) 50%,var(--canvas) 50%)}
+.stg-i span{display:block;margin-top:5px;font-size:11px;color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stg-i.now span{color:var(--ink);font-weight:700}
 .onb-k{list-style:none;margin:16px 0 0;padding:0;display:flex;gap:8px}
 .onb-k li{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:16px;background:var(--pill);font-size:13px;font-weight:600;text-align:center}
 .onb-ic{height:24px;display:flex;align-items:center;justify-content:center}
@@ -471,6 +479,25 @@ V.start = function(){
   return h;
 };
 
+/* F11: 팀 카드에 단계별 막대(끝난 단계, 지금 단계, 남은 단계)와 내 다음 할 일 */
+function stageDone(t, i){ return t.members.every(function(m){ var c = m.cells[i]; return c && (c.s==='done' || c.s==='taken' || c.s==='pre'); }); }
+function stageBar(t, done, total){
+  var m = meIn(t), ni = m ? nextIdx(m) : -1;
+  var mine = ni < 0 ? '내 칸은 다 올렸어요' : '내 다음 <b style="color:var(--ink)">‘' + esc(t.stages[ni].label) + '’ ' + md(cellDue(t,m,ni)) + '</b> · ' + dday(cellDue(t,m,ni));
+  var h = '<div style="display:flex;align-items:center;gap:10px;margin-top:12px">' + stackOf(t) + '<span style="font-size:13px;color:var(--slate);min-width:0">' + mine + '</span></div>';
+  if (!t.stages.length) return h + '<div style="display:flex;align-items:center;gap:12px;margin-top:12px"><div class="prog" style="flex:1 1 auto;background:var(--canvas)" aria-hidden="true"><i style="width:' + Math.round(done*100/total) + '%;background:var(--cat)"></i></div><span style="font-size:12px;color:var(--slate)">' + done + '/' + total + '</span></div>';
+  /* 지금 단계 = 기한이 오늘 이후인 첫 단계 (한 명이 늦어도 팀 일정은 다음 단계로 감). 기한이 지났는데 다 못 끝낸 단계는 연하게 (F13 방향) */
+  var cur = -1; t.stages.forEach(function(st, i){ if (cur < 0 && st.due >= TODAY && !stageDone(t, i)) cur = i; });
+  var stOf = function(i){ return stageDone(t, i) ? 'done' : i === cur ? 'now' : (cur < 0 || i < cur) ? 'part' : 'todo'; };
+  var label = t.stages.map(function(st, i){ var k = stOf(i); return st.label + (k === 'done' ? ' 끝남' : k === 'now' ? ' 지금' : k === 'part' ? ' 덜 끝남' : ''); }).join(', ');
+  h += '<div class="stg" role="img" aria-label="단계: ' + esc(label) + '">';
+  t.stages.forEach(function(st, i){
+    var state = stOf(i);
+    h += '<div class="stg-i ' + state + '"><i></i><span>' + esc(st.label) + (state === 'done' ? ' ✓' : state === 'now' ? ' · 지금' : '') + '</span></div>';
+  });
+  return h + '</div>';
+}
+
 V.home = function(){
   var ts = S.flags.emptyHome ? [] : S.flags.firstRun ? myTeams().filter(function(t){ return t.id.indexOf('new') === 0; }) : myTeams();
   var h = '<header class="top" style="padding-left:20px"><span class="logo" aria-hidden="true"></span><div class="ttl" style="margin-left:8px"><h1 style="font-size:16px">어디까지 했어?</h1></div>' + av(S.me, PERSONA_COL[S.me]) + '</header>';
@@ -487,7 +514,7 @@ V.home = function(){
     ts.forEach(function(t){
       var total = Math.max(1, t.members.length * t.stages.length), done = doneCount(t), late = lateCount(t), lnames = lateNames(t), lwho = lnames.length ? ' · ' + lnames[0] + (lnames.length > 1 ? ' 외 ' + (lnames.length-1) + '명' : '') : '';
       var chip = late ? '<span style="background:var(--late-bg);color:var(--late);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:500;white-space:nowrap" aria-label="기한 지남 ' + late + '칸, ' + esc(lnames.join(', ')) + '">지남 ' + late + esc(lwho) + '</span>' : (done === 0 ? '<span style="background:var(--lavender);color:var(--ink);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:500">새 팀</span>' : '<span style="background:var(--mint);color:var(--ink);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:500">순조로움</span>');
-      h += '<div class="sheet" style="--cat:' + teamCol(t.id) + '"><button class="line" data-a="openteam" data-id="' + t.id + '" style="padding:18px 0;align-items:flex-start">' + clover(done === total ? 'var(--cat)' : 'var(--empty)', done === total ? 'check' : '', 24) + '<div class="grow"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span class="t" style="color:var(--cat);font-weight:700">' + esc(t.name) + '</span>' + chip + '</div><div class="s">팀 마감 ' + longDate(t.due) + ', ' + dday(t.due) + '</div><div style="display:flex;align-items:center;gap:12px;margin-top:14px">' + stackOf(t) + '<div class="prog" style="flex:1 1 auto;background:var(--canvas)" aria-hidden="true"><i style="width:' + Math.round(done*100/total) + '%;background:var(--cat)"></i></div><span style="font-size:12px;color:var(--slate)">' + done + '/' + total + '</span></div></div></button></div>';
+      h += '<div class="sheet" style="--cat:' + teamCol(t.id) + '"><button class="line" data-a="openteam" data-id="' + t.id + '" style="padding:18px 0;align-items:flex-start">' + clover(done === total ? 'var(--cat)' : 'var(--empty)', done === total ? 'check' : '', 24) + '<div class="grow"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span class="t" style="color:var(--cat);font-weight:700">' + esc(t.name) + '</span>' + chip + '</div><div class="s">팀 마감 ' + longDate(t.due) + ', ' + dday(t.due) + '</div>' + stageBar(t, done, total) + '</div></button></div>';
     });
   }
   h += demoBar([['emptyHome','처음 써서 팀이 없을 때']]);
