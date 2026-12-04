@@ -750,7 +750,7 @@ function stageBar(t, done, total){
 
 V.home = function(){
   var ts = S.flags.emptyHome ? [] : S.flags.firstRun ? myTeams().filter(function(t){ return t.id.indexOf('new') === 0; }) : myTeams();
-  var h = '<header class="top home-top"><span class="logo" aria-hidden="true"></span><div class="ttl" style="margin-left:8px"><h1 style="font-size:16px">Baton</h1></div><button class="avbtn" data-a="me" aria-label="내 정보">' + av(S.me, PERSONA_COL[S.me]) + '</button><div class="hello"><h2>' + esc(S.me.slice(1)) + '님, 안녕하세요</h2>' + (ts.length ? '<p aria-label="조별과제 ' + ts.length + '개">' + IC.team + '조별과제 ' + ts.length + '</p>' : '') + '</div></header>';
+  var h = '<header class="top home-top"><span class="logo" aria-hidden="true"></span><div class="ttl" style="margin-left:8px"><h1 style="font-size:16px">Baton</h1></div><button class="avbtn" data-a="me" aria-label="내 정보">' + av('나', PERSONA_COL[S.me]) + '</button><div class="hello"><h2>' + esc(S.me.slice(1)) + '님, 안녕하세요</h2>' + (ts.length ? '<p aria-label="조별과제 ' + ts.length + '개">' + IC.team + '조별과제 ' + ts.length + '</p>' : '') + '</div></header>';
   h += '<div class="scroll" style="padding-bottom:96px">';
   if (!ts.length){
     h += '<div class="empty"><div class="ghost-row" aria-hidden="true"><i></i><i></i><i></i></div><h2>첫 팀 만들기</h2><p>받은 링크가 있다면 그 링크로</p><button class="btn primary" style="margin-top:20px;width:100%" data-a="create">새 팀 만들기</button></div>';
@@ -1057,7 +1057,7 @@ V.me = function(){
   var sw = function(k, label, icon){ return '<button class="mp-row" role="switch" aria-checked="' + !!n[k] + '" data-a="mtoggle" data-k="' + k + '">' + icon + '<span class="grow">' + label + '</span><span class="sw" aria-hidden="true"></span></button>'; };
   var h = top('내 정보');
   h += '<div class="scroll" style="padding-bottom:32px">';
-  h += '<div class="mp-card"><button class="mp-prof" data-a="rename" aria-label="이름 바꾸기, 지금 ' + esc(S.me) + '">' + av(S.me, PERSONA_COL[S.me]) + '<span class="grow"><span class="nm">' + esc(S.me) + '</span><span class="sb" style="display:block">카카오로 로그인됨</span></span>' + IC.chev + '</button>';
+  h += '<div class="mp-card"><button class="mp-prof" data-a="rename" aria-label="이름 바꾸기, 지금 ' + esc(S.me) + '">' + av('나', PERSONA_COL[S.me]) + '<span class="grow"><span class="nm">' + esc(S.me) + '</span><span class="sb" style="display:block">카카오로 로그인됨</span></span>' + IC.chev + '</button>';
   h += '<div class="mp-stats"><div><span>조별과제</span><b>' + st.teams + '개</b></div><div><span>올린 칸</span><b>' + st.up + '칸</b></div><div><span>지난 칸</span><b' + (st.late ? ' class="red"' : '') + '>' + st.late + '칸</b></div></div></div>';
   h += '<div class="mp-cap">계정</div><div class="mp-card"><button class="mp-row" data-a="rename">' + IC.pen + '<span class="grow">이름 바꾸기</span><span class="val">' + esc(S.me) + '</span>' + IC.chev + '</button></div>';
   h += '<div class="mp-cap">알림</div><div class="mp-card">' + sw('due', '마감 하루 전 알림', IC.bell) + sw('team', '팀원이 올리면 알림', IC.user) + sw('kakao', '카톡으로도 받기', IC.chat) + '</div>';
