@@ -368,6 +368,51 @@ html,body{background:#E9EDF2}
 .ribbon{border-radius:var(--r-card)}
 .toast{background:#1F2329;border-radius:12px}
 .guide .now{background:var(--primary)}
+
+/* ───────── 2026-12 디자인 개편 3: 아이콘·배치·글씨 ─────────
+   참고: 두 번째 예시 사진의 아이콘 모양(색 둥근 네모 + 흰 그림), 2열 타일 배치, 가볍고 단정한 글씨. 색감은 '디자인 개편 2' 그대로.
+   그대로 둔 것: 상태 색 규칙(F13), 클로버, 팀별 색, 화면 흐름과 기능 */
+:root{--f:'Apple SD Gothic Neo','Noto Sans KR',Pretendard,'Malgun Gothic',-apple-system,system-ui,sans-serif}
+html,body{letter-spacing:-.02em}
+.top h1{font-weight:600;font-size:17px}
+.big h1{font-size:22px}
+.big h1 b,.sec-h h2,.empty h2,.guide h2{font-weight:700}
+.dday{font-weight:700}
+.sec-h{padding:22px 20px 0}
+.sec-h h2{font-size:13px;font-weight:600;color:var(--text-2)}
+.sec-h span{font-size:12px}
+/* 홈 머리: 인사가 파란 띠 안으로 */
+.top.home-top{flex-wrap:wrap;align-items:flex-start;padding:22px 20px 22px;min-height:0}
+.home-top .hello{flex:1 0 100%;margin-top:16px}
+.home-top .hello h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.03em}
+.home-top .hello p{margin:4px 0 0;font-size:13px;color:rgba(255,255,255,.85);display:flex;align-items:center;gap:6px}
+.home-top .hello p svg{width:16px;height:16px}
+/* 색 둥근 네모 아이콘 (흰 그림) */
+.tic{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:14px;background:var(--c,var(--primary));color:#fff;flex:none}
+.tic svg{width:22px;height:22px}
+.tic .clv path[stroke]{stroke:var(--c)}
+.tic .n{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--red-text,#E5484D);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff}
+.tic .n.soft{background:var(--late-soft);color:#fff}
+/* 홈 팀 타일 2열 */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 16px 0}
+.tile{position:relative;display:flex;flex-direction:column;align-items:stretch;text-align:left;min-height:150px;padding:16px 14px 14px;border:none;border-radius:var(--r-card);background:#fff;box-shadow:var(--card-shadow);font:inherit;color:inherit;cursor:pointer}
+.tile:active{background:#F7F9FB}
+.tile .nm{font-size:15px;font-weight:700;line-height:1.35;color:var(--ink);padding-right:4px}
+.tile .sb{margin-top:4px;font-size:12px;color:var(--text-2)}
+.tile .nx{margin-top:8px;font-size:12px;color:var(--ink)}
+.tile .nx b{font-weight:600}
+.tile .stg{margin-top:auto;padding-top:12px;padding-right:52px}
+.tile .stg-i i{height:4px}
+.tile .stg-i span{display:none}
+.tile .tic{position:absolute;right:12px;bottom:12px;width:40px;height:40px;border-radius:12px}
+/* 새 팀 만들기: 둥근 + 버튼 */
+.fab{position:absolute;right:20px;bottom:24px;width:56px;height:56px;border-radius:50%;border:none;background:var(--primary);color:#fff;box-shadow:0 6px 16px rgba(31,111,229,.35);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5}
+.fab svg{width:26px;height:26px}
+.phone,.screen{position:relative}
+/* 팀 화면 도구: 아이콘 타일 3칸 */
+.tools.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:18px 16px 0}
+.tgrid button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 4px 12px;border:none;border-radius:var(--r-card);background:#fff;box-shadow:var(--card-shadow);font:inherit;font-size:12px;font-weight:500;color:var(--ink);cursor:pointer}
+.tgrid .tic{width:40px;height:40px;border-radius:12px}
 </style>
 </head>
 <body>
@@ -537,6 +582,10 @@ var IC = {
   file:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg>',
   link:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
   share:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg>',
+  plus:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  stages:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M4 12h16M4 18h7"/><circle cx="17" cy="6" r="2"/><circle cx="14" cy="18" r="2"/></svg>',
+  box:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>',
+  chart:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>',
   up:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 20h16"/></svg>'
 };
 var COLS = ['#EEEEEE'];
@@ -615,8 +664,8 @@ function stageBar(t, done, total){
 
 V.home = function(){
   var ts = S.flags.emptyHome ? [] : S.flags.firstRun ? myTeams().filter(function(t){ return t.id.indexOf('new') === 0; }) : myTeams();
-  var h = '<header class="top" style="padding-left:20px"><span class="logo" aria-hidden="true"></span><div class="ttl" style="margin-left:8px"><h1 style="font-size:16px">어디까지 했어?</h1></div>' + av(S.me, PERSONA_COL[S.me]) + '</header>';
-  h += '<div class="scroll"><div class="big" style="padding-top:12px"><div class="hi"><h1><b>' + esc(S.me.slice(1)) + '님</b></h1>' + (ts.length ? '<span class="kpi" aria-label="조별과제 ' + ts.length + '개">' + IC.team + '<b>' + ts.length + '</b></span>' : '') + '</div></div>';
+  var h = '<header class="top home-top"><span class="logo" aria-hidden="true"></span><div class="ttl" style="margin-left:8px"><h1 style="font-size:16px">어디까지 했어?</h1></div>' + av(S.me, PERSONA_COL[S.me]) + '<div class="hello"><h2>' + esc(S.me.slice(1)) + '님, 안녕하세요</h2>' + (ts.length ? '<p aria-label="조별과제 ' + ts.length + '개">' + IC.team + '조별과제 ' + ts.length + '</p>' : '') + '</div></header>';
+  h += '<div class="scroll" style="padding-bottom:96px">';
   if (!ts.length){
     h += '<div class="empty"><div class="ghost-row" aria-hidden="true"><i></i><i></i><i></i></div><h2>첫 팀 만들기</h2><p>받은 링크가 있다면 그 링크로</p><button class="btn primary" style="margin-top:20px;width:100%" data-a="create">새 팀 만들기</button></div>';
   } else {
@@ -625,15 +674,19 @@ V.home = function(){
     if (best){
       h += '<button class="hero" style="border:none;width:calc(100% - 32px);text-align:left;cursor:pointer" data-a="upload" data-team="' + best.t.id + '" data-i="' + best.i + '"><div class="row"><p style="font-size:13px">가장 먼저 할 것</p><span style="background:' + ((best.d - TODAY) <= 86400000 ? 'var(--red-text)' : 'rgba(255,255,255,.2)') + ';border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600">' + dday(best.d) + '</span></div><div style="font-size:20px;font-weight:600;line-height:1.35">' + esc(best.t.name) + '<br>‘' + esc(best.t.stages[best.i].label) + '’ 올리기</div><p>' + longDate(best.d) + '까지</p></button>';
     }
-    h += '<div class="sec-h"><h2>내 팀</h2><span>' + ts.length + '개</span></div>';
+    h += '<div class="sec-h"><h2>내 팀</h2></div><div class="tiles">';
     ts.forEach(function(t){
       var total = Math.max(1, t.members.length * t.stages.length), done = doneCount(t), late = lateCount(t), lnames = lateNames(t), lwho = lnames.length ? ' · ' + lnames[0] + (lnames.length > 1 ? ' 외 ' + (lnames.length-1) + '명' : '') : '';
       var chip = late ? '<span style="background:var(--late-bg);color:' + (lnames.indexOf('나') >= 0 ? 'var(--late)' : 'var(--late-soft-ink)') + ';border-radius:999px;padding:3px 10px;font-size:12px;font-weight:500;white-space:nowrap" aria-label="기한 지남 ' + late + '칸, ' + esc(lnames.join(', ')) + '">지남 ' + late + esc(lwho) + '</span>' : (done === 0 ? '<span style="background:var(--lavender);color:var(--ink);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:500">새 팀</span>' : '<span style="background:var(--mint);color:var(--ink);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:500">순조로움</span>');
-      h += '<div class="sheet" style="--cat:' + teamCol(t.id) + '"><button class="line" data-a="openteam" data-id="' + t.id + '" style="padding:18px 0;align-items:flex-start">' + clover(done === total ? 'var(--cat)' : 'var(--empty)', done === total ? 'check' : '', 24) + '<div class="grow"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span class="t" style="color:var(--cat);font-weight:700">' + esc(t.name) + '</span>' + chip + '</div><div class="s">팀 마감 ' + longDate(t.due) + ', ' + dday(t.due) + '</div>' + stageBar(t, done, total) + '</div></button></div>';
+      var m = meIn(t), ni = m ? nextIdx(m) : -1, myLate = lnames.indexOf('나') >= 0;
+      var nx = ni < 0 ? '내 칸 다 올림 ✓' : '내 다음 <b>‘' + esc(t.stages[ni].label) + '’</b> ' + dday(cellDue(t,m,ni));
+      var bar = stageBar(t, done, total); bar = bar.slice(bar.indexOf('<div class="stg"') >= 0 ? bar.indexOf('<div class="stg"') : bar.length);
+      h += '<button class="tile" style="--cat:' + teamCol(t.id) + '" data-a="openteam" data-id="' + t.id + '" aria-label="' + esc(t.name) + (late ? ', 기한 지남 ' + late + '칸 ' + esc(lnames.join(', ')) : '') + '"><span class="nm">' + esc(t.name) + '</span><span class="sb">마감 ' + md(t.due) + ' · ' + dday(t.due) + '</span><span class="nx">' + nx + '</span>' + bar + '<span class="tic" style="--c:' + teamCol(t.id) + '">' + clover('#fff', done === total ? 'check' : '', 24) + (late ? '<span class="n' + (myLate ? '' : ' soft') + '">' + late + '</span>' : '') + '</span></button>';
     });
   }
+  if (ts.length) h += '</div>';
   h += demoBar([['emptyHome','처음 써서 팀이 없을 때']]);
-  h += '</div>' + (ts.length ? '<div class="bar"><button class="btn primary grow" data-a="create">새 팀 만들기</button></div>' : '');
+  h += '</div>' + (ts.length ? '<button class="fab" data-a="create" aria-label="새 팀 만들기">' + IC.plus + '</button>' : '');
   return h;
 };
 
@@ -760,7 +813,7 @@ V.team = function(p){
   var notes = [];
   t.members.forEach(function(mm){ mm.cells.forEach(function(c,i){ if (c.s==='ext') notes.push(mm.name + '님 ‘' + t.stages[i].label + '’ ' + dueTime(c.due) + '까지 연장, ' + c.reason); if (c.s==='taken') notes.push(c.by + '님이 ' + mm.name + '님의 ‘' + t.stages[i].label + '’를 이어서 맡아요'); }); });
   if (notes.length) h += '<p class="hint" style="padding:0 20px">' + notes.map(esc).join('<br>') + '</p>';
-  h += '<div class="tools"><button class="btn small" data-a="editstages" data-team="' + t.id + '">단계와 파트 고치기</button><button class="btn small" data-a="files" data-team="' + t.id + '">결과물 모아보기</button><button class="btn small" data-a="contrib" data-team="' + t.id + '">기여 기록</button></div>';
+  h += '<div class="tools tgrid"><button data-a="editstages" data-team="' + t.id + '"><span class="tic" style="--c:#5B7CFA">' + IC.stages + '</span>단계·파트</button><button data-a="files" data-team="' + t.id + '"><span class="tic" style="--c:#F2994A">' + IC.box + '</span>결과물</button><button data-a="contrib" data-team="' + t.id + '"><span class="tic" style="--c:#27AE60">' + IC.chart + '</span>기여 기록</button></div>';
   h += demoBar([['noPart','맡은 파트가 없을 때'],['allDone','내 칸을 다 올렸을 때']]);
   h += '</div>';
   h += allDone ? '<div class="bar"><div class="note ok" style="margin:0;flex:1 1 auto">내 칸 다 올렸어요 ✓</div></div>' : '<div class="bar"><button class="btn grow" data-a="extend" data-team="' + t.id + '">연장</button><button class="btn primary grow2" data-a="upload" data-team="' + t.id + '">내 결과물 올리기</button></div>';
