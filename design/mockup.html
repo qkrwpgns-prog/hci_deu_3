@@ -499,6 +499,10 @@ input[type="date"]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.6}
 .stack .av.pf{border-color:#fff}
 .hero .stack .av.pf{border:2px solid rgba(255,255,255,.7)}
 
+/* 클로버 색 (12/04 팀 요청): 올림 = 쨍한 초록, 내 차례 = 검정 대신 밝은 색 + 흰 화살표 */
+:root{--done:#16C25F;--done-ink:#0A8F43;--turn:#8FA6FF}
+.stamp.done{color:var(--done-ink)}
+
 /* ───────── 최종 목업: 휴대폰 화면 하나만 꽉 차게 ───────── */
 html,body{background:var(--bg-grad);min-height:100%}
 body{display:block;padding:0;margin:0}
@@ -729,12 +733,12 @@ function top(title, sub, opts){
 function stamp(t, m, i, col, isMe){
   var c = m.cells[i], late = isLate(t,m,i) && c.s!=='done', nxt = isMe && i === nextIdx(m);
   var label = t.stages[i].label + ' ';
-  if (c.s==='done') return '<span class="slot"><span class="stamp done" aria-label="' + label + md(c.at) + ' 올림' + (stName(c) ? ', ' + stName(c) : '') + '">' + clover('var(--cat)','check') + '올림<small>' + (stName(c) || md(c.at)) + '</small></span></span>';
+  if (c.s==='done') return '<span class="slot"><span class="stamp done" aria-label="' + label + md(c.at) + ' 올림' + (stName(c) ? ', ' + stName(c) : '') + '">' + clover('var(--done)','check') + '올림<small>' + (stName(c) || md(c.at)) + '</small></span></span>';
   if (c.s==='pre') return '<span class="slot"><span class="stamp todo" aria-label="' + label + '팀에 들어오기 전 단계">' + clover('var(--empty)') + '—<small>들어오기 전</small></span></span>';
   if (c.s==='taken') return '<span class="slot"><span class="stamp ext" aria-label="' + label + esc(c.by) + '님이 이어서 맡음">' + clover('var(--act-repeat)','up') + esc(c.by.slice(1)) + '<small>이어 맡음</small></span></span>';
   if (late) return '<span class="slot"><span class="stamp late' + (isMe ? '' : ' other') + '" aria-label="' + label + '기한 지남">' + clover(isMe ? 'var(--sunday)' : 'var(--late-soft)','late') + '지남<small>' + md(cellDue(t,m,i)) + '</small></span></span>';
   if (c.s==='ext') return '<span class="slot"><span class="stamp ext" aria-label="' + label + md(c.due) + '까지 연장">' + clover('var(--act-repeat)','ext') + '연장<small>~' + md(c.due) + '</small></span></span>';
-  if (nxt) return '<span class="slot"><span class="stamp next" aria-label="' + label + '내 차례">' + clover('var(--black)','up') + '내 차례<small>~' + md(cellDue(t,m,i)) + '</small></span></span>';
+  if (nxt) return '<span class="slot"><span class="stamp next" aria-label="' + label + '내 차례">' + clover('var(--turn)','up') + '내 차례<small>~' + md(cellDue(t,m,i)) + '</small></span></span>';
   return '<span class="slot"><span class="stamp todo" aria-label="' + label + '기한 전">' + clover('var(--empty)') + '기한 전</span></span>';
 }
 function stackOf(t){ return '<span class="stack" aria-hidden="true">' + t.members.map(function(mm, mi){ return av(mm.name, colOf(t, mi)); }).join('') + '</span>'; }
@@ -802,15 +806,15 @@ V.home = function(){
 
 /* F10: 소개는 한 장에 제목 한 줄 + 아이콘 3개. 긴 설명 문장은 아이콘과 짧은 이름으로 바꿈 */
 var ONB = [
-  {t:'누가 어디까지 했는지<br>한눈에', k:function(){ return [[clover('var(--cat)','check',22),'올림'],[clover('var(--black)','up',22),'내 차례'],[clover('var(--sunday)','late',22),'지남']]; }},
+  {t:'누가 어디까지 했는지<br>한눈에', k:function(){ return [[clover('var(--done)','check',22),'올림'],[clover('var(--turn)','up',22),'내 차례'],[clover('var(--sunday)','late',22),'지남']]; }},
   {t:'올리면 끝,<br>체크는 필요 없어요', k:function(){ return [[IC.file,'파일'],[IC.link,'링크'],['<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>','메모']]; }},
   {t:'늦을 땐<br>사유만 골라요', k:function(){ return [[IC.bell,'하루 전 알림'],['<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8.5 12l2.2 2.2 4.8-4.6"/></svg>','사유 고르기'],[clover('var(--act-repeat)','ext',22),'팀엔 연장만']]; }}
 ];
 function onbKeys(o){ return '<ul class="onb-k">' + o.k().map(function(x){ return '<li><span class="onb-ic">' + x[0] + '</span>' + x[1] + '</li>'; }).join('') + '</ul>'; }
 function onbArt(i){
   var row = function(n, c1, g1, c2, g2, c3, g3){ return '<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--pill)">' + av(n, '', true) + '<span style="flex:1 1 auto;font-size:13px;font-weight:700">' + n + '</span>' + clover(c1, g1, 26) + clover(c2, g2, 26) + clover(c3, g3, 26) + '</div>'; };
-  if (i === 0) return '<div class="sheet" style="margin:0;padding:6px 16px 8px">' + row('김민수','var(--cat)','check','var(--cat)','check','var(--black)','up') + row('이수아','var(--cat)','check','var(--empty)','','var(--empty)','') + row('정예린','var(--sunday)','late','var(--empty)','','var(--empty)','') + '</div>';
-  if (i === 1) return '<div class="sheet" style="margin:0;padding:18px 16px;display:flex;align-items:center;gap:12px"><div style="flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px;background:var(--pill);border-radius:999px;padding:10px 14px;font-size:13px;white-space:nowrap;overflow:hidden">' + IC.file + '<span style="overflow:hidden;text-overflow:ellipsis">4P_분석_초안.docx</span></div><span aria-hidden="true" style="font-weight:700">›</span>' + clover('var(--cat)','check',36) + '</div>';
+  if (i === 0) return '<div class="sheet" style="margin:0;padding:6px 16px 8px">' + row('김민수','var(--done)','check','var(--done)','check','var(--turn)','up') + row('이수아','var(--done)','check','var(--empty)','','var(--empty)','') + row('정예린','var(--sunday)','late','var(--empty)','','var(--empty)','') + '</div>';
+  if (i === 1) return '<div class="sheet" style="margin:0;padding:18px 16px;display:flex;align-items:center;gap:12px"><div style="flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px;background:var(--pill);border-radius:999px;padding:10px 14px;font-size:13px;white-space:nowrap;overflow:hidden">' + IC.file + '<span style="overflow:hidden;text-overflow:ellipsis">4P_분석_초안.docx</span></div><span aria-hidden="true" style="font-weight:700">›</span>' + clover('var(--done)','check',36) + '</div>';
   return '<div class="sheet" style="margin:0;padding:16px;display:flex;flex-direction:column;gap:10px"><div class="chips"><span class="chip" aria-pressed="true" style="pointer-events:none;display:inline-flex;align-items:center">알바·일정 겹침</span><span class="chip" style="pointer-events:none;display:inline-flex;align-items:center">다른 과제 마감</span></div><div style="display:flex;align-items:center;gap:10px;background:var(--pill);border-radius:16px;padding:10px 12px;font-size:13px">' + clover('var(--act-repeat)','ext',24) + '한도윤님이 ‘초안’ 칸을 1일 연장했어요</div></div>';
 }
 V.onboard = function(p){
