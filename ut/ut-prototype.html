@@ -451,6 +451,40 @@ html,body{background:#E7EAF3}
 input[type="date"]{font-size:16px!important;cursor:pointer;-webkit-appearance:none;appearance:none;display:block;line-height:normal;text-align:left;color:var(--ink)}
 input[type="date"]::-webkit-date-and-time-value{text-align:left;margin:0}
 input[type="date"]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.6}
+
+/* 16 내 정보: 참고 사진(마이페이지)의 배치 — 프로필, 숫자 3칸, 왼쪽 아이콘 목록 묶음. 우리 웹에 맞는 항목만 */
+.top .avbtn{border:none;background:none;padding:0;cursor:pointer;border-radius:50%;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center}
+.mp-card{margin:12px 16px 0;background:#fff;border-radius:var(--r-card);box-shadow:var(--card-shadow);overflow:hidden}
+.mp-prof{display:flex;align-items:center;gap:14px;padding:18px 16px;width:100%;border:none;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.mp-prof .av{width:56px;height:56px;font-size:22px}
+.mp-prof .nm{font-size:18px;font-weight:700}
+.mp-prof .sb{font-size:12px;color:var(--text-2);margin-top:2px}
+.mp-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #EBEDF3}
+.mp-stats div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 4px 16px}
+.mp-stats div + div{border-left:1px solid #EBEDF3}
+.mp-stats span{font-size:12px;color:var(--text-2)}
+.mp-stats b{font-size:18px;font-weight:700;color:var(--primary)}
+.mp-stats b.red{color:var(--red-text)}
+.mp-row{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:0 16px;border:none;border-top:1px solid #EBEDF3;background:none;font:inherit;font-size:15px;color:var(--ink);text-align:left;cursor:pointer}
+.mp-card .mp-row:first-child{border-top:none}
+.mp-row > svg:first-child{color:var(--text-2);flex:none}
+.mp-row .grow{flex:1 1 auto;min-width:0}
+.mp-row .val{font-size:13px;color:var(--text-2);white-space:nowrap}
+.mp-row .chev{color:#B4BACA}
+.mp-row.static{cursor:default}
+.mp-row.out{color:var(--red-text)}
+.mp-row.out > svg:first-child{color:var(--red-text)}
+.sw{position:relative;flex:none;width:46px;height:28px;border-radius:14px;background:#D3D8E3;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s}
+.mp-row[aria-checked="true"] .sw{background:var(--primary)}
+.mp-row[aria-checked="true"] .sw::after{transform:translateX(18px)}
+.mp-cap{padding:20px 20px 0;font-size:13px;font-weight:600;color:var(--text-2)}
+/* 17 로그인 */
+.login{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px}
+.login .logo{width:64px;height:64px}
+.login h1{margin:18px 0 6px;font-size:30px;font-weight:700}
+.login p{margin:0;color:var(--text-2);font-size:15px}
+.btn.kakao{background:#FEE500;border:none;color:#191600}
 </style>
 </head>
 <body>
@@ -557,7 +591,7 @@ var SCEN = [
 var S = null;
 function reset(scen){
   var d = seed();
-  S = {scen:scen, me:scen ? scen.me : '김민수', teams:d.teams, teamAlerts:d.teamAlerts, stack:[], step:0, flags:{}};
+  S = {scen:scen, me:scen ? scen.me : '김민수', teams:d.teams, teamAlerts:d.teamAlerts, stack:[], step:0, flags:{}, notif:{due:true, team:true, kakao:false}};
   // 시나리오별 나에게만 알림
   S.mine = {};
   var meName = scen ? scen.me : '김민수';
@@ -621,6 +655,12 @@ var IC = {
   file:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg>',
   link:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
   share:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg>',
+  user:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+  pen:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
+  chat:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4c5 0 9 3.1 9 7s-4 7-9 7c-.9 0-1.8-.1-2.6-.3L5 20l1-3.6C4.2 15.1 3 13.2 3 11c0-3.9 4-7 9-7z"/></svg>',
+  book:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>',
+  info:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',
+  out:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 16l-4-4 4-4M6 12h10"/></svg>',
   plus:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
   stages:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M4 12h16M4 18h7"/><circle cx="17" cy="6" r="2"/><circle cx="14" cy="18" r="2"/></svg>',
   box:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>',
@@ -703,7 +743,7 @@ function stageBar(t, done, total){
 
 V.home = function(){
   var ts = S.flags.emptyHome ? [] : S.flags.firstRun ? myTeams().filter(function(t){ return t.id.indexOf('new') === 0; }) : myTeams();
-  var h = '<header class="top home-top"><span class="logo" aria-hidden="true"></span><div class="ttl" style="margin-left:8px"><h1 style="font-size:16px">Baton</h1></div>' + av(S.me, PERSONA_COL[S.me]) + '<div class="hello"><h2>' + esc(S.me.slice(1)) + '님, 안녕하세요</h2>' + (ts.length ? '<p aria-label="조별과제 ' + ts.length + '개">' + IC.team + '조별과제 ' + ts.length + '</p>' : '') + '</div></header>';
+  var h = '<header class="top home-top"><span class="logo" aria-hidden="true"></span><div class="ttl" style="margin-left:8px"><h1 style="font-size:16px">Baton</h1></div><button class="avbtn" data-a="me" aria-label="내 정보">' + av(S.me, PERSONA_COL[S.me]) + '</button><div class="hello"><h2>' + esc(S.me.slice(1)) + '님, 안녕하세요</h2>' + (ts.length ? '<p aria-label="조별과제 ' + ts.length + '개">' + IC.team + '조별과제 ' + ts.length + '</p>' : '') + '</div></header>';
   h += '<div class="scroll" style="padding-bottom:96px">';
   if (!ts.length){
     h += '<div class="empty"><div class="ghost-row" aria-hidden="true"><i></i><i></i><i></i></div><h2>첫 팀 만들기</h2><p>받은 링크가 있다면 그 링크로</p><button class="btn primary" style="margin-top:20px;width:100%" data-a="create">새 팀 만들기</button></div>';
@@ -748,7 +788,7 @@ V.onboard = function(p){
   h += '<div class="scroll onb-in" style="display:flex;flex-direction:column;justify-content:center;padding-bottom:48px"><div style="padding:8px 24px 0;height:220px;display:flex;flex-direction:column;justify-content:center">' + onbArt(i) + '</div>';
   h += '<div class="big" style="padding-top:24px"><h1><b>' + o.t + '</b></h1>' + onbKeys(o) + '</div>';
   h += '<div style="display:flex;gap:6px;padding:8px 24px 0" aria-label="소개 ' + (i+1) + ' / ' + ONB.length + '">' + ONB.map(function(_, k){ return '<i style="height:6px;border-radius:3px;background:' + (k === i ? 'var(--black)' : 'var(--empty)') + ';width:' + (k === i ? '22px' : '6px') + '"></i>'; }).join('') + '</div></div>';
-  h += last ? '<div class="bar" style="flex-direction:column"><button class="btn primary grow" style="width:100%" data-a="onbcreate">새 팀 만들기</button><button class="btn grow" style="width:100%" data-a="tojoin">받은 링크로 들어가기</button></div>'
+  h += last && p.replay ? '<div class="bar"><button class="btn primary grow" data-a="onbskip">다 봤어요</button></div>' : last ? '<div class="bar" style="flex-direction:column"><button class="btn primary grow" style="width:100%" data-a="onbcreate">새 팀 만들기</button><button class="btn grow" style="width:100%" data-a="tojoin">받은 링크로 들어가기</button></div>'
             : '<div class="bar"><button class="btn primary grow" data-a="onbnext">다음</button></div>';
   return h;
 };
@@ -984,6 +1024,41 @@ V.help = function(p){
   return h;
 };
 
+/* 16 내 정보 (오른쪽 위 이름 버튼). 로그인·로그아웃, 알림, 이름 바꾸기 */
+function myStats(){ var up = 0, late = 0; myTeams().forEach(function(t){ var m = meIn(t); m.cells.forEach(function(c, i){ if (c.s==='done') up++; else if (c.s!=='taken' && isLate(t,m,i)) late++; }); }); return {teams:myTeams().length, up:up, late:late}; }
+V.me = function(){
+  var st = myStats(), n = S.notif;
+  var sw = function(k, label, icon){ return '<button class="mp-row" role="switch" aria-checked="' + !!n[k] + '" data-a="mtoggle" data-k="' + k + '">' + icon + '<span class="grow">' + label + '</span><span class="sw" aria-hidden="true"></span></button>'; };
+  var h = top('내 정보');
+  h += '<div class="scroll" style="padding-bottom:32px">';
+  h += '<div class="mp-card"><button class="mp-prof" data-a="rename" aria-label="이름 바꾸기, 지금 ' + esc(S.me) + '">' + av(S.me, PERSONA_COL[S.me]) + '<span class="grow"><span class="nm">' + esc(S.me) + '</span><span class="sb" style="display:block">카카오로 로그인됨</span></span>' + IC.chev + '</button>';
+  h += '<div class="mp-stats"><div><span>조별과제</span><b>' + st.teams + '개</b></div><div><span>올린 칸</span><b>' + st.up + '칸</b></div><div><span>지난 칸</span><b' + (st.late ? ' class="red"' : '') + '>' + st.late + '칸</b></div></div></div>';
+  h += '<div class="mp-cap">계정</div><div class="mp-card"><button class="mp-row" data-a="rename">' + IC.pen + '<span class="grow">이름 바꾸기</span><span class="val">' + esc(S.me) + '</span>' + IC.chev + '</button></div>';
+  h += '<div class="mp-cap">알림</div><div class="mp-card">' + sw('due', '마감 하루 전 알림', IC.bell) + sw('team', '팀원이 올리면 알림', IC.user) + sw('kakao', '카톡으로도 받기', IC.chat) + '</div>';
+  h += '<div class="mp-cap">서비스</div><div class="mp-card"><button class="mp-row" data-a="replayonb">' + IC.book + '<span class="grow">사용 방법 다시 보기</span>' + IC.chev + '</button><div class="mp-row static">' + IC.info + '<span class="grow">버전 정보</span><span class="val">최신 버전</span></div></div>';
+  h += '<div class="mp-card" style="margin-top:20px"><button class="mp-row out" data-a="logout">' + IC.out + '<span class="grow">로그아웃</span></button></div>';
+  return h + '</div>';
+};
+V.rename = function(){
+  var h = top('이름 바꾸기');
+  h += '<div class="scroll"><div class="sheet"><div class="pad"><label class="label" for="nm-in">이름</label><input class="field" id="nm-in" maxlength="10" value="' + esc(S.me) + '" autocomplete="name"><p class="hint">팀원에게 이 이름으로 보여요</p><p class="err" id="nm-err" hidden>이름을 입력해 주세요.</p></div></div></div>';
+  return h + '<div class="bar"><button class="btn primary grow" data-a="savename">저장</button></div>';
+};
+/* 17 로그인 (로그아웃 뒤) */
+V.login = function(){
+  var h = '<div class="scroll" style="display:flex;flex-direction:column"><div class="login"><span class="logo" aria-hidden="true"></span><h1>Baton</h1><p>조별과제, 어디까지 했는지 한눈에</p></div></div>';
+  return h + '<div class="bar" style="flex-direction:column"><button class="btn kakao grow" style="width:100%" data-a="login">카카오로 로그인</button><button class="btn grow" style="width:100%" data-a="login">학교 이메일로 로그인</button></div>';
+};
+function renameMe(nm){
+  var old = S.me; if (nm === old) return;
+  S.teams.forEach(function(t){
+    t.members.forEach(function(m){ if (m.name === old) m.name = nm; m.cells.forEach(function(c){ if (c.by === old) c.by = nm; if (c.checks) c.checks = c.checks.map(function(x){ return x === old ? nm : x; }); }); });
+    if (t.final && t.final.checks) t.final.checks = t.final.checks.map(function(x){ return x === old ? nm : x; });
+  });
+  if (PERSONA_COL[old]) PERSONA_COL[nm] = PERSONA_COL[old];
+  S.me = nm;
+}
+
 V.alerts = function(p){
   var t = team(p.team), tab = p.tab || 'team';
   var teamA = S.teamAlerts[t.id] || [], mineA = S.mine[t.id] || [];
@@ -1176,7 +1251,7 @@ V.errupload = function(p){
 };
 
 /* ───────── 렌더 ───────── */
-var SID_NAME = {'00':'온보딩','01':'홈 · 내 팀 목록','02':'팀 만들기','03':'링크 공유','04':'링크로 들어오기','05':'단계·파트 정하기','06':'팀 진행','06-b':'올린 직후','07':'팀원 파트 · 결과물 보기','07-b':'내 파트','07-c':'기한 지남 팀원','08':'결과물 올리기','09':'연장','09-b':'도움 요청','10':'알림 · 팀 알림','10-b':'알림 · 나에게만','11':'빈 상태','12-A':'오류 · 잘못된 링크','12-B':'오류 · 업로드 실패','14':'결과물 모아보기','15':'기여 기록','15-b':'기여 기록 한눈에 보기'};
+var SID_NAME = {'00':'온보딩','01':'홈 · 내 팀 목록','02':'팀 만들기','03':'링크 공유','04':'링크로 들어오기','05':'단계·파트 정하기','06':'팀 진행','06-b':'올린 직후','07':'팀원 파트 · 결과물 보기','07-b':'내 파트','07-c':'기한 지남 팀원','08':'결과물 올리기','09':'연장','09-b':'도움 요청','10':'알림 · 팀 알림','10-b':'알림 · 나에게만','11':'빈 상태','12-A':'오류 · 잘못된 링크','12-B':'오류 · 업로드 실패','14':'결과물 모아보기','15':'기여 기록','15-b':'기여 기록 한눈에 보기','16':'내 정보','16-b':'이름 바꾸기','17':'로그인'};
 function screenId(){
   var c = S.cur, p = c.p || {}, t = p.team ? team(p.team) : null;
   switch (c.name){
@@ -1187,6 +1262,7 @@ function screenId(){
     case 'alerts': return p.tab === 'mine' ? '10-b' : '10';
     case 'errlink': return '12-A'; case 'errupload': return '12-B';
     case 'files': case 'fpreview': return '14'; case 'contrib': return '15'; case 'cchart': return '15-b';
+    case 'me': return '16'; case 'rename': return '16-b'; case 'login': return '17';
   }
   return '';
 }
@@ -1317,6 +1393,7 @@ document.addEventListener('click', function(e){
   var a = b.getAttribute('data-a'), d = b.dataset;
   var t = d.team ? team(d.team) : null;
   if (UT && UTS.task && b.closest('#app')) UTS.taps++;
+  if (S.cur && S.cur.p && S.cur.p.replay && (a === 'onbskip' || a === 'onbcreate' || a === 'tojoin')) { back(); return; } /* 내 정보에서 다시 본 소개는 끝나면 돌아감 */
   switch(a){
     case 'uttask': utBegin(+d.n); break;
     case 'utscen': utBegin(null, d.id); break;
@@ -1381,6 +1458,13 @@ document.addEventListener('click', function(e){
       if (S.scen && S.scen.id==='C') finish(); renderGuide();
       break; }
     case 'openteam': go('team', {team:d.id}); break;
+    case 'me': go('me'); break;
+    case 'rename': go('rename'); break;
+    case 'savename': { var nin = document.getElementById('nm-in'), nv = nin.value.trim(); if (!nv){ document.getElementById('nm-err').hidden = false; nin.focus(); break; } renameMe(nv); back(); toast('이름을 바꿨어요.'); break; }
+    case 'mtoggle': S.notif[d.k] = !S.notif[d.k]; render(); var tg = document.querySelector('[data-a="mtoggle"][data-k="' + d.k + '"]'); if (tg) tg.focus(); break;
+    case 'replayonb': go('onboard', {i:0, replay:1}); break;
+    case 'logout': resetTo([['login']]); break;
+    case 'login': resetTo([['home']]); toast('로그인했어요.'); break;
     case 'create': S.flags.create = null; go('create'); break;
     case 'ctype': S.flags.create.type = d.v; S.flags.create.name = document.getElementById('c-name').value; S.flags.create.due = document.getElementById('c-due').value; render(); break;
     case 'docreate': {
