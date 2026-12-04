@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>어디까지 했어? 프로토타입</title>
+<title>Baton 프로토타입</title>
 <style>
 /* (2026-12 개편 전 기본값. 아래 '디자인 개편' 블록이 덮어씀) todo mate 스타일: 흰 종이 위 흑백 크롬, 색은 팀(카테고리) 색에서만. 진행 칸은 네잎 클로버로 채워진다. 그림자 없음, 칩·버튼은 완전한 필. */
 :root{
@@ -667,7 +667,7 @@ var V = {};
 
 V.start = function(){
   if (UT) return utStart();
-  var h = '<div class="scroll"><div class="big" style="padding-top:28px"><span class="logo" aria-hidden="true" style="display:block;width:44px;height:44px;border-radius:14px;margin-bottom:18px"></span><h1><b>어디까지 했어?</b></h1><p>조별과제에서 서로 어디까지 했는지 한 보드에서 보는 앱이에요. 사람을 고르면 그 사람 휴대폰 화면으로 처음부터 따라가 봐요.</p><p style="font-size:13px">기준 날짜: 2026년 11월 15일 일요일</p></div>';
+  var h = '<div class="scroll"><div class="big" style="padding-top:28px"><span class="logo" aria-hidden="true" style="display:block;width:44px;height:44px;border-radius:14px;margin-bottom:18px"></span><h1><b>Baton</b></h1><p>조별과제에서 서로 어디까지 했는지 한 보드에서 보는 앱이에요. 사람을 고르면 그 사람 휴대폰 화면으로 처음부터 따라가 봐요.</p><p style="font-size:13px">기준 날짜: 2026년 11월 15일 일요일</p></div>';
   h += '<div class="sheet">';
   SCEN.forEach(function(sc){
     h += '<button class="line" data-a="scen" data-id="' + sc.id + '">' + av(sc.me, PERSONA_COL[sc.me]) + '<div class="grow"><div class="t">' + esc(sc.title) + '</div><div class="s">' + esc(sc.why) + '</div></div>' + IC.chev + '</button>';
@@ -697,7 +697,7 @@ function stageBar(t, done, total){
 
 V.home = function(){
   var ts = S.flags.emptyHome ? [] : S.flags.firstRun ? myTeams().filter(function(t){ return t.id.indexOf('new') === 0; }) : myTeams();
-  var h = '<header class="top home-top"><span class="logo" aria-hidden="true"></span><div class="ttl" style="margin-left:8px"><h1 style="font-size:16px">어디까지 했어?</h1></div>' + av(S.me, PERSONA_COL[S.me]) + '<div class="hello"><h2>' + esc(S.me.slice(1)) + '님, 안녕하세요</h2>' + (ts.length ? '<p aria-label="조별과제 ' + ts.length + '개">' + IC.team + '조별과제 ' + ts.length + '</p>' : '') + '</div></header>';
+  var h = '<header class="top home-top"><span class="logo" aria-hidden="true"></span><div class="ttl" style="margin-left:8px"><h1 style="font-size:16px">Baton</h1></div>' + av(S.me, PERSONA_COL[S.me]) + '<div class="hello"><h2>' + esc(S.me.slice(1)) + '님, 안녕하세요</h2>' + (ts.length ? '<p aria-label="조별과제 ' + ts.length + '개">' + IC.team + '조별과제 ' + ts.length + '</p>' : '') + '</div></header>';
   h += '<div class="scroll" style="padding-bottom:96px">';
   if (!ts.length){
     h += '<div class="empty"><div class="ghost-row" aria-hidden="true"><i></i><i></i><i></i></div><h2>첫 팀 만들기</h2><p>받은 링크가 있다면 그 링크로</p><button class="btn primary" style="margin-top:20px;width:100%" data-a="create">새 팀 만들기</button></div>';
@@ -763,10 +763,10 @@ V.create = function(){
 
 V.share = function(p){
   var t = team(p.team), h = top(p.again ? '팀 링크 다시 보내기' : '팀을 만들었어요', esc(t.name), p.again ? {} : {backA:'tohome'});
-  h += '<div class="scroll"><div class="sheet"><div class="pad"><p style="margin:0 0 14px;font-size:16px;line-height:1.55">이 링크를 단톡방에 올리면 팀원이 이름만 적고 들어와요.</p><div style="border-radius:14px;background:var(--paper);padding:14px 16px"><div class="hint" style="margin:0 0 4px">팀 링크</div><div style="font-size:17px;font-weight:600">eodi.kr/t/' + t.id + '-4f2a</div></div>';
+  h += '<div class="scroll"><div class="sheet"><div class="pad"><p style="margin:0 0 14px;font-size:16px;line-height:1.55">이 링크를 단톡방에 올리면 팀원이 이름만 적고 들어와요.</p><div style="border-radius:14px;background:var(--paper);padding:14px 16px"><div class="hint" style="margin:0 0 4px">팀 링크</div><div style="font-size:17px;font-weight:600">baton.kr/t/' + t.id + '-4f2a</div></div>';
   h += '<div class="grid2" style="margin-top:10px"><button class="btn primary" data-a="sharekakao" data-team="' + t.id + '" data-again="' + (p.again ? 1 : 0) + '">' + IC.share + ' 카톡으로 보내기</button><button class="btn" data-a="copy">복사</button></div>';
   h += '</div></div>';
-  h += '<div class="sheet"><div class="pad"><div class="hint" style="margin:0 0 8px">단톡방에는 이렇게 보여요</div><div class="kakao"><b>[어디까지 했어?] ' + esc(t.name) + '</b><br>팀 마감 ' + longDate(t.due) + '<br>링크를 누르고 이름만 적어 주세요.</div></div></div></div>';
+  h += '<div class="sheet"><div class="pad"><div class="hint" style="margin:0 0 8px">단톡방에는 이렇게 보여요</div><div class="kakao"><b>[Baton] ' + esc(t.name) + '</b><br>팀 마감 ' + longDate(t.due) + '<br>링크를 누르고 이름만 적어 주세요.</div></div></div></div>';
   h += p.again ? '<div class="bar"><button class="btn primary grow" data-a="back">팀 화면으로</button></div>' : '<div class="bar"><button class="btn grow" data-a="tostages" data-team="' + t.id + '">나중에 보내기</button><button class="btn primary grow" data-a="tostages" data-team="' + t.id + '">다음: 단계 정하기</button></div>';
   return h;
 };
@@ -814,7 +814,7 @@ V.team = function(p){
     h += '<div class="note ok"><b>‘' + esc(ps.label) + '’ 칸에 올렸어요' + (ps.stn ? ' (' + ps.stn + ')' : '') + '.</b><div class="acts"><button class="btn small" data-a="postshare">' + IC.share + ' 단톡에 알리기</button></div>';
     if (S.flags.postShare){
       var st = statusText(t);
-      h += '<div class="kakao">' + esc(S.me) + '님이 ‘' + esc(ps.label) + '’ 칸에 올렸어요.<br>' + esc(t.name) + ' 오늘 현황: ' + doneCount(t) + '칸 올림' + (st.length ? ', ' + esc(st.join(', ')) : '') + '<br>eodi.kr/t/' + t.id + '-4f2a</div><div class="acts"><button class="btn small primary" data-a="kakao" data-msg="단톡방에 보냈어요. 시연이라 카톡은 열리지 않아요.">카톡으로 보내기</button><button class="btn small" data-a="copymsg">복사</button></div>';
+      h += '<div class="kakao">' + esc(S.me) + '님이 ‘' + esc(ps.label) + '’ 칸에 올렸어요.<br>' + esc(t.name) + ' 오늘 현황: ' + doneCount(t) + '칸 올림' + (st.length ? ', ' + esc(st.join(', ')) : '') + '<br>baton.kr/t/' + t.id + '-4f2a</div><div class="acts"><button class="btn small primary" data-a="kakao" data-msg="단톡방에 보냈어요. 시연이라 카톡은 열리지 않아요.">카톡으로 보내기</button><button class="btn small" data-a="copymsg">복사</button></div>';
     }
     h += '</div>';
   }
@@ -998,7 +998,7 @@ V.alerts = function(p){
     }
   } else {
     var st = statusText(t);
-    h += '<div class="note"><div class="hint" style="margin:0 0 8px">단톡방에는 이렇게 보내져요</div><div class="kakao" style="background:var(--canvas);margin:0">' + esc(t.name) + ' 오늘 현황: ' + (st.length ? esc(st.join(' · ')) : '모두 기한 안에 하고 있어요') + '<br>eodi.kr/t/' + t.id + '-4f2a</div><div class="acts"><button class="btn small primary" data-a="kakao" data-msg="단톡방에 보냈어요. 시연이라 카톡은 열리지 않아요.">' + IC.share + ' 카톡으로 보내기</button><button class="btn small" data-a="copymsg">복사</button></div></div>';
+    h += '<div class="note"><div class="hint" style="margin:0 0 8px">단톡방에는 이렇게 보내져요</div><div class="kakao" style="background:var(--canvas);margin:0">' + esc(t.name) + ' 오늘 현황: ' + (st.length ? esc(st.join(' · ')) : '모두 기한 안에 하고 있어요') + '<br>baton.kr/t/' + t.id + '-4f2a</div><div class="acts"><button class="btn small primary" data-a="kakao" data-msg="단톡방에 보냈어요. 시연이라 카톡은 열리지 않아요.">' + IC.share + ' 카톡으로 보내기</button><button class="btn small" data-a="copymsg">복사</button></div></div>';
     
     if (!teamA.length) h += '<div class="empty"><h2 style="margin-top:0">팀 알림이 없어요</h2><p>모두 기한 안에 올리고 있어요.</p></div>';
     else {
@@ -1153,7 +1153,7 @@ V.cchart = function(p){
 };
 
 V.errlink = function(){
-  var h = '<header class="top"><span style="width:14px"></span><div class="ttl"><h1>어디까지 했어?</h1><div class="sub">eodi.kr/t/mkt-4f</div></div></header>';
+  var h = '<header class="top"><span style="width:14px"></span><div class="ttl"><h1>Baton</h1><div class="sub">baton.kr/t/mkt-4f</div></div></header>';
   h += '<div class="scroll"><div class="errbox"><div class="errmark" aria-hidden="true">?</div><h2>이 링크로는 팀을 찾을 수 없어요</h2><p>링크가 중간에 잘렸거나 팀이 삭제됐을 수 있어요. 아래 문구를 복사해 단톡방에 붙여 넣으면 팀장에게 새 링크를 받을 수 있어요.</p></div>';
   h += '<div class="sheet"><div class="pad"><div class="hint" style="margin:0 0 8px">팀장에게 링크 다시 받기</div><div class="kakao">받은 팀 링크가 열리지 않아요. 새 링크 한 번만 다시 보내 주실 수 있을까요?</div><button class="btn primary" style="width:100%;margin-top:12px" data-a="copymsg">복사</button></div></div>';
   h += '<div class="demo"><span>다른 모습 보기 (시연용)</span><button data-a="tojoin">새 링크를 받아 다시 들어가기</button></div></div>';

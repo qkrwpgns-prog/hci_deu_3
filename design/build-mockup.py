@@ -17,7 +17,7 @@ def rep(old, new, count=1):
     s = s.replace(old, new)
 
 # ── 0. 문서 제목 ──
-rep('<title>어디까지 했어? 프로토타입</title>', '<title>어디까지 했어?</title>')
+rep('<title>Baton 프로토타입</title>', '<title>Baton</title>')
 
 # ── 1. 작업용 표시 빼기 ──
 # 시나리오 안내판(화면 ID, 화면 이름표, 시나리오 설명, 인터뷰 메모)
