@@ -667,6 +667,7 @@ var IC = {
   book:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>',
   info:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',
   out:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 16l-4-4 4-4M6 12h10"/></svg>',
+  dl:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
   plus:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
   stages:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M4 12h16M4 18h7"/><circle cx="17" cy="6" r="2"/><circle cx="14" cy="18" r="2"/></svg>',
   box:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>',
@@ -920,7 +921,7 @@ V.detail = function(p){
     if (c.s==='done'){
       [['file', IC.file], ['link', IC.link]].forEach(function(x){
         if (!c[x[0]]) return; anyFile = true;
-        h += '<button class="file" data-a="preview" data-team="' + t.id + '" data-m="' + p.m + '" data-i="' + i + '">' + x[1] + '<span style="flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(c[x[0]]) + '</span>' + IC.chev + '</button>';
+        h += '<button class="file" data-a="' + (x[0] === 'file' ? 'dl' : 'openlink') + '" data-team="' + t.id + '" data-m="' + p.m + '" data-i="' + i + '" aria-label="' + esc(c[x[0]]) + (x[0] === 'file' ? ' 내려받기' : ' 새 창에서 열기') + '">' + x[1] + '<span style="flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(c[x[0]]) + '</span>' + (x[0] === 'file' ? IC.dl : IC.chev) + '</button>';
         if (S.flags.brokenAt === key) h += '<p class="err">열 수 없어요. 권한이 없거나 지워진 파일이에요. ' + esc(m.name) + '님에게 다시 올려 달라고 알렸어요.</p>';
       });
       if (c.memo) h += '<p class="memo">“' + esc(c.memo) + '”</p>';
@@ -964,13 +965,21 @@ V.detail = function(p){
   return h;
 };
 
-V.preview = function(p){
-  var t = team(p.team), m = t.members[p.m], c = m.cells[p.i];
-  var h = top(c.file || '링크', esc(m.name) + '님의 ‘' + esc(t.stages[p.i].label) + '’, ' + md(c.at));
-  h += '<div class="scroll"><div class="doc" aria-label="문서 미리보기"><div style="font-weight:600;font-size:17px;margin-bottom:14px">' + esc(m.part) + ' ' + esc(t.stages[p.i].label) + '</div><div class="lnx"></div><div class="lnx"></div><div class="lnx s"></div><div style="height:18px"></div><div class="lnx"></div><div class="lnx s"></div><p class="hint" style="margin-top:28px">시연용 미리보기</p></div></div>';
-  h += '<div class="bar"><button class="btn grow" data-a="back">닫기</button></div>';
-  return h;
-};
+/* 결과물 파일은 누르면 바로 내려받음 (12/04 팀 요청: 미리보기 화면 07 → 뺌). 시연에서는 내용 글을 담은 .txt 로 내려받음 */
+function fileText(t, m, i){
+  var c = m.cells[i];
+  return [m.part + ' ' + t.stages[i].label, m.name + ' · ' + md(c.at), '', c.memo || ''];
+}
+function finalText(t){ var f = t.final; return [t.name + ' 최종본', f.by + ' · ' + f.at, '', f.memo || '']; }
+function download(name, lines){
+  var base = name.replace(/\.[^.]+$/, '');
+  try {
+    var url = URL.createObjectURL(new Blob([lines.join('\n')], {type:'text/plain;charset=utf-8'}));
+    var a = document.createElement('a'); a.href = url; a.download = base + '.txt'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+  } catch (er) {}
+  toast('‘' + name + '’ 내려받았어요.');
+}
 
 V.upload = function(p){
   var t = team(p.team), m = meIn(t);
@@ -1129,7 +1138,7 @@ V.files = function(p){
     var done = t.members.filter(function(mm){ return mm.name === f.by || f.checks.indexOf(mm.name) >= 0; }).length;
     var mine = S.me === f.by, checked = f.checks.indexOf(S.me) >= 0;
     h += '<div class="hero"><div class="row"><p style="font-size:13px">최종 취합본</p><span style="background:rgba(255,255,255,.2);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600">' + done + '/' + t.members.length + '명 확인</span></div>';
-    h += '<button class="file" style="margin:0;background:rgba(255,255,255,.14);color:#fff" data-a="fpreview" data-team="' + t.id + '"><span style="flex:1 1 auto;font-weight:600">' + esc(f.file) + '</span>' + IC.chev + '</button>';
+    h += '<button class="file" style="margin:0;background:rgba(255,255,255,.14);color:#fff" data-a="dlfinal" data-team="' + t.id + '" aria-label="' + esc(f.file) + ' 내려받기"><span style="flex:1 1 auto;font-weight:600">' + esc(f.file) + '</span>' + IC.dl + '</button>';
     h += '<p>' + esc(f.by) + '님이 ' + esc(f.at) + '에 올림. “' + esc(f.memo) + '”</p><div class="prog" aria-hidden="true"><i style="width:' + Math.round(done*100/t.members.length) + '%"></i></div></div>';
     h += '<div class="sheet"><div class="sheet-h"><h2>제출 전 확인</h2><span>팀원 모두 확인하면 제출 준비 끝</span></div>';
     t.members.forEach(function(mm, mi){
@@ -1152,13 +1161,6 @@ V.files = function(p){
   return h;
 };
 
-V.fpreview = function(p){
-  var t = team(p.team), f = t.final;
-  var h = top(f.file, esc(f.by) + '님, ' + esc(f.at));
-  h += '<div class="scroll"><div class="doc" aria-label="최종본 미리보기"><div style="font-weight:600;font-size:17px;margin-bottom:14px">' + esc(t.name) + ' 최종본</div><div class="lnx"></div><div class="lnx"></div><div class="lnx s"></div><div style="height:18px"></div><div class="lnx" style="background:var(--violet-wash)"></div><div class="lnx s"></div><p class="hint" style="margin-top:28px">시연용 미리보기</p></div></div>';
-  h += '<div class="bar"><button class="btn grow" data-a="back">닫기</button></div>';
-  return h;
-};
 
 V.contrib = function(p){
   var t = team(p.team);
@@ -1268,16 +1270,16 @@ function screenId(){
     case 'onboard': return '00'; case 'home': return '01'; case 'create': return '02'; case 'share': return '03'; case 'join': return '04'; case 'stages': return '05';
     case 'team': return p.posted ? '06-b' : (t && doneCount(t) === 0 ? '11' : '06');
     case 'detail': { var m = t.members[p.m]; if (m.name === S.me) return '07-b'; return m.cells.some(function(x, i){ return x.s!=='done' && x.s!=='taken' && isLate(t, m, i); }) ? '07-c' : '07'; }
-    case 'preview': return '07'; case 'upload': return '08'; case 'extend': return '09'; case 'help': return '09-b';
+    case 'upload': return '08'; case 'extend': return '09'; case 'help': return '09-b';
     case 'alerts': return p.tab === 'mine' ? '10-b' : '10';
     case 'errlink': return '12-A'; case 'errupload': return '12-B';
-    case 'files': case 'fpreview': return '14'; case 'contrib': return '15'; case 'cchart': return '15-b';
+    case 'files': return '14'; case 'contrib': return '15'; case 'cchart': return '15-b';
     case 'me': return '16'; case 'rename': return '16-b'; case 'login': return '17';
   }
   return '';
 }
 function sidLine(){ var id = screenId(); return id ? '<p style="margin:0 0 12px"><span class="sid">' + id + '</span>' + esc(SID_NAME[id] || '') + '</p>' : ''; }
-var SCREEN_KEY = {home:'home', create:'create', share:'share', stages:'stages', join:'join', team:'team', detail:'detail', preview:'detail', upload:'upload', extend:'extend', alerts:'alerts', errlink:'errlink', errupload:'errupload'};
+var SCREEN_KEY = {home:'home', create:'create', share:'share', stages:'stages', join:'join', team:'team', detail:'detail', upload:'upload', extend:'extend', alerts:'alerts', errlink:'errlink', errupload:'errupload'};
 var lastScreen = '';
 function render(){
   var c = S.cur, app = document.getElementById('app'), sk = c.name + JSON.stringify(c.p || {});
@@ -1501,7 +1503,7 @@ document.addEventListener('click', function(e){
     case 'rolecancel': S.flags.roleEdit = null; render(); break;
     case 'rolesave': { var tr = team(d.team), note = document.getElementById('r-note').value.trim(); tr.members[+d.m].roleNote = note; S.flags.roleEdit = null; render(); toast(note ? '맡은 역할을 저장했어요. 팀원 모두에게 보여요.' : '맡은 역할을 비웠어요.'); break; }
     case 'cview': S.cur.p.view = d.v; render(); break;
-    case 'fpreview': go('fpreview', {team:d.team}); break;
+    case 'dlfinal': download(t.final.file, finalText(t)); break;
     case 'finalcheck': { var tf = team(d.team); if (tf.final.checks.indexOf(S.me) < 0) tf.final.checks.push(S.me); render(); toast(tf.final.by + '님에게 최종본 확인이 보여요'); break; }
     case 'contribexport': toast('팀원별 기록을 표로 정리했어요. 시연이라 파일은 안 만들어요.'); if (S.scen && S.scen.id==='F') { finish(); renderGuide(); } break;
     case 'savestages': {
@@ -1527,7 +1529,8 @@ document.addEventListener('click', function(e){
         else { S.me = nm; mk.members.push({name:nm, part:'', cells:mk.stages.map(function(s){ return s.due < TODAY ? {s:'pre'} : {s:'todo'}; })}); } }
       resetTo([['home'], ['team', {team:'mkt'}]]); toast('들어왔어요! 이 기기에서는 다음부터 바로 열려요.'); break; }
     case 'detail': go('detail', {team:d.team, m:+d.m}); break;
-    case 'preview': if (S.flags.broken){ S.flags.brokenAt = d.m + '-' + d.i; render(); toast(t.members[+d.m].name + '님에게 다시 올려 달라고 알렸어요'); break; } go('preview', {team:d.team, m:+d.m, i:+d.i}); break;
+    case 'dl': { if (S.flags.broken){ S.flags.brokenAt = d.m + '-' + d.i; render(); toast(t.members[+d.m].name + '님에게 다시 올려 달라고 알렸어요'); break; } var dm = t.members[+d.m]; download(dm.cells[+d.i].file, fileText(t, dm, +d.i)); break; }
+    case 'openlink': { var lk = t.members[+d.m].cells[+d.i].link; if (S.flags.broken){ S.flags.brokenAt = d.m + '-' + d.i; render(); toast(t.members[+d.m].name + '님에게 다시 올려 달라고 알렸어요'); break; } try { window.open(lk.indexOf('http') === 0 ? lk : 'https://' + lk, '_blank', 'noopener'); } catch (er) {} break; }
     case 'check': { var c = t.members[+d.m].cells[+d.i], cn = (document.getElementById('ck-note') || {}).value; cn = (cn || '').trim(); if (c.checks.indexOf(S.me) < 0) c.checks.push(S.me); if (cn){ c.notes = c.notes || {}; c.notes[S.me] = cn; } S.flags.checkOpen = null; render(); toast(t.members[+d.m].name + '님에게 ‘확인했어요’' + (cn ? '와 한 줄이' : '가') + ' 보여요'); break; }
     case 'alerts': go('alerts', {team:d.team, tab:'team'}); break;
     case 'tab': S.cur.p.tab = d.v; render(); break;

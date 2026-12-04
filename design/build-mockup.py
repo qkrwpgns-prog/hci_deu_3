@@ -166,11 +166,20 @@ function finalDoc(t){
   return D ? docHTML(D) : docHTML({h:t.name + ' 최종본', meta:t.final.by + ' · ' + t.final.at, b:[t.final.memo || '']});
 }
 '''
-rep('V.preview = function(p){', DOCS_JS + '\nV.preview = function(p){')
-rep("""<div class="doc" aria-label="문서 미리보기"><div style="font-weight:600;font-size:17px;margin-bottom:14px">' + esc(m.part) + ' ' + esc(t.stages[p.i].label) + '</div><div class="lnx"></div><div class="lnx"></div><div class="lnx s"></div><div style="height:18px"></div><div class="lnx"></div><div class="lnx s"></div><p class="hint" style="margin-top:28px">시연용 미리보기</p></div>""",
-    """<div class="doc" aria-label="문서 미리보기">' + cellDoc(t, m, p.i) + '</div>""")
-rep("""<div class="doc" aria-label="최종본 미리보기"><div style="font-weight:600;font-size:17px;margin-bottom:14px">' + esc(t.name) + ' 최종본</div><div class="lnx"></div><div class="lnx"></div><div class="lnx s"></div><div style="height:18px"></div><div class="lnx" style="background:var(--violet-wash)"></div><div class="lnx s"></div><p class="hint" style="margin-top:28px">시연용 미리보기</p></div>""",
-    """<div class="doc" aria-label="최종본 미리보기">' + finalDoc(t) + '</div>""")
+# 결과물 파일을 누르면 내려받는 글: 기획서·퍼소나에 맞춘 실제 내용으로 (미리보기 화면은 12/04에 뺌)
+DOCS_JS += r"""
+function docText(D){
+  var out = [D.h]; if (D.meta) out.push(D.meta.replace(/<[^>]+>/g, '')); out.push('');
+  D.b.forEach(function(line){
+    if (line.indexOf('# ') === 0) out.push('', line.slice(2));
+    else if (line.indexOf('T|') === 0) out.push(line.slice(2).split('|').join(' | '));
+    else out.push(line.replace(/<[^>]+>/g, ''));
+  });
+  return out;
+}
+"""
+rep('function fileText(t, m, i){', DOCS_JS + '\nfunction fileText(t, m, i){\n  var D = DOCS[t.id + "|" + m.name + "|" + i]; if (D) return docText(D);')
+rep('function finalText(t){ var f = t.final;', 'function finalText(t){ if (FINAL_DOCS[t.id]) return docText(FINAL_DOCS[t.id]); var f = t.final;')
 
 if missing:
     print('바꾸지 못한 곳이 있어요 (prototype.html 이 바뀌었는지 확인):')
