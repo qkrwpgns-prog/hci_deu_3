@@ -501,6 +501,8 @@ input[type="date"]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.6}
 
 /* 클로버 색 (12/04 팀 요청): 올림 = 쨍한 초록, 내 차례 = 검정 대신 밝은 색 + 흰 화살표 */
 :root{--done:#16C25F;--done-ink:#0A8F43;--turn:#8FA6FF}
+/* 지남 = 더 쨍한 빨강 (12/04 팀 요청). 팀원 지남도 같은 빨강 (F13의 연한 색 대신) */
+:root{--sunday:#FF2442;--red-text:#E5132F;--late:#E5132F;--late-soft:#FF2442;--late-soft-ink:#E5132F}
 .stamp.done{color:var(--done-ink)}
 </style>
 </head>
@@ -764,7 +766,7 @@ function stageBar(t, done, total){
 
 V.home = function(){
   var ts = S.flags.emptyHome ? [] : S.flags.firstRun ? myTeams().filter(function(t){ return t.id.indexOf('new') === 0; }) : myTeams();
-  var h = '<header class="top home-top"><span class="logo" aria-hidden="true"></span><div class="ttl" style="margin-left:8px"><h1 style="font-size:16px">Baton</h1></div><button class="avbtn" data-a="me" aria-label="내 정보">' + av(S.me, PERSONA_COL[S.me]) + '</button><div class="hello"><h2>' + esc(S.me.slice(1)) + '님, 안녕하세요</h2>' + (ts.length ? '<p aria-label="조별과제 ' + ts.length + '개">' + IC.team + '조별과제 ' + ts.length + '</p>' : '') + '</div></header>';
+  var h = '<header class="top home-top"><span class="logo" aria-hidden="true"></span><div class="ttl" style="margin-left:8px"><h1 style="font-size:16px">Baton</h1></div><button class="avbtn" data-a="me" aria-label="내 정보">' + av(S.me, PERSONA_COL[S.me]) + '</button><div class="hello"><h2>' + esc(S.me.slice(1)) + '님, 안녕하세요</h2>' + (ts.length ? '<p>' + IC.team + '조별과제 ' + ts.length + '개 진행중</p>' : '') + '</div></header>';
   h += '<div class="scroll" style="padding-bottom:96px">';
   if (!ts.length){
     h += '<div class="empty"><div class="ghost-row" aria-hidden="true"><i></i><i></i><i></i></div><h2>첫 팀 만들기</h2><p>받은 링크가 있다면 그 링크로</p><button class="btn primary" style="margin-top:20px;width:100%" data-a="create">새 팀 만들기</button></div>';
