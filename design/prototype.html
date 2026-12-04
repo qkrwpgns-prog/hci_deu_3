@@ -971,8 +971,15 @@ function fileText(t, m, i){
   return [m.part + ' ' + t.stages[i].label, m.name + ' · ' + md(c.at), '', c.memo || ''];
 }
 function finalText(t){ var f = t.final; return [t.name + ' 최종본', f.by + ' · ' + f.at, '', f.memo || '']; }
+/* 공유 링크(Claude 아티팩트)로 열었을 때는 그 안의 내려받기 기능을 씀. 그냥 브라우저로 열면 보통 방식 */
+var DLNS = null;
+try { if (window.claude && window.claude.use) window.claude.use('downloads').then(function(n){ DLNS = n; }, function(){}); } catch (er) {}
 function download(name, lines){
   var base = name.replace(/\.[^.]+$/, '');
+  if (DLNS){
+    DLNS.save({filename: base + '.txt', data: lines.join('\n')}).then(function(){ toast('‘' + name + '’ 내려받았어요.'); }, function(e){ if (!e || e.code !== 'declined') toast('여기서는 내려받을 수 없어요.'); });
+    return;
+  }
   try {
     var url = URL.createObjectURL(new Blob([lines.join('\n')], {type:'text/plain;charset=utf-8'}));
     var a = document.createElement('a'); a.href = url; a.download = base + '.txt'; document.body.appendChild(a); a.click(); a.remove();
