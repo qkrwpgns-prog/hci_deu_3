@@ -21,6 +21,8 @@
   --violet:var(--black); --violet-ink:var(--ink); --violet-wash:var(--pill); --periwinkle:var(--pill); --lavender:var(--pill); --tint:var(--pill); --sticker:var(--pill);
   --mint:var(--pill); --sky:var(--pill); --aqua:var(--pill); --peach:var(--pill); --peach-ink:var(--orange-text);
   --late-bg:var(--pill); --late:var(--red-text);
+  /* F13: 남이 늦은 칸은 채도를 낮춰 연하게. 빨강은 내가 처리할 급한 일에만 */
+  --late-soft:#DDA0A6; --late-soft-ink:#8E5F64;
   --accent:var(--black); --focus:var(--black); --sheet:var(--paper); --ink2:var(--ink);
   --clover-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='8' cy='8' r='6.2'/%3E%3Ccircle cx='16' cy='8' r='6.2'/%3E%3Ccircle cx='8' cy='16' r='6.2'/%3E%3Ccircle cx='16' cy='16' r='6.2'/%3E%3C/svg%3E") center/contain no-repeat;
   color-scheme:light;
@@ -104,6 +106,7 @@ button.line:active{background:var(--pill)}
 .stamp small{font-size:12px;font-weight:400;color:var(--text-2)}
 .stamp.todo{color:var(--text-2);font-weight:500}
 .stamp.late{color:var(--red-text)}
+.stamp.late.other{color:var(--late-soft-ink)}
 .stamp.ext{color:var(--peach-ink)}
 .stamp.done{color:var(--cat)}
 .stk{display:none}
@@ -161,6 +164,7 @@ textarea.field{height:92px;padding:12px 14px;resize:none;line-height:1.5}
 .sheet .alert:first-child{border-top:none}
 .alert .ic{width:32px;height:32px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font:700 12px/1 var(--f);color:#fff}
 .ic.late{background:var(--red-text)}
+.ic.late.other{background:var(--late-soft)}
 .ic.ext{background:var(--orange-text)}
 .ic.help{background:var(--orchid-strong)}
 .ic.ack{background:var(--green-strong)}
@@ -459,7 +463,7 @@ function stamp(t, m, i, col, isMe){
   if (c.s==='done') return '<span class="slot"><span class="stamp done" aria-label="' + label + md(c.at) + ' 올림' + (stName(c) ? ', ' + stName(c) : '') + '">' + clover('var(--cat)','check') + '올림<small>' + (stName(c) || md(c.at)) + '</small></span></span>';
   if (c.s==='pre') return '<span class="slot"><span class="stamp todo" aria-label="' + label + '팀에 들어오기 전 단계">' + clover('var(--empty)') + '—<small>들어오기 전</small></span></span>';
   if (c.s==='taken') return '<span class="slot"><span class="stamp ext" aria-label="' + label + esc(c.by) + '님이 이어서 맡음">' + clover('var(--act-repeat)','up') + esc(c.by.slice(1)) + '<small>이어 맡음</small></span></span>';
-  if (late) return '<span class="slot"><span class="stamp late" aria-label="' + label + '기한 지남">' + clover('var(--sunday)','late') + '지남<small>' + md(cellDue(t,m,i)) + '</small></span></span>';
+  if (late) return '<span class="slot"><span class="stamp late' + (isMe ? '' : ' other') + '" aria-label="' + label + '기한 지남">' + clover(isMe ? 'var(--sunday)' : 'var(--late-soft)','late') + '지남<small>' + md(cellDue(t,m,i)) + '</small></span></span>';
   if (c.s==='ext') return '<span class="slot"><span class="stamp ext" aria-label="' + label + md(c.due) + '까지 연장">' + clover('var(--act-repeat)','ext') + '연장<small>~' + md(c.due) + '</small></span></span>';
   if (nxt) return '<span class="slot"><span class="stamp next" aria-label="' + label + '내 차례">' + clover('var(--black)','up') + '내 차례<small>~' + md(cellDue(t,m,i)) + '</small></span></span>';
   return '<span class="slot"><span class="stamp todo" aria-label="' + label + '기한 전">' + clover('var(--empty)') + '기한 전</span></span>';
@@ -509,12 +513,12 @@ V.home = function(){
     var best = null;
     ts.forEach(function(t){ var m = meIn(t), i = nextIdx(m); if (i<0) return; var d = cellDue(t,m,i); if (!best || d < best.d) best = {t:t, i:i, d:d}; });
     if (best){
-      h += '<button class="hero" style="border:none;width:calc(100% - 32px);text-align:left;cursor:pointer" data-a="upload" data-team="' + best.t.id + '" data-i="' + best.i + '"><div class="row"><p style="font-size:13px">가장 먼저 할 것</p><span style="background:rgba(255,255,255,.2);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600">' + dday(best.d) + '</span></div><div style="font-size:20px;font-weight:600;line-height:1.35">' + esc(best.t.name) + '<br>‘' + esc(best.t.stages[best.i].label) + '’ 올리기</div><p>' + longDate(best.d) + '까지</p></button>';
+      h += '<button class="hero" style="border:none;width:calc(100% - 32px);text-align:left;cursor:pointer" data-a="upload" data-team="' + best.t.id + '" data-i="' + best.i + '"><div class="row"><p style="font-size:13px">가장 먼저 할 것</p><span style="background:' + ((best.d - TODAY) <= 86400000 ? 'var(--red-text)' : 'rgba(255,255,255,.2)') + ';border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600">' + dday(best.d) + '</span></div><div style="font-size:20px;font-weight:600;line-height:1.35">' + esc(best.t.name) + '<br>‘' + esc(best.t.stages[best.i].label) + '’ 올리기</div><p>' + longDate(best.d) + '까지</p></button>';
     }
     h += '<div class="sec-h"><h2>내 팀</h2><span>' + ts.length + '개</span></div>';
     ts.forEach(function(t){
       var total = Math.max(1, t.members.length * t.stages.length), done = doneCount(t), late = lateCount(t), lnames = lateNames(t), lwho = lnames.length ? ' · ' + lnames[0] + (lnames.length > 1 ? ' 외 ' + (lnames.length-1) + '명' : '') : '';
-      var chip = late ? '<span style="background:var(--late-bg);color:var(--late);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:500;white-space:nowrap" aria-label="기한 지남 ' + late + '칸, ' + esc(lnames.join(', ')) + '">지남 ' + late + esc(lwho) + '</span>' : (done === 0 ? '<span style="background:var(--lavender);color:var(--ink);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:500">새 팀</span>' : '<span style="background:var(--mint);color:var(--ink);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:500">순조로움</span>');
+      var chip = late ? '<span style="background:var(--late-bg);color:' + (lnames.indexOf('나') >= 0 ? 'var(--late)' : 'var(--late-soft-ink)') + ';border-radius:999px;padding:3px 10px;font-size:12px;font-weight:500;white-space:nowrap" aria-label="기한 지남 ' + late + '칸, ' + esc(lnames.join(', ')) + '">지남 ' + late + esc(lwho) + '</span>' : (done === 0 ? '<span style="background:var(--lavender);color:var(--ink);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:500">새 팀</span>' : '<span style="background:var(--mint);color:var(--ink);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:500">순조로움</span>');
       h += '<div class="sheet" style="--cat:' + teamCol(t.id) + '"><button class="line" data-a="openteam" data-id="' + t.id + '" style="padding:18px 0;align-items:flex-start">' + clover(done === total ? 'var(--cat)' : 'var(--empty)', done === total ? 'check' : '', 24) + '<div class="grow"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span class="t" style="color:var(--cat);font-weight:700">' + esc(t.name) + '</span>' + chip + '</div><div class="s">팀 마감 ' + longDate(t.due) + ', ' + dday(t.due) + '</div>' + stageBar(t, done, total) + '</div></button></div>';
     });
   }
@@ -642,7 +646,7 @@ V.team = function(p){
     mm.cells.forEach(function(c, i){ h += stamp(t, mm, i, col, isMe); });
     h += '</button>';
   });
-  h += '<div class="legend"><span>' + clover('var(--cat)','check',16) + '올림</span><span>' + clover('var(--black)','up',16) + '내 차례</span><span>' + clover('var(--empty)','',16) + '기한 전</span><span>' + clover('var(--act-repeat)','ext',16) + '연장</span><span>' + clover('var(--sunday)','late',16) + '지남</span></div></section>';
+  h += '<div class="legend"><span>' + clover('var(--cat)','check',16) + '올림</span><span>' + clover('var(--black)','up',16) + '내 차례</span><span>' + clover('var(--empty)','',16) + '기한 전</span><span>' + clover('var(--act-repeat)','ext',16) + '연장</span><span>' + clover('var(--sunday)','late',16) + '내 지남</span><span>' + clover('var(--late-soft)','late',16) + '팀원 지남</span></div></section>';
   var notes = [];
   t.members.forEach(function(mm){ mm.cells.forEach(function(c,i){ if (c.s==='ext') notes.push(mm.name + '님 ‘' + t.stages[i].label + '’ ' + dueTime(c.due) + '까지 연장, ' + c.reason); if (c.s==='taken') notes.push(c.by + '님이 ' + mm.name + '님의 ‘' + t.stages[i].label + '’를 이어서 맡아요'); }); });
   if (notes.length) h += '<p class="hint" style="padding:0 20px">' + notes.map(esc).join('<br>') + '</p>';
@@ -659,7 +663,7 @@ V.detail = function(p){
   h += '<div class="scroll"><div class="sheet">';
   m.cells.forEach(function(c, i){
     var s = t.stages[i], late = c.s!=='done' && c.s!=='taken' && isLate(t,m,i), key = p.m + '-' + i;
-    var st = c.s==='pre' ? '팀에 들어오기 전 단계라 비워 둬요' : c.s==='done' ? md(c.at) + '에 올림' + (stName(c) ? ', 지금 상태 ' + stName(c) : ', 완료') : c.s==='taken' ? esc(c.by) + '님이 이어서 맡아요' : late ? '<span style="color:var(--late);font-weight:600">' + md(cellDue(t,m,i)) + ' 기한 지남</span>' : c.s==='ext' ? dueTime(c.due) + '까지 연장' : md(s.due) + '까지';
+    var st = c.s==='pre' ? '팀에 들어오기 전 단계라 비워 둬요' : c.s==='done' ? md(c.at) + '에 올림' + (stName(c) ? ', 지금 상태 ' + stName(c) : ', 완료') : c.s==='taken' ? esc(c.by) + '님이 이어서 맡아요' : late ? '<span style="color:' + (mine ? 'var(--late)' : 'var(--late-soft-ink)') + ';font-weight:600">' + md(cellDue(t,m,i)) + ' 기한 지남</span>' : c.s==='ext' ? dueTime(c.due) + '까지 연장' : md(s.due) + '까지';
     h += '<div class="stage"><div class="hd">' + stamp(t, m, i, col, mine) + '<div><div class="nm">' + esc(s.label) + '</div><div class="st">' + st + '</div></div></div>';
     if (c.s==='done'){
       [['file', IC.file], ['link', IC.link]].forEach(function(x){
@@ -804,7 +808,7 @@ V.alerts = function(p){
     else {
       h += '<div class="sheet">';
       teamA.forEach(function(a){
-        var ic = a.k==='late' ? '<span class="ic late">!</span>' : a.k==='help' ? '<span class="ic help">?</span>' : '<span class="ic ext" style="font-size:12px">연장</span>';
+        var ic = a.k==='late' ? '<span class="ic late' + (a.member === S.me ? '' : ' other') + '">!</span>' : a.k==='help' ? '<span class="ic help">?</span>' : '<span class="ic ext" style="font-size:12px">연장</span>';
         h += '<div class="alert">' + ic + '<div class="body"><p>' + esc(a.text) + '</p>' + (a.reason ? '<div class="hint" style="margin:0 0 4px">사유: ' + esc(a.reason) + '</div>' : '') + '<span class="when">' + esc(a.when) + '</span>';
         if (a.member){ var mi = -1; t.members.forEach(function(mm, j){ if (mm.name===a.member) mi = j; }); if (mi>=0) h += '<div class="acts"><button class="btn small" data-a="detail" data-team="' + t.id + '" data-m="' + mi + '">' + esc(a.member) + '님 파트 보기</button></div>'; }
         h += '</div></div>';
@@ -877,7 +881,7 @@ V.contrib = function(p){
   t.members.forEach(function(mm, mi){
     var st = teamStats(t, mm, mi), n = mm.cells.length;
     var strip = mm.cells.map(function(c, i){ var late = isLate(t,mm,i) && c.s!=='done';
-      var bg = c.s==='done' ? 'var(--cat)' : late ? 'var(--sunday)' : c.s==='ext' ? 'var(--act-repeat)' : 'var(--empty)';
+      var bg = c.s==='done' ? 'var(--cat)' : late ? (mm.name === S.me ? 'var(--sunday)' : 'var(--late-soft)') : c.s==='ext' ? 'var(--act-repeat)' : 'var(--empty)';
       return '<span title="' + esc(t.stages[i].label) + '" style="flex:1 1 0;height:8px;border-radius:999px;background:' + bg + '"></span>'; }).join('');
     h += '<div class="sheet"><div class="pad"><div style="display:flex;align-items:center;gap:12px">' + av(mm.name, colOf(t, mi)) + '<div style="flex:1 1 auto;min-width:0"><div style="font-weight:600;font-size:16px">' + esc(mm.name) + (mm.name===S.me ? '<span class="me">나</span>' : '') + '</div><div class="hint" style="margin:0">' + esc(mm.part) + '</div></div></div>';
     var isMe = mm.name === S.me, editing = S.flags.roleEdit === mi;
@@ -898,7 +902,7 @@ V.contrib = function(p){
     h += '</div>';
     var tags = [];
     if (st.final) tags.push(pill('최종본 취합', 'var(--violet-wash)', 'var(--violet-ink)'));
-    if (st.late) tags.push(pill('기한 지남 ' + st.late + '칸', 'var(--late-bg)', 'var(--late)'));
+    if (st.late) tags.push(pill('기한 지남 ' + st.late + '칸', 'var(--late-bg)', mm.name === S.me ? 'var(--late)' : 'var(--late-soft-ink)'));
     if (tags.length) h += '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">' + tags.join('') + '</div>';
     h += '</div></div>';
   });
