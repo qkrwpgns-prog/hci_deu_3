@@ -633,7 +633,7 @@ function meIn(t){ for (var i=0;i<t.members.length;i++) if (t.members[i].name===S
 function cellDue(t, m, i){ var c = m.cells[i]; return c.s==='ext' ? c.due : t.stages[i].due; }
 function isPre(c){ return c.s==='pre'; }
 function isLate(t, m, i){ var c = m.cells[i]; return c.s==='late' || ((c.s==='todo'||c.s==='ext') && cellDue(t,m,i) < TODAY); }
-function stName(c){ return c.st==='draft' ? '초안' : c.st==='wip' ? '진행중' : ''; }
+function stName(c){ return (c.st==='wip' || c.st==='draft') ? '진행중' : ''; } /* F1: 완료/진행중 두 가지만 (예전 '초안'은 진행중으로) */
 function nextIdx(m){ for (var i=0;i<m.cells.length;i++) if (m.cells[i].s!=='done' && m.cells[i].s!=='taken' && m.cells[i].s!=='pre') return i; return -1; }
 function doneCount(t){ var n=0; t.members.forEach(function(m){ m.cells.forEach(function(c){ if(c.s==='done') n++; }); }); return n; }
 function lateNames(t){ var out=[]; t.members.forEach(function(m){ if (m.cells.some(function(c,i){ return isLate(t,m,i); }) && out.indexOf(m.name)<0) out.push(m.name===S.me ? '나' : m.name); }); return out; }
@@ -1086,7 +1086,7 @@ V.upload = function(p){
     var c = m.cells[i], dis = c.s==='pre' || ((c.s==='done' || c.s==='taken') && !(f.re && f.stage===i));
     h += '<button class="chip" style="min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center" data-a="ustage" data-i="' + i + '" aria-pressed="' + (f.stage===i) + '"' + (dis ? ' disabled' : '') + '><span>' + esc(s.label) + '</span><span style="font-size:12px;opacity:.8">' + (c.s==='pre' ? '들어오기 전' : c.s==='done' ? (f.re && f.stage===i ? '새 버전' : '올림') : '~' + md(cellDue(t,m,i))) + '</span></button>';
   });
-  h += '</div><span class="label" id="u-wip" style="margin-top:18px">지금 상태</span><div class="grid2" style="grid-template-columns:repeat(3,minmax(0,1fr))" role="group" aria-labelledby="u-wip">' + [['done','완료'],['draft','초안'],['wip','진행중']].map(function(x){ return '<button class="chip" style="text-align:center" data-a="uwip" data-v="' + x[0] + '" aria-pressed="' + (f.st===x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div><p class="hint"><b style="color:var(--ink)">완료</b> 끝 · <b style="color:var(--ink)">초안</b> 다듬는 중 · <b style="color:var(--ink)">진행중</b> 쓰는 중</p><p class="err" id="u-st-err" hidden>지금 상태를 하나 골라 주세요.</p></div></div>';
+  h += '</div><span class="label" id="u-wip" style="margin-top:18px">지금 상태</span><div class="grid2" style="grid-template-columns:repeat(2,minmax(0,1fr))" role="group" aria-labelledby="u-wip">' + [['done','완료'],['wip','진행중']].map(function(x){ return '<button class="chip" style="text-align:center" data-a="uwip" data-v="' + x[0] + '" aria-pressed="' + (f.st===x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div><p class="err" id="u-st-err" hidden>지금 상태를 하나 골라 주세요.</p></div></div>';
   h += '<div class="sheet"><div class="pad"><span class="label">무엇을 올릴까요?</span>';
   h += '<button class="pick' + (f.file ? ' has' : '') + '" data-a="pickfile">' + (f.file ? IC.file + '<span style="flex:1 1 auto;font-weight:600">' + esc(f.file) + '</span><span class="hint" style="margin:0">바꾸기</span>' : IC.up + '<span style="flex:1 1 auto">파일 고르기</span>') + '</button>';
   h += '<label class="label" for="u-link" style="margin-top:18px">링크</label><input class="field" id="u-link" inputmode="url" placeholder="구글 문서, 노션, 드라이브 주소" value="' + esc(f.link) + '">';
