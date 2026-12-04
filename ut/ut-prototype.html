@@ -413,6 +413,39 @@ html,body{letter-spacing:-.02em}
 .tools.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:18px 16px 0}
 .tgrid button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 4px 12px;border:none;border-radius:var(--r-card);background:#fff;box-shadow:var(--card-shadow);font:inherit;font-size:12px;font-weight:500;color:var(--ink);cursor:pointer}
 .tgrid .tic{width:40px;height:40px;border-radius:12px}
+
+/* ───────── 2026-12 디자인 개편 4: 색감만 ─────────
+   참고: 팀이 다시 고른 예시(첫 개편 화면)의 색감만. 파랑→보라→분홍 옅은 바탕, 진한 그라데이션 강조, 남색 글자.
+   배치·아이콘·글씨·모양은 '디자인 개편 3' 그대로. 상태 색 규칙(F13), 클로버, 팀별 색 그대로 */
+:root{
+  --black:#172B4D; --ink:#172B4D; --text-2:#5A6782; --pill:#EEF0F6; --avatar:#E4E7F0; --empty:#CFD4E0;
+  --primary:#3E5FD9; --primary-2:#6C4FE8;
+  --grad:linear-gradient(120deg,#3E5FD9 0%,#6C4FE8 55%,#B3519E 100%);
+  --bg-grad:linear-gradient(165deg,#DCE6FF 0%,#ECE4FF 48%,#FDE6F1 100%);
+  --hdr:transparent;
+  --card-shadow:0 1px 2px rgba(23,43,77,.10),0 2px 8px rgba(23,43,77,.06);
+}
+html,body{background:#E7EAF3}
+.phone{background:var(--bg-grad)}
+@media (max-width:460px){body{background:var(--bg-grad)}}
+.top{background:transparent;color:var(--ink)}
+.top h1,.top .iconbtn,.top .btn.text{color:var(--ink)}
+.top .sub{color:var(--text-2)}
+.top .logo{background:var(--ink)}
+.top .av{background:rgba(255,255,255,.7);color:var(--ink)}
+.top .me{background:var(--primary);color:#fff}
+.top .iconbtn:active{background:rgba(23,43,77,.06)}
+.badge{box-shadow:0 0 0 2px #E4E6FF}
+.home-top .hello p{color:var(--text-2)}
+.hero{background:var(--grad);box-shadow:0 6px 18px rgba(62,95,217,.28)}
+.btn{border-color:#E1E4EE}
+.btn.primary,.btn.small.primary{background:var(--grad);box-shadow:0 4px 12px rgba(62,95,217,.30)}
+.chip,.seg button{border-color:#E1E4EE}
+.chip[aria-pressed="true"],.sheet .chip[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--primary);border-color:var(--primary);color:#fff}
+.bar{background:linear-gradient(rgba(253,236,245,0),rgba(253,240,247,.92) 32%)}
+.fab{background:var(--grad);box-shadow:0 6px 16px rgba(108,79,232,.35)}
+.tile:active,.tgrid button:active{background:#F7F5FD}
+.guide .now{background:var(--primary)}
 </style>
 </head>
 <body>
@@ -814,7 +847,7 @@ V.team = function(p){
   var notes = [];
   t.members.forEach(function(mm){ mm.cells.forEach(function(c,i){ if (c.s==='ext') notes.push(mm.name + '님 ‘' + t.stages[i].label + '’ ' + dueTime(c.due) + '까지 연장, ' + c.reason); if (c.s==='taken') notes.push(c.by + '님이 ' + mm.name + '님의 ‘' + t.stages[i].label + '’를 이어서 맡아요'); }); });
   if (notes.length) h += '<p class="hint" style="padding:0 20px">' + notes.map(esc).join('<br>') + '</p>';
-  h += '<div class="tools tgrid"><button data-a="editstages" data-team="' + t.id + '"><span class="tic" style="--c:#5B7CFA">' + IC.stages + '</span>단계·파트</button><button data-a="files" data-team="' + t.id + '"><span class="tic" style="--c:#F2994A">' + IC.box + '</span>결과물</button><button data-a="contrib" data-team="' + t.id + '"><span class="tic" style="--c:#27AE60">' + IC.chart + '</span>기여 기록</button></div>';
+  h += '<div class="tools tgrid"><button data-a="editstages" data-team="' + t.id + '"><span class="tic" style="--c:#3E5FD9">' + IC.stages + '</span>단계·파트</button><button data-a="files" data-team="' + t.id + '"><span class="tic" style="--c:#6C4FE8">' + IC.box + '</span>결과물</button><button data-a="contrib" data-team="' + t.id + '"><span class="tic" style="--c:#B3519E">' + IC.chart + '</span>기여 기록</button></div>';
   h += demoBar([['noPart','맡은 파트가 없을 때'],['allDone','내 칸을 다 올렸을 때']]);
   h += '</div>';
   h += allDone ? '<div class="bar"><div class="note ok" style="margin:0;flex:1 1 auto">내 칸 다 올렸어요 ✓</div></div>' : '<div class="bar"><button class="btn grow" data-a="extend" data-team="' + t.id + '">연장</button><button class="btn primary grow2" data-a="upload" data-team="' + t.id + '">내 결과물 올리기</button></div>';
