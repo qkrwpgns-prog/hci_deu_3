@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>어디까지 했어? 사람 UT</title>
 <style>
-/* todo mate 스타일: 흰 종이 위 흑백 크롬, 색은 팀(카테고리) 색에서만. 진행 칸은 네잎 클로버로 채워진다. 그림자 없음, 칩·버튼은 완전한 필. */
+/* (2026-12 개편 전 기본값. 아래 '디자인 개편' 블록이 덮어씀) todo mate 스타일: 흰 종이 위 흑백 크롬, 색은 팀(카테고리) 색에서만. 진행 칸은 네잎 클로버로 채워진다. 그림자 없음, 칩·버튼은 완전한 필. */
 :root{
   --paper:#FFFFFF; --pill:#F2F2F2; --button:#F5F5F5; --avatar:#EEEEEE; --empty:#D4D8DB; --handle:#CDCDCD; --lock:#9F9EA3;
   --black:#000000; --ink:#1A1A1A; --text-2:#6E6E6E; --scrim:rgba(0,0,0,.54);
@@ -258,6 +258,67 @@ textarea.field{height:92px;padding:12px 14px;resize:none;line-height:1.5}
 .vers{margin:10px 0 0;font-size:13px;color:var(--text-2)}
 .sid{display:inline-flex;align-items:center;height:20px;font:700 12px/20px var(--f);padding:0 8px;border-radius:999px;background:var(--black);color:#fff;margin-right:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ───────── 2026-12 디자인 개편: 칸반 보드 느낌 ─────────
+   참고: 팀이 고른 예시(색 그라데이션 바탕 위 흰 카드 보드). 로고·화면 구성은 따라 하지 않고 분위기만 가져옴.
+   바탕 = 파랑→보라→분홍의 옅은 그라데이션, 묶음 = 그림자 있는 흰 카드, 주 버튼과 팀 머리 = 진한 그라데이션.
+   그대로 둔 것: 상태 색 규칙(내 급한 일만 빨강, F13), 클로버 아이콘, 팀별 색, 화면 배치와 흐름.
+   글자: 둥글고 친근하게 (제목 굵게, 줄 간격 넓게) */
+:root{
+  --black:#172B4D; --ink:#172B4D; --text-2:#5A6782; --pill:#EEF0F6; --button:#FFFFFF; --avatar:#E4E7F0; --empty:#CFD4E0;
+  --primary:#3E5FD9; --primary-2:#6C4FE8;
+  --grad:linear-gradient(120deg,#3E5FD9 0%,#6C4FE8 55%,#B3519E 100%);
+  --bg-grad:linear-gradient(165deg,#DCE6FF 0%,#ECE4FF 48%,#FDE6F1 100%);
+  --card-shadow:0 1px 2px rgba(23,43,77,.10),0 2px 8px rgba(23,43,77,.06);
+  --r-card:16px; --r-in:12px;
+}
+html,body{background:#E7EAF3}
+.phone{background:var(--bg-grad)}
+@media (max-width:460px){body{background:var(--bg-grad)}}
+.big h1{line-height:1.4}
+.big h1 b{font-weight:800}
+.sheet{margin:12px 16px 0;padding:0 16px;border-radius:var(--r-card);box-shadow:var(--card-shadow)}
+.sheet + .sheet{border-top:none;padding-top:0}
+.sheet-h h2{background:color-mix(in srgb,var(--cat) 12%,#fff)}
+.line,.brow,.alert,.stage{border-top-color:#EBEDF3}
+.legend{border-top:1px solid #EBEDF3}
+.hero{margin:8px 16px 0;background:var(--grad);border-radius:var(--r-card);box-shadow:0 6px 18px rgba(62,95,217,.28)}
+.hero p{color:rgba(255,255,255,.82)}
+.hero .stack .av{border-color:rgba(255,255,255,.0);background:rgba(255,255,255,.22);color:#fff}
+.prog{background:rgba(255,255,255,.28)}
+.ribbon{margin:12px 16px 0;width:calc(100% - 32px);background:#fff;border-radius:var(--r-in);box-shadow:var(--card-shadow)}
+.bar{background:linear-gradient(rgba(253,236,245,0),rgba(253,240,247,.92) 32%)}
+.btn{background:#fff;box-shadow:var(--card-shadow)}
+.btn.primary{background:var(--grad);box-shadow:0 4px 12px rgba(62,95,217,.30)}
+.btn.small{background:var(--pill);box-shadow:none}
+.btn.small.primary{background:var(--grad)}
+.btn.text{box-shadow:none}
+.sheet .btn:not(.primary):not(.small){background:var(--pill);box-shadow:none}
+.field{background:#F4F5F9;border-radius:var(--r-in) var(--r-in) 6px 6px}
+.chip{background:#fff;box-shadow:var(--card-shadow)}
+.sheet .chip{background:var(--pill);box-shadow:none}
+.chip[aria-pressed="true"],.sheet .chip[aria-pressed="true"]{background:var(--primary);color:#fff}
+.grid2 .chip{border-radius:var(--r-in)}
+.pick{border-radius:var(--r-in)}
+.seg button{background:rgba(255,255,255,.7)}
+.seg button[aria-selected="true"]{background:var(--primary)}
+.me{background:var(--primary)}
+.numc{background:var(--primary)}
+.ic.me{background:var(--primary)}
+.file{border-radius:var(--r-in)}
+.empty{margin:12px 16px 0;background:#fff;box-shadow:var(--card-shadow)}
+.errbox{margin:12px 16px 0;padding:28px 20px;background:#fff;border-radius:var(--r-card);box-shadow:var(--card-shadow)}
+.doc{margin:12px 16px 0;border:none;box-shadow:var(--card-shadow)}
+.onb-k li{background:#fff;box-shadow:var(--card-shadow)}
+.toast{background:#172B4D}
+.guide{box-shadow:var(--card-shadow)}
+.guide .now{background:var(--primary)}
+.hi{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.kpi{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;background:#fff;box-shadow:var(--card-shadow);color:var(--primary);font-size:15px}
+.kpi b{color:var(--ink);font-weight:800}
+.note{margin-left:16px;margin-right:16px;border-radius:var(--r-card)}
+.note:not(.warn){background:#fff;box-shadow:var(--card-shadow)}
+.note:not(.warn) .btn.small:not(.primary){background:var(--pill)}
 </style>
 </head>
 <body>
@@ -421,6 +482,7 @@ function toast(msg){
 
 /* ───────── 공통 조각 ───────── */
 var IC = {
+  team:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M8 6V4.5A1.5 1.5 0 0 1 9.5 3h5A1.5 1.5 0 0 1 16 4.5V6M3 12h18"/></svg>',
   back:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>',
   bell:'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
   chev:'<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
@@ -506,9 +568,9 @@ function stageBar(t, done, total){
 V.home = function(){
   var ts = S.flags.emptyHome ? [] : S.flags.firstRun ? myTeams().filter(function(t){ return t.id.indexOf('new') === 0; }) : myTeams();
   var h = '<header class="top" style="padding-left:20px"><span class="logo" aria-hidden="true"></span><div class="ttl" style="margin-left:8px"><h1 style="font-size:16px">어디까지 했어?</h1></div>' + av(S.me, PERSONA_COL[S.me]) + '</header>';
-  h += '<div class="scroll"><div class="big" style="padding-top:12px"><h1><b>' + esc(S.me.slice(1)) + '님,</b><br>' + (ts.length ? '조별과제 ' + ts.length + '개를 하고 있어요' : '아직 함께하는 조별과제가 없어요') + '</h1></div>';
+  h += '<div class="scroll"><div class="big" style="padding-top:12px"><div class="hi"><h1><b>' + esc(S.me.slice(1)) + '님</b></h1>' + (ts.length ? '<span class="kpi" aria-label="조별과제 ' + ts.length + '개">' + IC.team + '<b>' + ts.length + '</b></span>' : '') + '</div></div>';
   if (!ts.length){
-    h += '<div class="empty"><div class="ghost-row" aria-hidden="true"><i></i><i></i><i></i></div><h2>첫 팀을 만들어 볼까요?</h2><p>팀을 만들고 링크를 단톡방에 올리면 팀원이 이름만 적고 들어와요. 팀원에게 받은 링크가 있으면 새로 만들지 말고 그 링크로 들어가세요.</p><button class="btn primary" style="margin-top:20px;width:100%" data-a="create">새 팀 만들기</button></div>';
+    h += '<div class="empty"><div class="ghost-row" aria-hidden="true"><i></i><i></i><i></i></div><h2>첫 팀 만들기</h2><p>받은 링크가 있다면 그 링크로</p><button class="btn primary" style="margin-top:20px;width:100%" data-a="create">새 팀 만들기</button></div>';
   } else {
     var best = null;
     ts.forEach(function(t){ var m = meIn(t), i = nextIdx(m); if (i<0) return; var d = cellDue(t,m,i); if (!best || d < best.d) best = {t:t, i:i, d:d}; });
@@ -553,13 +615,13 @@ V.onboard = function(p){
 
 V.create = function(){
   var f = S.flags.create || (S.flags.create = {name:'광고기획론 캠페인 PT', due:'2026-12-04', type:'발표'});
-  var types = [['발표','자료조사, 초안, 완성'],['보고서','목차, 초안, 완성'],['개발','설계, 구현, 테스트'],['기타','단계 없이 시작해 직접 만들어요']];
+  var types = [['발표','자료조사, 초안, 완성'],['보고서','목차, 초안, 완성'],['개발','설계, 구현, 테스트'],['기타','단계 직접 만들기']];
   var h = top('새 팀 만들기');
-  h += '<div class="scroll"><div class="big" style="padding-top:4px"><p style="margin:0">가입 없이 링크 하나로 팀원이 들어와요.</p></div>';
-  h += '<div class="note">팀원에게 받은 링크가 있나요? 같은 과제 팀이 이미 있을 수 있어요. 그럴 땐 새로 만들지 말고 받은 링크로 들어가세요.</div>';
+  h += '<div class="scroll">';
+  h += '<div class="note">받은 링크가 있다면 새로 만들지 말고 그 링크로</div>';
   h += '<div class="sheet"><div class="pad"><label class="label" for="c-name">과제 이름</label><input class="field" id="c-name" value="' + esc(f.name) + '"><p class="err" id="c-err" hidden>과제 이름을 적어 주세요.</p>';
-  h += '<label class="label" for="c-due" style="margin-top:18px">팀 마감 (우리끼리 약속한 날짜)</label><input class="field" type="date" id="c-due" value="' + f.due + '"><p class="err" id="c-due-err" hidden>오늘 이후 날짜를 골라 주세요.</p><p class="hint">공식 마감이 아니라 팀이 먼저 끝내기로 한 날짜예요. 보통 공식 마감보다 며칠 앞당겨요.</p></div></div>';
-  h += '<div class="sheet"><div class="pad"><span class="label" id="c-type">과제 유형</span><p class="hint" style="margin:-4px 0 12px">유형에 맞춰 단계를 미리 나눠 드려요.</p><div class="grid2" role="group" aria-labelledby="c-type">';
+  h += '<label class="label" for="c-due" style="margin-top:18px">팀 마감</label><input class="field" type="date" id="c-due" value="' + f.due + '"><p class="err" id="c-due-err" hidden>오늘 이후 날짜를 골라 주세요.</p></div></div>';
+  h += '<div class="sheet"><div class="pad"><span class="label" id="c-type">과제 유형</span><div class="grid2" role="group" aria-labelledby="c-type">';
   types.forEach(function(x){ h += '<button class="chip" style="min-height:68px;padding:10px 14px" data-a="ctype" data-v="' + x[0] + '" aria-pressed="' + (f.type===x[0]) + '"><div style="font-weight:600">' + x[0] + '</div><div class="hint" style="margin:3px 0 0;font-size:12px">' + x[1] + '</div></button>'; });
   h += '</div></div></div></div><div class="bar"><button class="btn primary grow" data-a="docreate">팀 만들고 링크 받기</button></div>';
   return h;
@@ -569,7 +631,7 @@ V.share = function(p){
   var t = team(p.team), h = top(p.again ? '팀 링크 다시 보내기' : '팀을 만들었어요', esc(t.name), p.again ? {} : {backA:'tohome'});
   h += '<div class="scroll"><div class="sheet"><div class="pad"><p style="margin:0 0 14px;font-size:16px;line-height:1.55">이 링크를 단톡방에 올리면 팀원이 이름만 적고 들어와요.</p><div style="border-radius:14px;background:var(--paper);padding:14px 16px"><div class="hint" style="margin:0 0 4px">팀 링크</div><div style="font-size:17px;font-weight:600">eodi.kr/t/' + t.id + '-4f2a</div></div>';
   h += '<div class="grid2" style="margin-top:10px"><button class="btn primary" data-a="sharekakao" data-team="' + t.id + '" data-again="' + (p.again ? 1 : 0) + '">' + IC.share + ' 카톡으로 보내기</button><button class="btn" data-a="copy">복사</button></div>';
-  h += '<p class="hint">' + (p.again ? '보내고 나면 팀 화면으로 돌아가요.' : '카톡으로 보내고 돌아오면 단계 정하기로 바로 넘어가요. 카톡이 안 되면 복사해서 붙여 넣어 주세요.') + '</p></div></div>';
+  h += '</div></div>';
   h += '<div class="sheet"><div class="pad"><div class="hint" style="margin:0 0 8px">단톡방에는 이렇게 보여요</div><div class="kakao"><b>[어디까지 했어?] ' + esc(t.name) + '</b><br>팀 마감 ' + longDate(t.due) + '<br>링크를 누르고 이름만 적어 주세요.</div></div></div></div>';
   h += p.again ? '<div class="bar"><button class="btn primary grow" data-a="back">팀 화면으로</button></div>' : '<div class="bar"><button class="btn grow" data-a="tostages" data-team="' + t.id + '">나중에 보내기</button><button class="btn primary grow" data-a="tostages" data-team="' + t.id + '">다음: 단계 정하기</button></div>';
   return h;
@@ -579,19 +641,19 @@ V.stages = function(p){
   var t = team(p.team), m = meIn(t), parts = t.openParts || (t.openParts = []);
   var myPart = m.partDraft != null ? m.partDraft : m.part;
   var h = top(p.edit ? '단계와 파트 고치기' : (t.stages.length ? '이렇게 나눠 볼까요?' : '단계를 만들어 주세요'), esc(t.name) + ', 팀 마감 ' + longDate(t.due));
-  h += '<div class="scroll"><div class="sheet"><div class="sheet-h"><h2>단계 (모든 파트 공통)</h2></div><div class="pad" style="padding-top:4px"><p class="hint" style="margin:0 0 8px">' + (t.stages.length ? '팀 마감에서 거꾸로 기한을 나눴어요. 누구나 고칠 수 있어요.' : '‘기타’ 유형이라 단계가 비어 있어요. ‘단계 추가’로 하나씩 만들어 주세요.') + '</p>';
+  h += '<div class="scroll"><div class="sheet"><div class="sheet-h"><h2>단계 (모든 파트 공통)</h2></div><div class="pad" style="padding-top:4px"><p class="hint" style="margin:0 0 8px">' + (t.stages.length ? '' : '‘단계 추가’로 만들어 주세요') + '</p>';
   t.stages.forEach(function(s, i){
     h += '<div style="display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:8px 0"><span class="numc">' + (i+1) + '</span><label class="sr" for="sn' + i + '">단계 ' + (i+1) + ' 이름</label><input class="field" style="flex:1 1 auto;min-width:0;height:44px;padding:0 10px;font-size:15px;font-weight:600" id="sn' + i + '" data-a="sname" maxlength="12" value="' + esc(s.label) + '"><label class="sr" for="sd' + i + '">' + esc(s.label) + ' 기한</label><input class="field" style="width:148px;height:44px;font-size:15px" type="date" id="sd' + i + '" data-a="sdate" data-i="' + i + '" value="' + iso(s.due) + '"><button class="iconbtn" data-a="sdel" data-i="' + i + '" aria-label="' + esc(s.label) + ' 단계 빼기">✕</button></div>';
   });
   h += '<button class="btn text small" style="margin-top:4px;padding:0" data-a="sadd">단계 추가</button><p class="err" id="s-err" hidden></p></div></div>';
   h += '<div class="sheet"><div class="sheet-h"><h2>파트</h2></div><div class="pad" style="padding-top:8px"><label class="label" for="mypart">내 파트</label><input class="field" id="mypart" placeholder="예: 4P 분석" value="' + esc(myPart) + '">';
-  if (parts.length) h += '<p class="hint">남은 파트 중에서 골라도 돼요.</p><div class="chips" style="margin-top:8px">' + parts.map(function(x, i){ return '<button class="chip" data-a="ppick" data-i="' + i + '" aria-pressed="' + (myPart===x) + '">' + esc(x) + '</button>'; }).join('') + '</div>';
+  if (parts.length) h += '<div class="chips" style="margin-top:8px">' + parts.map(function(x, i){ return '<button class="chip" data-a="ppick" data-i="' + i + '" aria-pressed="' + (myPart===x) + '">' + esc(x) + '</button>'; }).join('') + '</div>';
   if (!p.edit){
     h += '<label class="label" for="p-new" style="margin-top:20px">남은 파트 (들어온 사람이 맡아요)</label>';
     if (parts.length) h += '<div style="margin-bottom:8px">' + parts.map(function(x, i){ return '<div style="display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:6px 0"><span style="flex:1 1 auto;font-size:15px">' + esc(x) + '</span><button class="iconbtn" data-a="pdel" data-i="' + i + '" aria-label="' + esc(x) + ' 파트 빼기">✕</button></div>'; }).join('') + '</div>';
-    h += '<div style="display:flex;gap:8px"><input class="field" id="p-new" placeholder="예: SWOT 분석"><button class="btn small" style="flex:none" data-a="padd">추가</button></div><p class="hint">팀원은 링크로 들어와 이 중에서 골라 맡아요. 안 만들어도 들어온 사람이 직접 적을 수 있어요.</p>';
+    h += '<div style="display:flex;gap:8px"><input class="field" id="p-new" placeholder="예: SWOT 분석"><button class="btn small" style="flex:none" data-a="padd">추가</button></div>';
   } else {
-    h += '<p class="hint">다른 사람 파트는 각자 고쳐요. 기한을 바꾸면 팀에 알림이 한 번 가요.</p>';
+    
   }
   h += '</div></div></div>';
   h += p.edit ? '<div class="bar"><button class="btn primary grow" data-a="savestages" data-team="' + t.id + '">저장</button></div>' : '<div class="bar"><button class="btn primary grow" data-a="startteam" data-team="' + t.id + '">이대로 시작하기</button></div>';
@@ -600,7 +662,7 @@ V.stages = function(p){
 
 V.join = function(){
   var h = '<header class="top"><span style="width:14px"></span><div class="ttl"><h1>마케팅원론 기획서</h1><div class="sub">팀에 초대받았어요</div></div></header>';
-  h += '<div class="scroll"><div class="big"><h1 style="font-size:24px">이름만 알려 주세요</h1><p>가입이나 설치 없이 바로 팀 화면으로 가요. 다음부터는 이 기기에서 자동으로 열려요.</p></div>';
+  h += '<div class="scroll"><div class="big"><h1 style="font-size:24px">이름만 알려 주세요</h1></div>';
   h += '<div class="sheet"><div class="pad"><label class="label" for="j-name">팀에서 부를 이름</label><input class="field" id="j-name" placeholder="예: 이수아" value="' + (S.scen && S.scen.id==='H' ? '' : '이수아') + '"><p class="err" id="j-err" hidden>이름을 적어 주세요.</p></div></div>';
   h += '<div class="sheet"><div class="pad"><div class="label">먼저 들어온 팀원 3명</div><div style="display:flex;gap:14px">' + ['김민수','한도윤','정예린'].map(function(n){ return '<span style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px">' + av(n, PERSONA_COL[n]) + n + '</span>'; }).join('') + '</div></div></div>';
   h += (UT ? '' : '<div class="demo"><span>다른 모습 보기 (시연용)</span><button data-a="toerrlink">링크가 잘못됐을 때</button></div>') + '</div>';
@@ -615,7 +677,7 @@ V.team = function(p){
   h += '<div class="scroll">';
   if (p.posted){
     var ps = p.posted;
-    h += '<div class="note ok"><b>‘' + esc(ps.label) + '’ 칸에 올렸어요' + (ps.stn ? ' (' + ps.stn + ')' : '') + '.</b><br>팀원이 확인하면 알려 드릴게요. 팀원에게 따로 알림은 가지 않아요.<div class="acts"><button class="btn small" data-a="postshare">' + IC.share + ' 단톡에 알리기</button></div>';
+    h += '<div class="note ok"><b>‘' + esc(ps.label) + '’ 칸에 올렸어요' + (ps.stn ? ' (' + ps.stn + ')' : '') + '.</b><div class="acts"><button class="btn small" data-a="postshare">' + IC.share + ' 단톡에 알리기</button></div>';
     if (S.flags.postShare){
       var st = statusText(t);
       h += '<div class="kakao">' + esc(S.me) + '님이 ‘' + esc(ps.label) + '’ 칸에 올렸어요.<br>' + esc(t.name) + ' 오늘 현황: ' + doneCount(t) + '칸 올림' + (st.length ? ', ' + esc(st.join(', ')) : '') + '<br>eodi.kr/t/' + t.id + '-4f2a</div><div class="acts"><button class="btn small primary" data-a="kakao" data-msg="단톡방에 보냈어요. 시연이라 카톡은 열리지 않아요.">카톡으로 보내기</button><button class="btn small" data-a="copymsg">복사</button></div>';
@@ -627,7 +689,7 @@ V.team = function(p){
   var acks = (S.mine[t.id]||[]).filter(function(a){ return a.k==='ack'; });
   if (acks.length) h += '<button class="line ribbon" data-a="detail" data-team="' + t.id + '" data-m="' + acks[0].m + '"><span class="ic ack" style="width:28px;height:28px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800">✓</span><span class="grow">' + esc(acks[0].text) + (acks[0].note ? ' “' + esc(acks[0].note) + '”' : '') + '</span>' + IC.chev + '</button>';
   if (!m.part || S.flags.noPart){
-    h += '<div class="note warn"><b>아직 맡은 파트가 없어요.</b><br>남은 파트에서 고르거나 직접 적어 주세요. 파트를 맡아야 내 줄에 칸이 생겨요.<div class="acts"><button class="btn small primary" data-a="editstages" data-team="' + t.id + '">파트 맡기</button></div></div>';
+    h += '<div class="note warn"><b>아직 맡은 파트가 없어요.</b><div class="acts"><button class="btn small primary" data-a="editstages" data-team="' + t.id + '">파트 맡기</button></div></div>';
   }
   if (done === 0 && t.stages.length){
     var missing = t.size - t.members.length, first = t.stages[0], ghosts = '';
@@ -653,7 +715,7 @@ V.team = function(p){
   h += '<div class="tools"><button class="btn small" data-a="editstages" data-team="' + t.id + '">단계와 파트 고치기</button><button class="btn small" data-a="files" data-team="' + t.id + '">결과물 모아보기</button><button class="btn small" data-a="contrib" data-team="' + t.id + '">기여 기록</button></div>';
   h += demoBar([['noPart','맡은 파트가 없을 때'],['allDone','내 칸을 다 올렸을 때']]);
   h += '</div>';
-  h += allDone ? '<div class="bar"><div class="note ok" style="margin:0;flex:1 1 auto">내 칸을 다 올렸어요. 고치고 싶으면 내 줄을 눌러 다시 올릴 수 있어요.</div></div>' : '<div class="bar"><button class="btn grow" data-a="extend" data-team="' + t.id + '">연장</button><button class="btn primary grow2" data-a="upload" data-team="' + t.id + '">내 결과물 올리기</button></div>';
+  h += allDone ? '<div class="bar"><div class="note ok" style="margin:0;flex:1 1 auto">내 칸 다 올렸어요 ✓</div></div>' : '<div class="bar"><button class="btn grow" data-a="extend" data-team="' + t.id + '">연장</button><button class="btn primary grow2" data-a="upload" data-team="' + t.id + '">내 결과물 올리기</button></div>';
   return h;
 };
 
@@ -690,15 +752,15 @@ V.detail = function(p){
       if (mine){
         h += '<p class="memo">아직 결과물도 연장도 없어요.</p><div class="grid2" style="margin-top:12px"><button class="btn small" data-a="extend" data-team="' + t.id + '">연장</button><button class="btn small primary" data-a="upload" data-team="' + t.id + '" data-i="' + i + '">이 칸 올리기</button></div>';
       } else {
-        h += '<p class="memo">아직 결과물도 연장도 없어요. ' + md(addDays(cellDue(t,m,i),1)) + '에 팀에 이미 한 번 알렸어요. 따로 말하지 않아도 돼요.</p>';
+        h += '<p class="memo">아직 결과물도 연장도 없어요. ' + md(addDays(cellDue(t,m,i),1)) + ' 팀에 알림 보냄</p>';
         if (S.flags.resched === key){
           var dflt = addDays(TODAY, 2); if (dflt > t.due) dflt = t.due;
-          h += '<div class="inline"><label class="label" for="rs-date">‘' + esc(s.label) + '’ 새 기한</label><input class="field" type="date" id="rs-date" value="' + iso(dflt) + '"><p class="hint">팀 마감(' + md(t.due) + ')까지 고를 수 있어요. ' + esc(m.name) + '님에게만 새 기한이 알림으로 가요.</p><p class="err" id="rs-err" hidden>오늘 이후, 팀 마감 전 날짜를 골라 주세요.</p><div class="acts"><button class="btn small primary" data-a="doresched" data-team="' + t.id + '" data-m="' + p.m + '" data-i="' + i + '">새 기한으로 바꾸기</button><button class="btn small" data-a="inlineclose">취소</button></div></div>';
+          h += '<div class="inline"><label class="label" for="rs-date">‘' + esc(s.label) + '’ 새 기한</label><input class="field" type="date" id="rs-date" value="' + iso(dflt) + '"><p class="hint">~' + md(t.due) + ' · ' + esc(m.name) + '님에게만 알림</p><p class="err" id="rs-err" hidden>오늘 이후, 팀 마감 전 날짜를 골라 주세요.</p><div class="acts"><button class="btn small primary" data-a="doresched" data-team="' + t.id + '" data-m="' + p.m + '" data-i="' + i + '">새 기한으로 바꾸기</button><button class="btn small" data-a="inlineclose">취소</button></div></div>';
         } else if (S.flags.takeover === key){
-          h += '<div class="inline"><p style="margin:0;font-size:15px;line-height:1.55"><b>‘' + esc(s.label) + '’를 이어서 맡을까요?</b><br><span class="hint" style="display:block">' + esc(m.name) + '님에게는 나에게만 알림으로 알리고, 팀에는 누가 맡는지만 알려요.</span></p><div class="acts"><button class="btn small primary" data-a="dotakeover" data-team="' + t.id + '" data-m="' + p.m + '" data-i="' + i + '">제가 맡을게요</button><button class="btn small" data-a="inlineclose">취소</button></div></div>';
+          h += '<div class="inline"><p style="margin:0;font-size:15px;line-height:1.55"><b>‘' + esc(s.label) + '’를 이어서 맡을까요?</b><br></p><div class="acts"><button class="btn small primary" data-a="dotakeover" data-team="' + t.id + '" data-m="' + p.m + '" data-i="' + i + '">제가 맡을게요</button><button class="btn small" data-a="inlineclose">취소</button></div></div>';
         } else {
           h += '<div class="grid2" style="margin-top:12px"><button class="btn small" data-a="canhelp" data-team="' + t.id + '" data-m="' + p.m + '" data-i="' + i + '"' + (c.helped ? ' disabled' : '') + '>' + (c.helped ? '도울 수 있다고 알렸어요' : '도울 수 있어요') + '</button><button class="btn small primary" data-a="resched" data-k="' + key + '">일정 다시 잡기</button></div>';
-          h += '<button class="btn text small" style="margin-top:4px" data-a="takeover" data-k="' + key + '">이 단계 넘겨받기</button><p class="hint" style="margin-top:0">다시 잡은 기한도 지났는데 소식이 없을 때 써요. 누구나 누를 수 있어요.</p>';
+          h += '<button class="btn text small" style="margin-top:4px" data-a="takeover" data-k="' + key + '">이 단계 넘겨받기</button>';
         }
       }
     } else if (mine && i === nextIdx(m)){
@@ -715,7 +777,7 @@ V.detail = function(p){
 V.preview = function(p){
   var t = team(p.team), m = t.members[p.m], c = m.cells[p.i];
   var h = top(c.file || '링크', esc(m.name) + '님의 ‘' + esc(t.stages[p.i].label) + '’, ' + md(c.at));
-  h += '<div class="scroll"><div class="doc" aria-label="문서 미리보기"><div style="font-weight:600;font-size:17px;margin-bottom:14px">' + esc(m.part) + ' ' + esc(t.stages[p.i].label) + '</div><div class="lnx"></div><div class="lnx"></div><div class="lnx s"></div><div style="height:18px"></div><div class="lnx"></div><div class="lnx s"></div><p class="hint" style="margin-top:28px">시연용 미리보기예요. 실서비스에서는 원본 파일이나 링크가 열려요.</p></div></div>';
+  h += '<div class="scroll"><div class="doc" aria-label="문서 미리보기"><div style="font-weight:600;font-size:17px;margin-bottom:14px">' + esc(m.part) + ' ' + esc(t.stages[p.i].label) + '</div><div class="lnx"></div><div class="lnx"></div><div class="lnx s"></div><div style="height:18px"></div><div class="lnx"></div><div class="lnx s"></div><p class="hint" style="margin-top:28px">시연용 미리보기</p></div></div>';
   h += '<div class="bar"><button class="btn grow" data-a="back">닫기</button></div>';
   return h;
 };
@@ -729,12 +791,12 @@ V.upload = function(p){
     var c = m.cells[i], dis = c.s==='pre' || ((c.s==='done' || c.s==='taken') && !(f.re && f.stage===i));
     h += '<button class="chip" style="min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center" data-a="ustage" data-i="' + i + '" aria-pressed="' + (f.stage===i) + '"' + (dis ? ' disabled' : '') + '><span>' + esc(s.label) + '</span><span style="font-size:12px;opacity:.8">' + (c.s==='pre' ? '들어오기 전' : c.s==='done' ? (f.re && f.stage===i ? '새 버전' : '올림') : '~' + md(cellDue(t,m,i))) + '</span></button>';
   });
-  h += '</div><span class="label" id="u-wip" style="margin-top:18px">지금 상태</span><div class="grid2" style="grid-template-columns:repeat(3,minmax(0,1fr))" role="group" aria-labelledby="u-wip">' + [['done','완료'],['draft','초안'],['wip','진행중']].map(function(x){ return '<button class="chip" style="text-align:center" data-a="uwip" data-v="' + x[0] + '" aria-pressed="' + (f.st===x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div><p class="hint"><b style="color:var(--ink)">완료</b>: 더 고치지 않아요. <b style="color:var(--ink)">초안</b>: 끝까지 한 번 썼고 다듬을 거예요. <b style="color:var(--ink)">진행중</b>: 아직 쓰는 중이에요. 고른 상태가 팀 보드 내 칸에 보여요.</p><p class="err" id="u-st-err" hidden>지금 상태를 하나 골라 주세요.</p></div></div>';
-  h += '<div class="sheet"><div class="pad"><span class="label">무엇을 올릴까요?</span><p class="hint" style="margin:-4px 0 12px">파일, 링크, 메모 중 하나만 있어도 돼요.</p>';
+  h += '</div><span class="label" id="u-wip" style="margin-top:18px">지금 상태</span><div class="grid2" style="grid-template-columns:repeat(3,minmax(0,1fr))" role="group" aria-labelledby="u-wip">' + [['done','완료'],['draft','초안'],['wip','진행중']].map(function(x){ return '<button class="chip" style="text-align:center" data-a="uwip" data-v="' + x[0] + '" aria-pressed="' + (f.st===x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div><p class="hint"><b style="color:var(--ink)">완료</b> 끝 · <b style="color:var(--ink)">초안</b> 다듬는 중 · <b style="color:var(--ink)">진행중</b> 쓰는 중</p><p class="err" id="u-st-err" hidden>지금 상태를 하나 골라 주세요.</p></div></div>';
+  h += '<div class="sheet"><div class="pad"><span class="label">무엇을 올릴까요?</span>';
   h += '<button class="pick' + (f.file ? ' has' : '') + '" data-a="pickfile">' + (f.file ? IC.file + '<span style="flex:1 1 auto;font-weight:600">' + esc(f.file) + '</span><span class="hint" style="margin:0">바꾸기</span>' : IC.up + '<span style="flex:1 1 auto">파일 고르기</span>') + '</button>';
   h += '<label class="label" for="u-link" style="margin-top:18px">링크</label><input class="field" id="u-link" inputmode="url" placeholder="구글 문서, 노션, 드라이브 주소" value="' + esc(f.link) + '">';
   h += '<label class="label" for="u-memo" style="margin-top:18px">한 줄 메모</label><textarea class="field" id="u-memo" placeholder="팀원이 알아 두면 좋을 것">' + esc(f.memo) + '</textarea><p class="err" id="u-err" hidden>파일, 링크, 메모 중 하나를 넣어 주세요.</p></div></div>';
-  h += '<p class="hint" style="padding:12px 20px 0">' + (f.re ? '새 버전으로 바뀌고 예전 것은 ‘이전 버전’으로 남아요. ' : '올린 뒤에도 언제든 다시 올릴 수 있어요. ') + '팀원한테 알림은 따로 안 가요.</p>';
+  
   h += demoBar([['bigFile','파일이 너무 클 때']]);
   h += '</div><div class="bar"><button class="btn primary grow" data-a="doupload" data-team="' + t.id + '">‘' + esc(t.stages[f.stage] ? t.stages[f.stage].label : '') + '’ 칸에 올리기</button></div>';
   return h;
@@ -755,17 +817,17 @@ V.extend = function(p){
   var x = extendInfo(t, m), i = x.i;
   var h = top('연장', '‘' + esc(t.stages[i].label) + '’ 칸, 지금 기한 ' + md(x.base) + ' (' + dday(x.base) + ')');
   h += '<div class="scroll">';
-  if (x.late) h += '<div class="note warn"><b>기한(' + md(x.base) + ')이 지났어요.</b><br>그래도 지금 알리면 팀에는 연장으로 보여요. 새 기한은 오늘부터 세요.</div>';
-  if (x.already) h += '<div class="note warn"><b>이미 ' + x.already + '일 연장했어요.</b><br>팀 마감(' + md(t.due) + ')까지 남은 만큼만 더 늘릴 수 있어요.</div>';
+  if (x.late) h += '<div class="note warn"><b>기한(' + md(x.base) + ')이 지났어요.</b></div>';
+  if (x.already) h += '<div class="note warn"><b>이미 ' + x.already + '일 연장했어요.</b><br>~' + md(t.due) + '까지만</div>';
   h += '<div class="sheet"><div class="pad"><span class="label" id="e-days">얼마나 늦어질 것 같나요?</span><div class="grid2" style="grid-template-columns:repeat(3,minmax(0,1fr))" role="group" aria-labelledby="e-days">';
   [1,2,3].forEach(function(d){ h += '<button class="chip" style="text-align:center" data-a="edays" data-v="' + d + '" aria-pressed="' + (f.days===d) + '">' + d + '일</button>'; });
-  h += '</div><p class="hint">새 기한은 <b style="color:var(--ink)">' + dueTime(x.nd) + '</b>예요. 팀 마감(' + md(t.due) + ')까지만 연장할 수 있어요. 새 기한 6시간 전에 한 번 더 알려 드려요.</p>';
+  h += '</div><p class="hint">새 기한 <b style="color:var(--ink)">' + dueTime(x.nd) + '</b></p>';
   if (x.over) h += '<p class="err">팀 마감을 넘겨요. 연장 대신 팀에 도움을 요청할게요.</p>';
-  h += '</div></div><div class="sheet"><div class="pad"><span class="label" id="e-rs">사유를 하나 골라 주세요</span><div class="chips" role="group" aria-labelledby="e-rs">';
+  h += '</div></div><div class="sheet"><div class="pad"><span class="label" id="e-rs">사유</span><div class="chips" role="group" aria-labelledby="e-rs">';
   ['알바·일정 겹침','다른 과제 마감','막혔어요, 도움 필요','몸이 안 좋아요'].forEach(function(r){ h += '<button class="chip" data-a="ereason" data-v="' + r + '" aria-pressed="' + (f.reason===r) + '">' + r + '</button>'; });
-  h += '</div><label class="label" for="e-memo" style="margin-top:18px">덧붙일 말 (선택)</label><textarea class="field" id="e-memo" placeholder="예: 월요일 밤까지 올릴게요">' + esc(f.memo) + '</textarea><p class="err" id="e-err" hidden>사유를 하나 골라 주세요.</p></div></div>';
+  h += '</div><label class="label" for="e-memo" style="margin-top:18px">덧붙일 말 (선택)</label><textarea class="field" id="e-memo" placeholder="예: 월요일 밤까지 올릴게요">' + esc(f.memo) + '</textarea><p class="err" id="e-err" hidden>사유를 골라 주세요.</p></div></div>';
   var preview = x.help ? '다음 화면에서 팀에 도움을 요청해요.' : S.me + '님이 ‘' + t.stages[i].label + '’ 칸을 ' + f.days + '일 연장 · ' + (f.reason || '사유') + ' (새 기한 ' + dueTime(x.nd) + ')';
-  h += '<div class="sheet"><div class="pad"><div class="hint" style="margin:0 0 8px">팀에는 이렇게 보여요. 누가 허락하지 않아도 바로 바뀌어요.</div><div class="kakao">' + esc(preview) + '</div></div></div>';
+  h += '<div class="sheet"><div class="pad"><div class="hint" style="margin:0 0 8px">팀에 이렇게 보여요 · 허락 없이 바로 바뀌어요</div><div class="kakao">' + esc(preview) + '</div></div></div>';
   h += demoBar([['demoExt','이미 한 번 연장했을 때'],['demoLate','기한이 이미 지났을 때']]);
   h += '</div><div class="bar"><button class="btn primary grow" data-a="doextend" data-team="' + t.id + '">' + (x.help ? '다음: 도움 요청' : '연장하고 팀에 알리기') + '</button></div>';
   return h;
@@ -775,7 +837,7 @@ V.help = function(p){
   var t = team(p.team), m = meIn(t), f = S.flags.extend || {days:1, reason:'막혔어요, 도움 필요', memo:''};
   var x = extendInfo(t, m), lab = t.stages[x.i].label, why = f.reason === '막혔어요, 도움 필요' ? '막혔어요' : f.reason;
   var h = top('도움 요청', '‘' + esc(lab) + '’ 칸, ' + esc(m.part || ''));
-  h += '<div class="scroll"><div class="note warn">' + (x.over ? '<b>연장하면 팀 마감(' + md(t.due) + ')을 넘겨요.</b><br>기한을 늘리는 대신 팀에 손을 빌려요.' : '<b>막혔을 땐 혼자 붙잡고 있지 않아도 돼요.</b><br>팀에 한 번 알리면 누가 도울지 팀에서 정해요.') + '</div>';
+  h += '<div class="scroll"><div class="note warn">' + (x.over ? '<b>연장하면 팀 마감(' + md(t.due) + ')을 넘겨요.</b>' : '<b>막혔으면 팀에 알려요</b>') + '</div>';
   h += '<div class="sheet"><div class="pad"><label class="label" for="h-memo">어디서 막혔나요? (선택)</label><textarea class="field" id="h-memo" placeholder="예: 가격 자료 출처를 어디까지 넣을지 모르겠어요">' + esc(f.memo) + '</textarea></div></div>';
   h += '<div class="sheet"><div class="pad"><div class="hint" style="margin:0 0 8px">팀 알림에는 이렇게 보여요</div><div class="kakao">' + esc(S.me) + '님이 ' + esc(lab) + '에 도움이 필요해요 · ' + esc(why) + '</div></div></div></div>';
   h += '<div class="bar"><button class="btn primary grow" data-a="dohelp" data-team="' + t.id + '">도움 요청 보내기</button></div>';
@@ -789,7 +851,7 @@ V.alerts = function(p){
   h += '<div class="seg" role="tablist"><button role="tab" data-a="tab" data-v="team" aria-selected="' + (tab==='team') + '">팀 알림 ' + teamA.length + '</button><button role="tab" data-a="tab" data-v="mine" aria-selected="' + (tab==='mine') + '">나에게만 ' + mineA.length + '</button></div>';
   h += '<div class="scroll">';
   if (tab==='mine'){
-    h += '<p class="hint" style="padding:6px 20px 0">내 칸 기한 하루 전과 6시간 전, 누가 내 결과물을 확인했을 때 와요. 팀원은 못 봐요.</p>';
+    
     if (!mineA.length) h += '<div class="empty"><h2 style="margin-top:0">나에게만 온 알림이 없어요</h2><p>내 칸 기한이 가까워지면 여기에 먼저 알려 드려요.</p></div>';
     else {
       h += '<div class="sheet">';
@@ -803,7 +865,7 @@ V.alerts = function(p){
   } else {
     var st = statusText(t);
     h += '<div class="note"><div class="hint" style="margin:0 0 8px">단톡방에는 이렇게 보내져요</div><div class="kakao" style="background:var(--canvas);margin:0">' + esc(t.name) + ' 오늘 현황: ' + (st.length ? esc(st.join(' · ')) : '모두 기한 안에 하고 있어요') + '<br>eodi.kr/t/' + t.id + '-4f2a</div><div class="acts"><button class="btn small primary" data-a="kakao" data-msg="단톡방에 보냈어요. 시연이라 카톡은 열리지 않아요.">' + IC.share + ' 카톡으로 보내기</button><button class="btn small" data-a="copymsg">복사</button></div></div>';
-    h += '<p class="hint" style="padding:6px 20px 0">누가 연장하거나 도움을 청할 때, 기한이 하루 지나도 소식이 없을 때만 팀에 알려요.</p>';
+    
     if (!teamA.length) h += '<div class="empty"><h2 style="margin-top:0">팀 알림이 없어요</h2><p>모두 기한 안에 올리고 있어요.</p></div>';
     else {
       h += '<div class="sheet">';
@@ -868,7 +930,7 @@ V.files = function(p){
 V.fpreview = function(p){
   var t = team(p.team), f = t.final;
   var h = top(f.file, esc(f.by) + '님, ' + esc(f.at));
-  h += '<div class="scroll"><div class="doc" aria-label="최종본 미리보기"><div style="font-weight:600;font-size:17px;margin-bottom:14px">' + esc(t.name) + ' 최종본</div><div class="lnx"></div><div class="lnx"></div><div class="lnx s"></div><div style="height:18px"></div><div class="lnx" style="background:var(--violet-wash)"></div><div class="lnx s"></div><p class="hint" style="margin-top:28px">시연용 미리보기예요. 실서비스에서는 원본 파일이 열려요.</p></div></div>';
+  h += '<div class="scroll"><div class="doc" aria-label="최종본 미리보기"><div style="font-weight:600;font-size:17px;margin-bottom:14px">' + esc(t.name) + ' 최종본</div><div class="lnx"></div><div class="lnx"></div><div class="lnx s"></div><div style="height:18px"></div><div class="lnx" style="background:var(--violet-wash)"></div><div class="lnx s"></div><p class="hint" style="margin-top:28px">시연용 미리보기</p></div></div>';
   h += '<div class="bar"><button class="btn grow" data-a="back">닫기</button></div>';
   return h;
 };
@@ -876,7 +938,7 @@ V.fpreview = function(p){
 V.contrib = function(p){
   var t = team(p.team);
   var h = top('기여 기록', esc(t.name));
-  h += '<div class="scroll"><div class="ribbon" style="background:var(--periwinkle);box-shadow:none"><span class="grow">누가 무엇을 했는지 남은 기록만 보여 줘요. 점수나 순위는 없고, 팀원 모두 같은 화면을 봐요.</span></div>';
+  h += '<div class="scroll"><div class="ribbon" style="background:var(--periwinkle);box-shadow:none"><span class="grow">점수·순위 없이 기록만</span></div>';
   h += '<button class="ribbon" data-a="cchart" data-team="' + t.id + '"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--violet)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="grow"><b>한눈에 보기</b><br><span class="hint" style="margin:0">팀원 기록을 차트 하나로 모아 봐요</span></span>' + IC.chev + '</button>';
   t.members.forEach(function(mm, mi){
     var st = teamStats(t, mm, mi), n = mm.cells.length;
@@ -888,7 +950,7 @@ V.contrib = function(p){
     h += '<div style="margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--periwinkle)">';
     h += '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span style="font-size:12px;font-weight:600;color:var(--violet-ink)">맡은 역할</span>' + (isMe && !editing ? '<button class="btn text" style="min-height:44px;margin:-10px -4px -10px 0;font-size:13px" data-a="roleedit" data-m="' + mi + '">' + (mm.roleNote ? '고치기' : '적기') + '</button>' : '') + '</div>';
     if (editing){
-      h += '<label class="sr" for="r-note">' + esc(mm.name) + ' 맡은 역할</label><textarea class="field" id="r-note" maxlength="100" style="margin-top:6px;height:76px" placeholder="예: 4P 분석을 맡았어요. 가격 자료를 모아 표로 정리했어요.">' + esc(mm.roleNote || '') + '</textarea><p class="hint" style="margin:6px 0 10px">한두 문장, 100자까지 적을 수 있어요.</p><div style="display:flex;gap:8px"><button class="btn small" data-a="rolecancel">취소</button><button class="btn small primary" data-a="rolesave" data-team="' + t.id + '" data-m="' + mi + '">저장</button></div>';
+      h += '<label class="sr" for="r-note">' + esc(mm.name) + ' 맡은 역할</label><textarea class="field" id="r-note" maxlength="100" style="margin-top:6px;height:76px" placeholder="예: 4P 분석을 맡았어요. 가격 자료를 모아 표로 정리했어요.">' + esc(mm.roleNote || '') + '</textarea><p class="hint" style="margin:6px 0 10px">100자까지</p><div style="display:flex;gap:8px"><button class="btn small" data-a="rolecancel">취소</button><button class="btn small primary" data-a="rolesave" data-team="' + t.id + '" data-m="' + mi + '">저장</button></div>';
     } else {
       h += '<p style="margin:4px 0 0;font-size:14px;line-height:1.55;color:' + (mm.roleNote ? 'var(--ink)' : 'var(--slate)') + '">' + (mm.roleNote ? esc(mm.roleNote) : (isMe ? '아직 적지 않았어요. 내가 맡은 일을 한두 문장으로 적어 주세요.' : '아직 적지 않았어요.')) + '</p>';
     }
@@ -906,7 +968,7 @@ V.contrib = function(p){
     if (tags.length) h += '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">' + tags.join('') + '</div>';
     h += '</div></div>';
   });
-  h += '<p class="hint" style="padding:16px 24px 0">따로 적지 않아도 앱을 쓰는 동안 기록이 쌓여요.</p></div>';
+  h += '</div>';
   h += '<div class="bar"><button class="btn primary grow" data-a="contribexport" data-team="' + t.id + '">동료평가용으로 정리하기</button></div>';
   return h;
 };
@@ -924,7 +986,7 @@ V.cchart = function(p){
   var h = top('기여 기록 한눈에 보기', esc(t.name));
   h += '<div class="seg" role="tablist"><button role="tab" data-a="cview" data-v="chart" aria-selected="' + (view==='chart') + '">차트</button><button role="tab" data-a="cview" data-v="table" aria-selected="' + (view==='table') + '">표</button></div>';
   h += '<div class="scroll"><div class="sheet" style="position:relative"><div class="pad">';
-  h += '<div style="font-weight:600;font-size:16px">팀원별 기록</div><p class="hint" style="margin:2px 0 12px">팀에 들어온 순서대로 놓았어요.</p>';
+  h += '<div style="font-weight:600;font-size:16px">팀원별 기록</div>';
   h += '<div style="display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:12px">' + CSERIES.map(function(se){ return '<span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--slate)"><i style="width:10px;height:10px;border-radius:3px;background:' + se.col + '"></i>' + se.name + '</span>'; }).join('') + '</div>';
   if (view === 'chart'){
     var W = 318, LW = 58, VW = 22, PW = W - LW - VW, BH = 10, GAP = 5, GRP = CSERIES.length * (BH + GAP) - GAP, ROWG = 22, H = rows.length * (GRP + ROWG) + 22;
@@ -951,7 +1013,7 @@ V.cchart = function(p){
     rows.forEach(function(r){ h += '<tr><td style="padding:10px 4px;border-bottom:1px solid #F2F2F2">' + esc(r.name) + (r.me ? '<span class="me">나</span>' : '') + '</td>' + CSERIES.map(function(se){ return '<td style="text-align:right;padding:10px 4px;border-bottom:1px solid #F2F2F2">' + r.st[se.k] + se.unit + '</td>'; }).join('') + '</tr>'; });
     h += '</tbody></table></div>';
   }
-  h += '</div></div><p class="hint" style="padding:16px 24px 0">막대를 누르면 값이 나와요.</p></div>';
+  h += '</div></div></div>';
   h += '<div class="bar"><button class="btn primary grow" data-a="contribexport" data-team="' + t.id + '">동료평가용으로 정리하기</button></div>';
   return h;
 };
