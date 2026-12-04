@@ -201,7 +201,12 @@ textarea.field{height:92px;padding:12px 14px;resize:none;line-height:1.5}
 /* 토스트 */
 .toast{position:absolute;left:20px;right:20px;bottom:96px;background:var(--ink);color:#fff;padding:14px 20px;font-size:14px;line-height:1.5;border-radius:20px;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none;z-index:5}
 .toast.on{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.toast{transition:none}.btn:active:not([disabled]){transform:none}}
+.onb-k{list-style:none;margin:16px 0 0;padding:0;display:flex;gap:8px}
+.onb-k li{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:16px;background:var(--pill);font-size:13px;font-weight:600;text-align:center}
+.onb-ic{height:24px;display:flex;align-items:center;justify-content:center}
+.onb-in{animation:onbIn .35s ease-out}
+@keyframes onbIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}.btn:active:not([disabled]){transform:none}.onb-in{animation:none}}
 
 .doc{margin:12px 20px 0;border-radius:20px;background:var(--paper);border:1px solid var(--pill);padding:28px 24px;min-height:400px}
 .doc .lnx{height:10px;border-radius:999px;background:var(--pill);margin:14px 0}
@@ -490,11 +495,13 @@ V.home = function(){
   return h;
 };
 
+/* F10: 소개는 한 장에 제목 한 줄 + 아이콘 3개. 긴 설명 문장은 아이콘과 짧은 이름으로 바꿈 */
 var ONB = [
-  {t:'누가 어디까지 했는지<br>한 보드에서 봐요', s:'팀원마다 단계별로 올림, 내 차례, 기한 지남이 표시돼요. 한 명씩 물어보지 않아도 돼요.'},
-  {t:'결과물을 올리면<br>그게 기록이에요', s:'따로 체크할 필요 없어요. 파일, 링크, 메모 중 하나만 올리면 내 칸이 바로 바뀌어요.'},
-  {t:'늦을 땐<br>사유만 고르면 돼요', s:'기한 하루 전에는 나에게만 먼저 알려요. 사유를 고르면 팀에는 연장으로만 보여요.'}
+  {t:'누가 어디까지 했는지<br>한눈에', k:function(){ return [[clover('var(--cat)','check',22),'올림'],[clover('var(--black)','up',22),'내 차례'],[clover('var(--sunday)','late',22),'지남']]; }},
+  {t:'올리면 끝,<br>체크는 필요 없어요', k:function(){ return [[IC.file,'파일'],[IC.link,'링크'],['<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>','메모']]; }},
+  {t:'늦을 땐<br>사유만 골라요', k:function(){ return [[IC.bell,'하루 전 알림'],['<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8.5 12l2.2 2.2 4.8-4.6"/></svg>','사유 고르기'],[clover('var(--act-repeat)','ext',22),'팀엔 연장만']]; }}
 ];
+function onbKeys(o){ return '<ul class="onb-k">' + o.k().map(function(x){ return '<li><span class="onb-ic">' + x[0] + '</span>' + x[1] + '</li>'; }).join('') + '</ul>'; }
 function onbArt(i){
   var row = function(n, c1, g1, c2, g2, c3, g3){ return '<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--pill)"><span class="av sm" style="--c:' + PERSONA_COL[n] + '">' + n.charAt(0) + '</span><span style="flex:1 1 auto;font-size:13px;font-weight:700">' + n + '</span>' + clover(c1, g1, 26) + clover(c2, g2, 26) + clover(c3, g3, 26) + '</div>'; };
   if (i === 0) return '<div class="sheet" style="margin:0;padding:6px 16px 8px">' + row('김민수','var(--cat)','check','var(--cat)','check','var(--black)','up') + row('이수아','var(--cat)','check','var(--empty)','','var(--empty)','') + row('정예린','var(--sunday)','late','var(--empty)','','var(--empty)','') + '</div>';
@@ -504,8 +511,8 @@ function onbArt(i){
 V.onboard = function(p){
   var i = p.i || 0, last = i === ONB.length - 1, o = ONB[i];
   var h = '<header class="top">' + (i ? '<button class="iconbtn" data-a="onbprev" aria-label="이전 소개">' + IC.back + '</button>' : '<span style="width:14px"></span><span class="logo" aria-hidden="true"></span>') + '<div class="ttl"></div>' + (last ? '' : '<button class="btn text" data-a="onbskip">건너뛰기</button>') + '</header>';
-  h += '<div class="scroll" style="display:flex;flex-direction:column;justify-content:center;padding-bottom:48px"><div style="padding:8px 24px 0;height:200px;display:flex;flex-direction:column;justify-content:center">' + onbArt(i) + '</div>';
-  h += '<div class="big" style="padding-top:28px"><h1><b>' + o.t + '</b></h1><p>' + o.s + '</p></div>';
+  h += '<div class="scroll onb-in" style="display:flex;flex-direction:column;justify-content:center;padding-bottom:48px"><div style="padding:8px 24px 0;height:220px;display:flex;flex-direction:column;justify-content:center">' + onbArt(i) + '</div>';
+  h += '<div class="big" style="padding-top:24px"><h1><b>' + o.t + '</b></h1>' + onbKeys(o) + '</div>';
   h += '<div style="display:flex;gap:6px;padding:8px 24px 0" aria-label="소개 ' + (i+1) + ' / ' + ONB.length + '">' + ONB.map(function(_, k){ return '<i style="height:6px;border-radius:3px;background:' + (k === i ? 'var(--black)' : 'var(--empty)') + ';width:' + (k === i ? '22px' : '6px') + '"></i>'; }).join('') + '</div></div>';
   h += last ? '<div class="bar" style="flex-direction:column"><button class="btn primary grow" style="width:100%" data-a="onbcreate">새 팀 만들기</button><button class="btn grow" style="width:100%" data-a="tojoin">받은 링크로 들어가기</button></div>'
             : '<div class="bar"><button class="btn primary grow" data-a="onbnext">다음</button></div>';
