@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>어디까지 했어? 프로토타입</title>
 <style>
-/* todo mate 스타일: 흰 종이 위 흑백 크롬, 색은 팀(카테고리) 색에서만. 진행 칸은 네잎 클로버로 채워진다. 그림자 없음, 칩·버튼은 완전한 필. */
+/* (2026-12 개편 전 기본값. 아래 '디자인 개편' 블록이 덮어씀) todo mate 스타일: 흰 종이 위 흑백 크롬, 색은 팀(카테고리) 색에서만. 진행 칸은 네잎 클로버로 채워진다. 그림자 없음, 칩·버튼은 완전한 필. */
 :root{
   --paper:#FFFFFF; --pill:#F2F2F2; --button:#F5F5F5; --avatar:#EEEEEE; --empty:#D4D8DB; --handle:#CDCDCD; --lock:#9F9EA3;
   --black:#000000; --ink:#1A1A1A; --text-2:#6E6E6E; --scrim:rgba(0,0,0,.54);
@@ -258,6 +258,61 @@ textarea.field{height:92px;padding:12px 14px;resize:none;line-height:1.5}
 .vers{margin:10px 0 0;font-size:13px;color:var(--text-2)}
 .sid{display:inline-flex;align-items:center;height:20px;font:700 12px/20px var(--f);padding:0 8px;border-radius:999px;background:var(--black);color:#fff;margin-right:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ───────── 2026-12 디자인 개편: 칸반 보드 느낌 ─────────
+   참고: 팀이 고른 예시(색 그라데이션 바탕 위 흰 카드 보드). 로고·화면 구성은 따라 하지 않고 분위기만 가져옴.
+   바탕 = 파랑→보라→분홍의 옅은 그라데이션, 묶음 = 그림자 있는 흰 카드, 주 버튼과 팀 머리 = 진한 그라데이션.
+   그대로 둔 것: 상태 색 규칙(내 급한 일만 빨강, F13), 클로버 아이콘, 팀별 색, 화면 배치와 흐름.
+   글자: 둥글고 친근하게 (제목 굵게, 줄 간격 넓게) */
+:root{
+  --black:#172B4D; --ink:#172B4D; --text-2:#5A6782; --pill:#EEF0F6; --button:#FFFFFF; --avatar:#E4E7F0; --empty:#CFD4E0;
+  --primary:#3E5FD9; --primary-2:#6C4FE8;
+  --grad:linear-gradient(120deg,#3E5FD9 0%,#6C4FE8 55%,#B3519E 100%);
+  --bg-grad:linear-gradient(165deg,#DCE6FF 0%,#ECE4FF 48%,#FDE6F1 100%);
+  --card-shadow:0 1px 2px rgba(23,43,77,.10),0 2px 8px rgba(23,43,77,.06);
+  --r-card:16px; --r-in:12px;
+}
+html,body{background:#E7EAF3}
+.phone{background:var(--bg-grad)}
+@media (max-width:460px){body{background:var(--bg-grad)}}
+.big h1{line-height:1.4}
+.big h1 b{font-weight:800}
+.sheet{margin:12px 16px 0;padding:0 16px;border-radius:var(--r-card);box-shadow:var(--card-shadow)}
+.sheet + .sheet{border-top:none;padding-top:0}
+.sheet-h h2{background:color-mix(in srgb,var(--cat) 12%,#fff)}
+.line,.brow,.alert,.stage{border-top-color:#EBEDF3}
+.legend{border-top:1px solid #EBEDF3}
+.hero{margin:8px 16px 0;background:var(--grad);border-radius:var(--r-card);box-shadow:0 6px 18px rgba(62,95,217,.28)}
+.hero p{color:rgba(255,255,255,.82)}
+.hero .stack .av{border-color:rgba(255,255,255,.0);background:rgba(255,255,255,.22);color:#fff}
+.prog{background:rgba(255,255,255,.28)}
+.ribbon{margin:12px 16px 0;width:calc(100% - 32px);background:#fff;border-radius:var(--r-in);box-shadow:var(--card-shadow)}
+.bar{background:linear-gradient(rgba(253,236,245,0),rgba(253,240,247,.92) 32%)}
+.btn{background:#fff;box-shadow:var(--card-shadow)}
+.btn.primary{background:var(--grad);box-shadow:0 4px 12px rgba(62,95,217,.30)}
+.btn.small{background:var(--pill);box-shadow:none}
+.btn.small.primary{background:var(--grad)}
+.btn.text{box-shadow:none}
+.sheet .btn:not(.primary):not(.small){background:var(--pill);box-shadow:none}
+.field{background:#F4F5F9;border-radius:var(--r-in) var(--r-in) 6px 6px}
+.chip{background:#fff;box-shadow:var(--card-shadow)}
+.sheet .chip{background:var(--pill);box-shadow:none}
+.chip[aria-pressed="true"],.sheet .chip[aria-pressed="true"]{background:var(--primary);color:#fff}
+.grid2 .chip{border-radius:var(--r-in)}
+.pick{border-radius:var(--r-in)}
+.seg button{background:rgba(255,255,255,.7)}
+.seg button[aria-selected="true"]{background:var(--primary)}
+.me{background:var(--primary)}
+.numc{background:var(--primary)}
+.ic.me{background:var(--primary)}
+.file{border-radius:var(--r-in)}
+.empty{margin:12px 16px 0;background:#fff;box-shadow:var(--card-shadow)}
+.errbox{margin:12px 16px 0;padding:28px 20px;background:#fff;border-radius:var(--r-card);box-shadow:var(--card-shadow)}
+.doc{margin:12px 16px 0;border:none;box-shadow:var(--card-shadow)}
+.onb-k li{background:#fff;box-shadow:var(--card-shadow)}
+.toast{background:#172B4D}
+.guide{box-shadow:var(--card-shadow)}
+.guide .now{background:var(--primary)}
 </style>
 </head>
 <body>
