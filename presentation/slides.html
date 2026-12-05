@@ -5,233 +5,319 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Baton 발표</title>
 <style>
-/* design/style-guide.md (디자인 개편 2~4) 를 따름: 파랑→보라→분홍 바탕, 남색 글자, 흰 카드, 강조 그라데이션 */
+/* VOICE  담백하고 믿음직하게. 한 장에 한 메시지, 설명은 "생각한 순서"로 짧게
+   IDEA   바통 넘기기: 한 사람이 올린 결과물이 다음 사람에게 보이며 이어지는 진행판
+   PICTURE 장마다 직접 그린 SVG 그림 + 최종 목업 화면
+   COLOUR design/style-guide.md: 파랑→보라→분홍 바탕, 강조 그라데이션 #3E5FD9→#6C4FE8→#B3519E, 남색 글자 #172B4D, 상태 색
+   TYPE   Apple SD Gothic Neo → Noto Sans KR (외부 글꼴 없음). 한국어는 낱말 단위로 줄바꿈(keep-all) */
 :root{
-  --bg:linear-gradient(135deg,#DCE6FF 0%,#ECE4FF 50%,#FDE6F1 100%);
+  --bg:linear-gradient(135deg,#DCE6FF 0%,#ECE4FF 52%,#FDE6F1 100%);
   --accent:linear-gradient(135deg,#3E5FD9 0%,#6C4FE8 55%,#B3519E 100%);
-  --primary:#3E5FD9; --ink:#172B4D; --sub:#5A6782; --line:#E1E4EE; --grey:#EEF0F6;
-  --up:#16C25F; --ext:#EB7B2F; --late:#FF2442;
-  --shadow:0 1px 3px rgba(16,24,40,.08); --lift:0 10px 30px rgba(62,95,217,.18);
+  --primary:#3E5FD9;--violet:#6C4FE8;--plum:#B3519E;--ink:#172B4D;--sub:#5A6782;--line:#E1E4EE;--grey:#EEF0F6;
+  --up:#16C25F;--shadow:0 1px 3px rgba(16,24,40,.08);--lift:0 18px 40px -12px rgba(62,95,217,.35);
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#0f1730;overflow:hidden}
-body{font-family:"Apple SD Gothic Neo","Noto Sans KR",Pretendard,"Malgun Gothic",sans-serif;color:var(--ink);letter-spacing:-0.02em}
+html,body{margin:0;height:100%;background:#101830;overflow:hidden}
+body{font-family:"Apple SD Gothic Neo","Noto Sans KR",Pretendard,"Malgun Gothic",sans-serif;color:var(--ink);letter-spacing:-0.02em;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
 #deck{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center}
-.slide{position:absolute;inset:0;background:var(--bg);padding:56px 72px;display:none;flex-direction:column;overflow:hidden}
+.slide{position:absolute;inset:0;background:var(--bg);padding:48px 64px 44px;display:none;flex-direction:column;overflow:hidden}
 .slide.on{display:flex}
-.kicker{font-size:15px;font-weight:600;color:var(--sub);margin:0 0 10px}
-h1{font-size:38px;line-height:1.25;font-weight:700;margin:0 0 28px;max-width:1080px;text-wrap:balance}
-.body{flex:1;display:flex;gap:40px;align-items:center;min-height:0}
-.card{background:#fff;border-radius:12px;box-shadow:var(--shadow);padding:20px 24px}
-.phone{height:100%;max-height:520px;width:auto;border-radius:28px;box-shadow:var(--lift);display:block}
-.cap{font-size:16px;font-weight:600;text-align:center;margin-top:12px}
-.cap small{display:block;font-weight:400;color:var(--sub);font-size:14px;margin-top:2px}
-.fig{display:flex;flex-direction:column;align-items:center;height:100%;justify-content:center;min-width:0}
-.pill{display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:4px 10px;font-size:14px;font-weight:600}
-.num{position:absolute;right:28px;bottom:20px;font-size:13px;color:var(--sub)}
-.foot{position:absolute;left:72px;bottom:20px;font-size:13px;color:var(--sub)}
-
-/* 1 표지 */
-.cover .body{gap:64px}
-.cover .logo{font-size:96px;font-weight:700;line-height:1;margin:0 0 18px;background:var(--accent);-webkit-background-clip:text;background-clip:text;color:transparent}
-.cover .lead{font-size:30px;font-weight:700;line-height:1.35;margin:0 0 22px}
-.cover .one{font-size:18px;color:var(--sub);line-height:1.6;margin:0 0 36px;max-width:560px}
-.cover .team{font-size:16px;line-height:1.7}
-/* 2 문제 */
-.quote{font-size:34px;font-weight:700;line-height:1.4;margin:0}
-.quote::before{content:"“";color:#6C4FE8}.quote::after{content:"”";color:#6C4FE8}
-.who{font-size:15px;color:var(--sub);margin-top:12px}
-.people{display:grid;gap:14px;width:520px;flex:none}
-.person{display:flex;gap:14px;align-items:center}
-.av{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700;flex:none}
-.person b{display:block;font-size:16px}.person span{font-size:15px;color:var(--sub);line-height:1.45}
-/* 3 해결 */
-.three{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;width:100%;height:100%;align-items:center}
-.three .phone{max-height:430px}
-.three .fig:first-child .cap{color:var(--primary)}
-/* 4 플로우 */
-.flow{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:100%}
-.flow .phone{max-height:400px;border-radius:20px}
-.arrow{font-size:34px;color:#6C4FE8;font-weight:700;flex:none}
-/* 5 시연 */
-.steps{display:grid;gap:10px;counter-reset:s;font-size:18px}
-.steps li{list-style:none;counter-increment:s;display:flex;gap:12px;align-items:center}
-.steps li::before{content:counter(s);width:30px;height:30px;border-radius:8px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:700;flex:none}
-.link{font-size:15px;color:var(--primary);word-break:break-all;margin-top:22px}
-/* 6 평가 */
-.ut{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;width:100%;align-items:stretch}
-.ut .quote{font-size:26px}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{padding:7px 8px;border-top:1px solid var(--line);text-align:left}
-th{color:var(--sub);font-weight:600;font-size:13px;border-top:0}
-td.c,th.c{text-align:center}
-.low{color:var(--late);font-weight:700}
-.method{font-size:15px;color:var(--sub);line-height:1.6;margin-top:18px}
-/* 7 개선 */
-.pairs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;width:100%;height:100%}
-.pairs img{width:100%;height:auto;max-height:430px;object-fit:contain;display:block;background:#fff;border-radius:12px;box-shadow:var(--shadow)}
-.pairs .t{font-size:16px;font-weight:700;margin-top:12px;line-height:1.4}
-.pairs .s{font-size:14px;color:var(--sub);line-height:1.45;margin-top:4px}
-/* 8 클로드 */
-.split{display:grid;grid-template-columns:1fr 1fr;gap:24px;width:100%}
-.split h2{font-size:18px;margin:0 0 12px;display:flex;align-items:center;gap:10px}
-.split ul{margin:0;padding-left:20px;font-size:20px;line-height:1.55}
-.split li{margin-bottom:8px}
-.split .team h2 .pill{background:var(--ink)}
-/* 9 돌아보기 */
-.reflect{display:grid;grid-template-columns:1fr 1fr;gap:24px;width:100%}
-.blank{min-height:220px}
-.blank h2{font-size:18px;margin:0 0 10px}
-.blank p{color:var(--sub);font-size:15px;margin:0}
+.slide::before{content:"";position:absolute;right:-160px;top:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,0) 70%);pointer-events:none}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:14px;font-weight:600;color:var(--sub)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+h1{font-size:34px;line-height:1.32;font-weight:700;margin:0 0 26px;max-width:1100px;text-wrap:balance}
+.grid{flex:1;display:grid;grid-template-columns:470px 1fr;gap:44px;min-height:0}
+.grid.wide{grid-template-columns:410px 1fr}
+.col{display:flex;flex-direction:column;min-height:0;min-width:0}
+.col.center{justify-content:center;align-items:center}
+.think{display:flex;flex-direction:column;gap:12px}
+.th{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:start;background:#fff;border-radius:12px;box-shadow:var(--shadow);padding:14px 18px}
+.th .lb{font-size:13px;font-weight:700;color:#fff;border-radius:8px;padding:5px 0;text-align:center;background:var(--primary)}
+.th.t2 .lb{background:var(--violet)}.th.t3 .lb{background:var(--plum)}.th.ok .lb{background:var(--up)}
+.th p{margin:0;font-size:17px;line-height:1.5}
+.th p small{display:block;font-size:14px;color:var(--sub);margin-top:4px;line-height:1.45}
+.note{font-size:14px;color:var(--sub);line-height:1.5;margin-top:4px}
+.device{background:#fff;padding:6px;border-radius:30px;box-shadow:var(--lift);display:inline-block;line-height:0}
+.device img{display:block;height:var(--h,440px);width:auto;border-radius:24px}
+.pair{height:var(--h,420px);width:auto;border-radius:16px;box-shadow:var(--lift);display:block;background:#fff}
+.dcap{font-size:15px;font-weight:700;margin-top:12px;text-align:center;line-height:1.4}
+.dcap small{display:block;font-weight:500;color:var(--sub);font-size:13px;margin-top:2px}
+.num{position:absolute;right:28px;bottom:18px;font-size:13px;color:var(--sub)}
+.foot{position:absolute;left:64px;right:100px;bottom:18px;font-size:13px;color:var(--sub)}
+svg text{font-family:inherit}
+.cover{padding:0}
+.cover .wrap{display:grid;grid-template-columns:1fr 560px;height:100%}
+.cover .l{padding:72px 0 64px 80px;display:flex;flex-direction:column;justify-content:center}
+.logo{font-size:104px;font-weight:800;line-height:1;margin:18px 0 22px;background:var(--accent);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-0.04em}
+.lead{font-size:32px;font-weight:700;line-height:1.35;margin:0 0 18px}
+.one{font-size:18px;color:var(--sub);line-height:1.65;margin:0 0 40px;max-width:520px}
+.team{display:flex;gap:10px;flex-wrap:wrap}
+.team span{background:#fff;border-radius:10px;padding:8px 14px;font-size:16px;font-weight:600;box-shadow:var(--shadow)}
+.team span.lead2{background:var(--ink);color:#fff}
+.cover .r{position:relative}
+.pc{display:grid;grid-template-columns:48px 1fr;gap:14px;background:#fff;border-radius:12px;box-shadow:var(--shadow);padding:14px 18px;align-items:start}
+.av{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:18px}
+.pc b{display:block;font-size:16px;margin-bottom:4px}
+.pc q{display:block;font-size:17px;line-height:1.5;quotes:"“" "”"}
+.pc{padding:16px 20px}
+.band{margin-top:14px;background:var(--ink);color:#fff;border-radius:12px;padding:16px 20px;font-size:17px;line-height:1.55}
+.band b{color:#C9D3FF}
+.qt{font-size:23px;font-weight:700;line-height:1.45;margin:0;quotes:"“" "”"}
+.qt::before{content:open-quote;color:var(--violet)}.qt::after{content:close-quote;color:var(--violet)}
+.qw{font-size:14px;color:var(--sub);margin:6px 0 0}
+.card{background:#fff;border-radius:12px;box-shadow:var(--shadow);padding:18px 22px}
+.lanes{display:grid;grid-template-columns:110px repeat(4,1fr);gap:10px;width:100%}
+.lanes .h{font-size:15px;font-weight:700;text-align:center;padding:8px 6px;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.lanes .who{display:flex;align-items:center;justify-content:center;border-radius:10px;color:#fff;font-weight:700;font-size:16px}
+.lanes .c{background:#fff;border-radius:10px;box-shadow:var(--shadow);padding:12px 14px;font-size:15px;line-height:1.5}
+.lanes .c.t{border:2px solid var(--ink)}
+.blank{background:rgba(255,255,255,.75);border-radius:14px;padding:22px 26px;border:2px dashed #C9CFDE}
+.blank h2{font-size:20px;margin:0}
 #help{position:fixed;right:12px;top:10px;color:#5A6782;font:13px system-ui;background:#fffc;padding:4px 10px;border-radius:8px;transition:opacity .4s}#help.hide{opacity:0}
-@media print{#help{display:none}}
 </style>
 </head>
 <body>
 <div id="deck">
 
 <section class="slide cover">
-  <div class="body">
-    <div style="flex:1">
+  <div class="wrap">
+    <div class="l">
+      <div><span class="chip"><i></i>인간 컴퓨터 상호작용 · 3조</span></div>
       <p class="logo">Baton</p>
       <p class="lead">묻지 않아도 서로의 진행 상황을<br>알 수 있도록</p>
       <p class="one">결과물을 단계별로 올리면 그게 곧 진행 기록이 되어, 서로 어디까지 했는지 한 화면에 보이는 가입 없는 웹 링크</p>
-      <p class="team"><b>인간 컴퓨터 상호작용 3조</b><br>박제훈 · 오예원 · 오유진</p>
+      <div class="team"><span class="lead2">조장 박제훈</span><span>오예원</span><span>오유진</span></div>
     </div>
-    <div class="fig"><img class="phone" src="../report/images/06-team.png" alt="06 팀 진행 화면"></div>
+    <div class="r">
+      <svg viewBox="0 0 560 720" width="560" height="720" style="position:absolute;inset:0" aria-hidden="true">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3E5FD9"/><stop offset=".55" stop-color="#6C4FE8"/><stop offset="1" stop-color="#B3519E"/></linearGradient>
+          <symbol id="clover" viewBox="0 0 40 40"><circle cx="13" cy="13" r="10"/><circle cx="27" cy="13" r="10"/><circle cx="13" cy="27" r="10"/><circle cx="27" cy="27" r="10"/></symbol>
+        </defs>
+        <circle cx="330" cy="360" r="250" fill="#fff" opacity=".45"/>
+        <circle cx="330" cy="360" r="170" fill="#fff" opacity=".5"/>
+        <g transform="translate(-6 196) rotate(-6) scale(.9)">
+          <rect width="250" height="230" rx="16" fill="#fff" filter="drop-shadow(0 12px 18px rgba(62,95,217,.18))"/>
+          <text x="20" y="34" font-size="15" font-weight="700" fill="#172B4D">진행 보드</text>
+          <g font-size="12" fill="#5A6782"><text x="20" y="72">김민수</text><text x="20" y="118">이수아</text><text x="20" y="164">한도윤</text><text x="20" y="210">정예린</text></g>
+          <g transform="translate(96 52)">
+            <use href="#clover" width="28" height="28" fill="#16C25F"/><use href="#clover" x="50" width="28" height="28" fill="#16C25F"/><use href="#clover" x="100" width="28" height="28" fill="#CFD4E0"/>
+            <use href="#clover" y="46" width="28" height="28" fill="#CFD4E0"/><use href="#clover" x="50" y="46" width="28" height="28" fill="#8FA6FF"/><use href="#clover" x="100" y="46" width="28" height="28" fill="#CFD4E0"/>
+            <use href="#clover" y="92" width="28" height="28" fill="#16C25F"/><use href="#clover" x="50" y="92" width="28" height="28" fill="#EB7B2F"/><use href="#clover" x="100" y="92" width="28" height="28" fill="#CFD4E0"/>
+            <use href="#clover" y="138" width="28" height="28" fill="#DDA0A6"/><use href="#clover" x="50" y="138" width="28" height="28" fill="#CFD4E0"/><use href="#clover" x="100" y="138" width="28" height="28" fill="#CFD4E0"/>
+          </g>
+        </g>
+        <g transform="translate(120 560) rotate(-24)">
+          <rect width="250" height="38" rx="19" fill="url(#g1)"/>
+          <rect x="18" y="8" width="90" height="8" rx="4" fill="#fff" opacity=".45"/>
+        </g>
+        <circle cx="120" cy="640" r="30" fill="#fff"/><circle cx="120" cy="640" r="19" fill="#8FA6FF"/>
+        <circle cx="372" cy="520" r="30" fill="#fff"/><circle cx="372" cy="520" r="19" fill="#B3519E"/>
+      </svg>
+      <div class="device" style="position:absolute;right:48px;top:96px;--h:500px"><img src="../report/images/06-team.png" alt="06 팀 진행 화면"></div>
+    </div>
   </div>
 </section>
 
 <section class="slide">
-  <p class="kicker">문제</p>
+  <div class="top"><span class="chip"><i></i>문제 · 인터뷰 11명, 퍼소나 3명</span></div>
   <h1>진행 상황을 알고 싶었지만, 서로에게 부담을 주고 싶지는 않았다</h1>
-  <div class="body">
-    <div style="flex:1">
-      <p class="quote">팀장이 사실상 ‘진행 상황 물어보는 사람’이 되는 것 같아요.</p>
-      <p class="who">기획 인터뷰 · 팀장 김민수 퍼소나의 대표 발언</p>
+  <div class="grid" style="align-items:center;padding-bottom:24px">
+    <div class="col" style="gap:12px">
+      <div class="pc"><div class="av" style="background:#1E2F98">김</div><div><b>팀장 김민수 · 묻는 사람</b><q>노션에 체크박스를 만들어 놨는데 아무도 체크를 안 해서 결국 한 명씩…</q></div></div>
+      <div class="pc"><div class="av" style="background:#6C4FE8">이</div><div><b>미리 하는 팀원 이수아 · 눈치 보는 사람</b><q>아무도 안 올렸는데 저만 올리면 재촉하는 것처럼 보일까 봐요.</q></div></div>
+      <div class="pc"><div class="av" style="background:#B3519E">한</div><div><b>막판형 팀원 한도윤 · 말 못 하는 사람</b><q>오늘 안에 준다고 하고, 새벽 4시에 보냈어요. 기한은… 넘긴 거죠.</q></div></div>
+      <p class="note">기획 인터뷰 카드에 적힌 말 그대로</p>
     </div>
-    <div class="people">
-      <div class="card person"><div class="av" style="background:#1E2F98">김</div><div><b>팀장 김민수</b><span>한 명씩 개인톡으로 묻는다. 체크박스는 아무도 체크하지 않았다</span></div></div>
-      <div class="card person"><div class="av" style="background:#6C4FE8">이</div><div><b>미리 하는 팀원 이수아</b><span>재촉처럼 보일까 봐 다 쓴 초안도 보내지 않았다</span></div></div>
-      <div class="card person"><div class="av" style="background:#B3519E">한</div><div><b>막판형 팀원 한도윤</b><span>늦는다는 말을 못 하고 새벽 4시에 보내 기한을 넘겼다</span></div></div>
+    <div class="col">
+      <svg viewBox="0 0 640 320" width="100%" height="320" aria-label="단톡방과 체크리스트 그림">
+        <rect x="0" y="0" width="330" height="320" rx="18" fill="#fff"/>
+        <path d="M18 0 H312 A18 18 0 0 1 330 18 V48 H0 V18 A18 18 0 0 1 18 0Z" fill="#EEF0F6"/>
+        <text x="20" y="31" font-size="15" font-weight="700" fill="#172B4D">조별과제 단톡방 · 4</text>
+        <circle cx="34" cy="92" r="14" fill="#1E2F98"/><text x="34" y="97" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">김</text>
+        <rect x="56" y="74" width="180" height="38" rx="12" fill="#EEF0F6"/><text x="70" y="98" font-size="14" fill="#172B4D">자료 언제쯤 될까요?</text>
+        <text x="244" y="108" font-size="12" fill="#B3519E" font-weight="700">1</text>
+        <rect x="56" y="126" width="150" height="16" rx="8" fill="#EEF0F6" opacity=".8"/>
+        <rect x="56" y="150" width="110" height="16" rx="8" fill="#EEF0F6" opacity=".6"/>
+        <g opacity=".5"><rect x="56" y="180" width="200" height="12" rx="6" fill="#EEF0F6"/><rect x="56" y="200" width="170" height="12" rx="6" fill="#EEF0F6"/><rect x="56" y="220" width="190" height="12" rx="6" fill="#EEF0F6"/></g>
+        <text x="165" y="266" font-size="13" fill="#5A6782" text-anchor="middle">알림이 백 개씩 쌓여</text>
+        <text x="165" y="286" font-size="13" fill="#5A6782" text-anchor="middle">맨 마지막 공지만 본다</text>
+        <rect x="360" y="34" width="280" height="252" rx="18" fill="#fff"/>
+        <text x="384" y="70" font-size="15" font-weight="700" fill="#172B4D">진행 체크리스트</text>
+        <g font-size="14" fill="#172B4D">
+          <rect x="384" y="94" width="20" height="20" rx="5" fill="none" stroke="#CFD4E0" stroke-width="2"/><text x="416" y="110">자료조사</text>
+          <rect x="384" y="134" width="20" height="20" rx="5" fill="none" stroke="#CFD4E0" stroke-width="2"/><text x="416" y="150">초안</text>
+          <rect x="384" y="174" width="20" height="20" rx="5" fill="none" stroke="#CFD4E0" stroke-width="2"/><text x="416" y="190">발표자료</text>
+          <rect x="384" y="214" width="20" height="20" rx="5" fill="none" stroke="#CFD4E0" stroke-width="2"/><text x="416" y="230">완성</text>
+        </g>
+        <text x="500" y="268" font-size="13" fill="#5A6782" text-anchor="middle">아무도 체크하지 않는다</text>
+      </svg>
+      <div class="band">기존 도구는 <b>"체크하는 사람"</b>을 전제로 한다. 체크는 아무도 안 하고, 단톡방은 기록이 쌓여 흐름이 끊긴다. 결국 확인은 <b>묻는 사람 한 명의 일</b>이 된다.</div>
     </div>
   </div>
 </section>
 
 <section class="slide">
-  <p class="kicker">해결</p>
+  <div class="top"><span class="chip"><i></i>해결 · 생각한 순서</span></div>
   <h1>진행 상황을 확인하는 일이 누군가의 역할이 되지 않도록 했다</h1>
-  <div class="body">
-    <div class="three">
-      <div class="fig"><img class="phone" src="../report/images/06b-uploaded.png" alt="올린 직후 진행판"><div class="cap">아무도 묻지 않아도 진행판이 바뀐다<small>올리면 칸이 ‘올림’으로, 체크박스는 없다</small></div></div>
-      <div class="fig"><img class="phone" src="../report/images/09-extend.png" alt="마감 늘리기"><div class="cap">허락 없이 사유 하나로 알린다<small>마감 늘리기, 팀원에게 카톡으로</small></div></div>
-      <div class="fig"><img class="phone" src="../report/images/07-check.png" alt="확인했어요"><div class="cap">봤다는 표시도 한 번<small>읽음 숫자 대신 “확인했어요”</small></div></div>
+  <div class="grid wide">
+    <div class="col think">
+      <div class="th"><span class="lb">문제</span><p>체크하는 사람이 없으면 진행이 안 보인다<small>체크는 아무도 안 하고, 묻는 건 팀장 몫</small></p></div>
+      <div class="th t2"><span class="lb">생각</span><p><b>올리는 행동 하나로</b> 기록과 공유가 동시에 끝나야 한다</p></div>
+      <div class="th t3"><span class="lb">그래서</span><p>올리면 칸이 바뀌는 진행판, 허락 없는 마감 늘리기, 한 번 누르는 "확인했어요"<small>회의 시간 잡기, 팀 채팅, 기여도 점수화는 하지 않는다</small></p></div>
+    </div>
+    <div class="col center">
+      <div style="display:flex;gap:26px;align-items:flex-end">
+        <div style="text-align:center"><div class="device" style="--h:400px"><img src="../report/images/06b-uploaded.png" alt="올린 직후 진행판"></div><div class="dcap">① 올리면 진행판이 바뀐다<small>체크박스 없음</small></div></div>
+        <div style="text-align:center"><div class="device" style="--h:350px"><img src="../report/images/09-extend.png" alt="마감 늘리기"></div><div class="dcap">② 허락 없이 마감 늘리기<small>사유 하나, 팀원에게 카톡으로</small></div></div>
+        <div style="text-align:center"><div class="device" style="--h:350px"><img src="../report/images/07-check.png" alt="확인했어요"></div><div class="dcap">③ "확인했어요" 한 번<small>읽음 숫자 대신 반응</small></div></div>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="slide">
-  <p class="kicker">서비스 플로우 · 핵심 플로우 1</p>
+  <div class="top"><span class="chip"><i></i>서비스 플로우 · 4개 중 핵심 플로우 1</span></div>
   <h1>팀에 합류하는 순간부터 첫 결과물을 공유하기까지, 다섯 화면이면 충분했다</h1>
-  <div class="body">
-    <div class="flow">
-      <div class="fig"><img class="phone" src="../report/images/04-join.png" alt=""><div class="cap">04 링크로 들어오기</div></div><span class="arrow">→</span>
-      <div class="fig"><img class="phone" src="../report/images/06-team.png" alt=""><div class="cap">06 팀 진행</div></div><span class="arrow">→</span>
-      <div class="fig"><img class="phone" src="../report/images/07-check.png" alt=""><div class="cap">07 팀원 결과물</div></div><span class="arrow">→</span>
-      <div class="fig"><img class="phone" src="../report/images/08-upload.png" alt=""><div class="cap">08 올리기</div></div><span class="arrow">→</span>
-      <div class="fig"><img class="phone" src="../report/images/06b-uploaded.png" alt=""><div class="cap">06-b 올린 직후</div></div>
-    </div>
+  <div style="flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;align-items:start;position:relative">
+    <svg viewBox="0 0 1152 20" width="1152" height="20" style="position:absolute;left:0;top:150px;z-index:0" aria-hidden="true"><path d="M110 10 H1040" stroke="#6C4FE8" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/></svg>
+    <div style="text-align:center;position:relative"><div class="device" style="--h:300px"><img src="../report/images/04-join.png" alt=""></div><div class="dcap">04 이름만 적고 들어온다<small>"앱 하나 더 깔고 가입하는 게 귀찮아요"</small></div></div>
+    <div style="text-align:center;position:relative"><div class="device" style="--h:300px"><img src="../report/images/06-team.png" alt=""></div><div class="dcap">06 누가 어디까지 했는지 본다<small>"어디까지 했는지 보이면 언제 보내야 할지 덜 고민"</small></div></div>
+    <div style="text-align:center;position:relative"><div class="device" style="--h:300px"><img src="../report/images/07-check.png" alt=""></div><div class="dcap">07 남의 것에 "확인했어요"<small>읽음 숫자만 줄고 반응이 없어 계속 열어 봄</small></div></div>
+    <div style="text-align:center;position:relative"><div class="device" style="--h:300px"><img src="../report/images/08-upload.png" alt=""></div><div class="dcap">08 내 칸에 올린다<small>언제든 다시 올릴 수 있다</small></div></div>
+    <div style="text-align:center;position:relative"><div class="device" style="--h:300px"><img src="../report/images/06b-uploaded.png" alt=""></div><div class="dcap">06-b 칸이 '올림'으로<small>팀원 알림은 가지 않는다 (재촉처럼 보일까 봐)</small></div></div>
   </div>
+  <p class="foot">누르는 횟수 8번(바로 올리면 5번)은 줄이지 않기로 팀이 판단 · 막다른 화면이 없게 뒤로 가는 길을 모두 이음</p>
 </section>
 
 <section class="slide">
-  <p class="kicker">시연 · 최종 목업</p>
+  <div class="top"><span class="chip"><i></i>시연 · 최종 목업</span></div>
   <h1>처음 받은 링크 하나로 조별과제를 시작할 수 있다</h1>
-  <div class="body">
-    <div style="flex:1">
-      <ol class="steps" style="margin:0;padding:0">
-        <li>받은 링크로 들어가기</li>
-        <li>이름만 적고 팀 들어가기</li>
-        <li>내 파트 고르기</li>
-        <li>팀원 결과물에 “확인했어요”</li>
-        <li>‘초안’ 칸에 올리기</li>
-        <li>단톡에 알리기</li>
-      </ol>
-      <p class="link">https://claude.ai/artifact/K8jEzaV5wCaKpkjS2R3bXF</p>
+  <div class="grid wide">
+    <div class="col think">
+      <div class="th"><span class="lb">볼 것</span><p>앱을 처음 쓰는 팀원이 <b>그만두지 않고 첫 결과물을 올리기까지</b> 가는지<small>사용성 평가 목표 ①과 같은 길</small></p></div>
+      <div class="th t2"><span class="lb">순서</span><p style="font-size:16px;line-height:1.75">① 받은 링크로 들어가기<br>② 이름만 적기 &nbsp;③ 내 파트 고르기<br>④ 팀원 것에 "확인했어요"<br>⑤ '초안' 칸에 올리기 &nbsp;⑥ 단톡에 알리기</p></div>
+      <div class="th t3"><span class="lb">링크</span><p style="font-size:15px">claude.ai/artifact/<br>K8jEzaV5wCaKpkjS2R3bXF</p></div>
     </div>
-    <div class="fig"><img class="phone" src="../report/images/00-onboarding.png" alt="00 소개 화면"></div>
-    <div class="fig"><img class="phone" src="../report/images/05-pick-part.png" alt="05 내 파트 고르기"></div>
+    <div class="col center">
+      <div style="display:flex;gap:28px;align-items:flex-end">
+        <div style="text-align:center"><div class="device" style="--h:420px"><img src="../report/images/00-onboarding.png" alt="00 소개"></div><div class="dcap">00 소개 3장<small>글 대신 아이콘</small></div></div>
+        <div style="text-align:center"><div class="device" style="--h:420px"><img src="../report/images/05-pick-part.png" alt="05 내 파트 고르기"></div><div class="dcap">05 내 파트 고르기<small>내 일부터 먼저</small></div></div>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="slide">
-  <p class="kicker">사용성 평가 · 클로드 평가 + 사람 3명</p>
+  <div class="top"><span class="chip"><i></i>사용성 평가 · 클로드 평가 → 사람 3명</span></div>
   <h1>연락 기능은 만들었지만, 사용자는 여전히 카카오톡을 찾았다</h1>
-  <div class="body">
-    <div class="ut">
-      <div>
-        <p class="quote">카톡처럼 상대방 폰에 알림이 바로 울리는 건지, 아니면 김민수 님이 앱에 들어와야만 보이는 건지는 좀 애매했어요</p>
-        <p class="who">P2 · 과제 1</p>
-        <p class="quote" style="font-size:24px;margin-top:22px">카톡으로 연락했습니다</p>
-        <p class="who">P3 · 과제 4</p>
-        <p class="method">클로드는 말과 버튼 이름의 헷갈림을 찾았고, ‘보낸 게 정말 닿았나’는 사람에게서만 나왔다. 문제 13개 (중간 2, 낮음 11)</p>
-      </div>
+  <div class="grid" style="align-items:center;padding-bottom:24px">
+    <div class="col think">
+      <div class="th"><span class="lb">11/27</span><p>클로드 평가<small>클로드가 퍼소나 3명이 되어 과제 1~3. 나온 F1~F4를 먼저 고침</small></p></div>
+      <div class="th t2"><span class="lb">사람</span><p>대학생 3명, 과제 0~4<small>진행 관리 앱을 거의 안 써 본 사람. 소리 내어 생각하기, 진행자는 돕지 않음</small></p></div>
+      <div class="th t3"><span class="lb">결과</span><p>문제 13개 (중간 2, 낮음 11)<small>쉬움 점수가 가장 낮은 곳: 과제 2 마감 늘리기, P1 2점</small></p></div>
+    </div>
+    <div class="col" style="gap:16px">
       <div class="card">
-        <table>
-          <tr><th>과제</th><th class="c">결과<br>P1 / P2 / P3</th><th class="c">쉬움 점수<br>P1 / P2 / P3</th></tr>
-          <tr><td>0 팀 들어가 파트 맡기</td><td class="c">성공 / &nbsp; / 성공</td><td class="c">5 / 4 / 4</td></tr>
-          <tr><td>1 초안 올리기</td><td class="c">성공 / &nbsp; / 성공</td><td class="c">5 / 4 / 4</td></tr>
-          <tr><td>2 마감 늘리기</td><td class="c">성공 / &nbsp; / 성공</td><td class="c"><span class="low">2</span> / 5 / 4</td></tr>
-          <tr><td>3 가장 급한 일 찾기</td><td class="c">&nbsp;</td><td class="c">5 / 5 / 4</td></tr>
-          <tr><td>4 기한 지난 팀원 챙기기</td><td class="c">&nbsp;</td><td class="c">5 / 4 / 4</td></tr>
-        </table>
-        <p class="method" style="margin-top:10px;font-size:13px">기록지 값 그대로, 빈칸은 기록 없음. 쉬움 점수 1 아주 어렵다 ~ 5 아주 쉽다</p>
+        <p class="qt">카톡처럼 상대방 폰에 알림이 바로 울리는 건지, 아니면 김민수 님이 앱에 들어와야만 보이는 건지는 좀 애매했어요</p>
+        <p class="qw">P2 · 과제 1 &nbsp;·&nbsp; P3도 과제 4에서 "카톡으로 연락했습니다"</p>
+      </div>
+      <div class="card" style="padding:16px 22px">
+        <div style="font-size:15px;font-weight:700;margin-bottom:6px">누가 찾았나 (문제 수)</div>
+        <svg viewBox="0 0 640 120" width="100%" height="118" aria-label="클로드와 사람이 찾은 문제 수">
+          <g font-size="14" fill="#172B4D">
+            <text x="0" y="25">사람에게서만</text><rect x="110" y="8" width="315" height="24" rx="6" fill="#6C4FE8"/><text x="434" y="26" font-weight="700">7</text>
+            <text x="0" y="65">둘 다</text><rect x="110" y="48" width="135" height="24" rx="6" fill="#3E5FD9"/><text x="254" y="66" font-weight="700">3</text>
+            <text x="0" y="105">클로드만</text><rect x="110" y="88" width="45" height="24" rx="6" fill="#B3519E"/><text x="164" y="106" font-weight="700">1</text>
+          </g>
+          <g font-size="13" fill="#5A6782"><text x="460" y="26">화면 순서, 글 부담, 정말 닿았나</text><text x="280" y="66">버튼 이름과 말</text></g>
+        </svg>
+        <div style="font-size:12px;color:#5A6782">클로드만 찾은 F2·F4는 사람 평가 전에 고쳐서 셈에서 뺌</div>
       </div>
     </div>
   </div>
 </section>
 
 <section class="slide">
-  <p class="kicker">개선 · 13개 중 11개 고침</p>
+  <div class="top"><span class="chip"><i></i>개선 ① · 13개 중 11개 고침</span></div>
   <h1>새로운 연락 방식을 강요하기보다, 익숙한 방식에 연결했다</h1>
-  <div class="body" style="align-items:stretch">
-    <div class="pairs">
-      <div><img src="../report/images/before-after-07c-F8-F6.png" alt="07-c 바꾸기 전과 뒤"><div class="t">기한 지난 팀원에게 “카톡으로 물어보기”</div><div class="s">버튼 3개 → 이어받기 · 일정 조정 · 카톡으로 물어보기</div></div>
-      <div><img src="../report/images/before-after-06-F3.png" alt="06 바꾸기 전과 뒤"><div class="t">“연장” → “마감 늘리기”</div><div class="s">“허락 없이 바로 바뀌어요” 한 줄</div></div>
-      <div><img src="../report/images/before-after-05-F7.png" alt="05 바꾸기 전과 뒤"><div class="t">내 파트 고르기가 먼저</div><div class="s">팀 단계 편집은 접어 둠</div></div>
+  <div class="grid wide">
+    <div class="col think">
+      <div class="th"><span class="lb">발견</span><p>3명 모두 웹에서 보낸 것이 닿는지 믿지 못해 <b>카톡으로 다시 연락</b>했다</p></div>
+      <div class="th t2"><span class="lb">방향</span><p>연락 통로는 카톡, <b>웹은 연락을 만들어 보내는 곳</b><small>사과는 개인적으로 카톡으로 하는 게 맞다 (팀 의견)</small></p></div>
+      <div class="th t3"><span class="lb">바꾼 것</span><p>07-c "카톡으로 물어보기", 보낸 뒤 "…님에게 카톡으로 보냈어요", 마감 늘리기 알림도 카톡으로<small>로그인 화면도 빼고 링크 초대만 남김</small></p></div>
+    </div>
+    <div class="col center" style="flex-direction:row;gap:26px">
+      <svg viewBox="0 0 170 300" width="170" height="300" aria-label="웹에서 만든 문장이 카톡으로 가는 그림">
+        <rect x="10" y="10" width="150" height="104" rx="14" fill="#fff"/>
+        <text x="85" y="40" font-size="14" font-weight="700" fill="#3E5FD9" text-anchor="middle">Baton</text>
+        <rect x="26" y="54" width="118" height="10" rx="5" fill="#EEF0F6"/><rect x="26" y="72" width="96" height="10" rx="5" fill="#EEF0F6"/><rect x="26" y="90" width="70" height="10" rx="5" fill="#EEF0F6"/>
+        <text x="85" y="136" font-size="13" fill="#5A6782" text-anchor="middle">문장을 만들고</text>
+        <path d="M85 146 V178" stroke="#6C4FE8" stroke-width="3"/><path d="M76 170 L85 182 L94 170" fill="none" stroke="#6C4FE8" stroke-width="3"/>
+        <rect x="10" y="190" width="150" height="72" rx="14" fill="#FEE500"/>
+        <path d="M40 260 l-6 16 l20 -16z" fill="#FEE500"/>
+        <rect x="26" y="210" width="110" height="10" rx="5" fill="#3C1E1E" opacity=".25"/><rect x="26" y="228" width="80" height="10" rx="5" fill="#3C1E1E" opacity=".25"/>
+        <text x="85" y="296" font-size="13" fill="#5A6782" text-anchor="middle">익숙한 카톡으로 보낸다</text>
+      </svg>
+      <div style="text-align:center"><img class="pair" style="--h:410px" src="../report/images/before-after-07c-F8-F6.png" alt="07-c 바꾸기 전과 뒤"><div class="dcap">07-c 기한 지난 팀원<small>버튼 3개 → 이어받기 · 일정 조정 · 카톡으로 물어보기</small></div></div>
     </div>
   </div>
-  <p class="foot">왼쪽: 사람 평가 때 화면 (11/30) · 오른쪽: 최종 목업 (12/05)</p>
 </section>
 
 <section class="slide">
-  <p class="kicker">클로드와 일한 방식</p>
+  <div class="top"><span class="chip"><i></i>개선 ② · 처음 쓰는 사람이 멈춘 곳</span></div>
+  <h1>누르면 무슨 일이 생길지 보이게, 처음엔 내 일부터 보이게 했다</h1>
+  <div class="grid wide">
+    <div class="col think" style="gap:10px">
+      <div class="th"><span class="lb">F3</span><p>"연장"을 누르면 허락이 필요할 것 같다<small>P1 "연장이라는 버튼이 누르면 안될거 같은 느낌"</small></p></div>
+      <div class="th ok"><span class="lb">바꿈</span><p>"마감 늘리기" + "허락 없이 바로 바뀌어요" 한 줄</p></div>
+      <div class="th t3"><span class="lb">F7</span><p>파트를 맡으러 왔는데 팀 전체 편집이 먼저 나온다<small>P2 "내가 잘못 눌렀나? 팀 전체 일정을 건드리는 데로 왔나?"</small></p></div>
+      <div class="th ok"><span class="lb">바꿈</span><p>"내 파트 고르기"를 맨 위에, 팀 단계는 접어 둠</p></div>
+    </div>
+    <div class="col center" style="flex-direction:row;gap:22px">
+      <div style="text-align:center"><img class="pair" style="--h:390px" src="../report/images/before-after-06-F3.png" alt="06 바꾸기 전과 뒤"><div class="dcap">06 아래 버튼</div></div>
+      <div style="text-align:center"><img class="pair" style="--h:390px" src="../report/images/before-after-05-F7.png" alt="05 바꾸기 전과 뒤"><div class="dcap">05 파트 맡기</div></div>
+    </div>
+  </div>
+  <p class="foot">그 밖에 고친 것: 빨강은 내 급한 일에만(F13), 소개 화면은 아이콘으로(F10), 홈에 단계 막대(F11) · 고치지 않은 것: F5, F12</p>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="chip"><i></i>클로드와 일한 방식</span></div>
   <h1>클로드는 화면을 빠르게 만들었지만, 어떤 화면이 필요한지는 우리가 정해야 했다</h1>
-  <div class="body" style="align-items:flex-start">
-    <div class="split">
-      <div class="card"><h2><span class="pill">클로드</span>맡긴 것</h2><ul>
-        <li>화면을 한 장씩 만들기</li>
-        <li>플로우를 그리며 빠진 화면 찾기</li>
-        <li>퍼소나가 되어 가상 사용성 평가</li>
-        <li>평가 결과 정리와 고치기</li>
-      </ul></div>
-      <div class="card team"><h2><span class="pill">우리</span>정한 것</h2><ul>
-        <li>필요한 화면: 도움 요청 · 팀 알림은 넣고, 단톡방 화면은 뺌</li>
-        <li>더한 화면: 결과물 모아보기 · 기여 기록 (점수·순위 없이 기록만)</li>
-        <li>뺀 화면: 로그인 (링크로 초대하는 구조)</li>
-        <li>무엇을 고칠지: 클로드가 찾은 문제도 동의할 때만</li>
-      </ul></div>
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:40px">
+    <div class="lanes">
+      <div></div><div class="h">플로우</div><div class="h">화면 만들기</div><div class="h">화면 더하고 빼기</div><div class="h">사용성 평가</div>
+      <div class="who" style="background:var(--accent)">클로드</div>
+      <div class="c">한 단계씩 이어 그리며 빠진 화면 찾기</div>
+      <div class="c">와이어프레임과 스타일 가이드대로 화면을 한 장씩 만들기</div>
+      <div class="c">기여도 점수화는 빼자고 제안</div>
+      <div class="c">퍼소나가 되어 가상 평가, 결과 정리와 고치기</div>
+      <div class="who" style="background:var(--ink)">우리</div>
+      <div class="c t">핵심 플로우로 시나리오 B, 누르는 횟수 8번은 그대로</div>
+      <div class="c t">09-b 도움 요청·10 팀 알림은 필요하다, 13 단톡방 화면은 뺀다</div>
+      <div class="c t">14 결과물·15 기여 기록을 점수 없이 기록만으로 추가, 17 로그인은 뺀다</div>
+      <div class="c t">F5는 동의하지 않음, F6은 사람 평가 뒤 다시 정함, 고칠 순서</div>
     </div>
+    <p class="note" style="text-align:center;margin-top:22px;font-size:16px">화면 점검표의 "팀 판단" 칸(필요하다 / 뺀다)은 모두 팀이 채웠다</p>
   </div>
 </section>
 
 <section class="slide">
-  <p class="kicker">돌아보기</p>
+  <div class="top"><span class="chip"><i></i>돌아보기</span></div>
   <h1>만드는 속도보다 중요한 것은 무엇을 왜 만드는지에 대한 판단이었다</h1>
-  <div class="body" style="align-items:stretch">
-    <div class="reflect">
-      <div class="card blank"><h2>배운 것</h2><p></p></div>
-      <div class="card blank"><h2>다음에 한다면 바꿀 것</h2><p></p></div>
+  <div class="grid" style="grid-template-columns:1fr 1fr 280px;gap:24px;padding-bottom:36px">
+    <div class="blank"><h2>배운 것</h2></div>
+    <div class="blank"><h2>다음에 한다면 바꿀 것</h2></div>
+    <div class="col center">
+      <svg viewBox="0 0 280 300" width="280" height="300" aria-hidden="true">
+        <defs><linearGradient id="g9" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3E5FD9"/><stop offset=".55" stop-color="#6C4FE8"/><stop offset="1" stop-color="#B3519E"/></linearGradient></defs>
+        <circle cx="140" cy="150" r="120" fill="#fff" opacity=".6"/>
+        <g transform="translate(58 214) rotate(-35)"><rect width="200" height="34" rx="17" fill="url(#g9)"/><rect x="16" y="8" width="70" height="7" rx="3.5" fill="#fff" opacity=".45"/></g>
+        <circle cx="86" cy="92" r="22" fill="#16C25F"/><path d="M75 92 l8 8 l15 -16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="214" cy="84" r="10" fill="#EB7B2F"/><circle cx="232" cy="122" r="6" fill="#8FA6FF"/>
+      </svg>
     </div>
   </div>
   <p class="foot">최종 목업 claude.ai/artifact/K8jEzaV5wCaKpkjS2R3bXF · 서비스 플로우 claude.ai/artifact/Tq3ut5rjRQsE6itNqrXpdG</p>
