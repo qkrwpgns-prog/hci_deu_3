@@ -322,3 +322,12 @@
 - 12/04에 디자인을 다시 바꿨다(커밋 "디자인 개편 2~4", 스타일 가이드와 `design/mockup.html` 추가). `docs/hifi/` 캡처는 그보다 전 스타일이라, 보고서 화면은 지금의 프로토타입이나 목업에서 새로 캡처해야 한다.
 
 근거 파일: `design/prototype.html`, `design/screens.md`, `flow/flow.md`
+
+---
+
+## 5. 공유 링크 (아티팩트, 2026-12-05)
+
+| 자료 | 파일 | 링크 |
+|---|---|---|
+| 최종 목업 | `design/mockup.html` | https://claude.ai/artifact/K8jEzaV5wCaKpkjS2R3bXF |
+| 서비스 플로우 | `flow/flow.html` | https://claude.ai/artifact/Tq3ut5rjRQsE6itNqrXpdG |
