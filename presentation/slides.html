@@ -5,318 +5,375 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Baton 발표</title>
 <style>
-/* VOICE  담백하고 믿음직하게. 한 장에 한 메시지, 설명은 "생각한 순서"로 짧게
+/* VOICE  담백하고 믿음직하게. 한 장에 한 메시지, 왼쪽은 "생각한 순서", 오른쪽은 그 결과 화면
    IDEA   바통 넘기기: 한 사람이 올린 결과물이 다음 사람에게 보이며 이어지는 진행판
-   PICTURE 장마다 직접 그린 SVG 그림 + 최종 목업 화면
-   COLOUR design/style-guide.md: 파랑→보라→분홍 바탕, 강조 그라데이션 #3E5FD9→#6C4FE8→#B3519E, 남색 글자 #172B4D, 상태 색
-   TYPE   Apple SD Gothic Neo → Noto Sans KR (외부 글꼴 없음). 한국어는 낱말 단위로 줄바꿈(keep-all) */
+   PICTURE 직접 그린 SVG 아이콘·인물·도식 + 최종 목업 화면. 그림은 모두 같은 크기의 패널 안에 둔다
+   COLOUR design/style-guide.md: 파랑→보라→분홍 바탕, 강조 그라데이션 #3E5FD9→#6C4FE8→#B3519E, 남색 글자 #172B4D
+   TYPE   Apple SD Gothic Neo → Noto Sans KR (외부 글꼴 없음). 낱말 단위 줄바꿈(keep-all) */
 :root{
   --bg:linear-gradient(135deg,#DCE6FF 0%,#ECE4FF 52%,#FDE6F1 100%);
   --accent:linear-gradient(135deg,#3E5FD9 0%,#6C4FE8 55%,#B3519E 100%);
   --primary:#3E5FD9;--violet:#6C4FE8;--plum:#B3519E;--ink:#172B4D;--sub:#5A6782;--line:#E1E4EE;--grey:#EEF0F6;
-  --up:#16C25F;--shadow:0 1px 3px rgba(16,24,40,.08);--lift:0 18px 40px -12px rgba(62,95,217,.35);
+  --up:#16C25F;--ext:#EB7B2F;
+  --shadow:0 1px 3px rgba(16,24,40,.08),0 6px 16px -8px rgba(23,43,77,.12);--lift:0 22px 44px -16px rgba(62,95,217,.45);
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#101830;overflow:hidden}
 body{font-family:"Apple SD Gothic Neo","Noto Sans KR",Pretendard,"Malgun Gothic",sans-serif;color:var(--ink);letter-spacing:-0.02em;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
 #deck{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center}
-.slide{position:absolute;inset:0;background:var(--bg);padding:48px 64px 44px;display:none;flex-direction:column;overflow:hidden}
+.slide{position:absolute;inset:0;background:var(--bg);padding:52px 72px 56px;display:none;flex-direction:column;overflow:hidden}
 .slide.on{display:flex}
-.slide::before{content:"";position:absolute;right:-160px;top:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,0) 70%);pointer-events:none}
-.top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:14px;font-weight:600;color:var(--sub)}
-.chip i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
-h1{font-size:34px;line-height:1.32;font-weight:700;margin:0 0 26px;max-width:1100px;text-wrap:balance}
-.grid{flex:1;display:grid;grid-template-columns:470px 1fr;gap:44px;min-height:0}
-.grid.wide{grid-template-columns:410px 1fr}
-.col{display:flex;flex-direction:column;min-height:0;min-width:0}
-.col.center{justify-content:center;align-items:center}
-.think{display:flex;flex-direction:column;gap:12px}
-.th{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:start;background:#fff;border-radius:12px;box-shadow:var(--shadow);padding:14px 18px}
-.th .lb{font-size:13px;font-weight:700;color:#fff;border-radius:8px;padding:5px 0;text-align:center;background:var(--primary)}
-.th.t2 .lb{background:var(--violet)}.th.t3 .lb{background:var(--plum)}.th.ok .lb{background:var(--up)}
-.th p{margin:0;font-size:17px;line-height:1.5}
-.th p small{display:block;font-size:14px;color:var(--sub);margin-top:4px;line-height:1.45}
-.note{font-size:14px;color:var(--sub);line-height:1.5;margin-top:4px}
+.deco{position:absolute;pointer-events:none}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:14px;position:relative}
+.chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 14px 6px 8px;font-size:14px;font-weight:600;color:var(--sub);box-shadow:var(--shadow)}
+.chip b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px}
+h1{font-size:34px;line-height:1.34;font-weight:700;margin:0 0 30px;max-width:1080px;text-wrap:balance;position:relative}
+.grid{flex:1;display:grid;grid-template-columns:430px 1fr;gap:48px;min-height:0;position:relative}
+.col{display:flex;flex-direction:column;justify-content:center;min-height:0;min-width:0}
+.stage{height:100%;background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.85);border-radius:22px;display:flex;align-items:center;justify-content:center;gap:28px;padding:24px;position:relative;min-height:0}
+/* 생각한 순서 카드 */
+.think{display:flex;flex-direction:column;gap:14px}
+.th{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:18px 22px}
+.ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--primary)}
+.ic svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.c2 .ic{background:var(--violet)}.c3 .ic{background:var(--plum)}.cg .ic{background:var(--up)}
+.th .k{font-size:13px;font-weight:700;color:var(--primary);margin:1px 0 4px}
+.c2 .k{color:var(--violet)}.c3 .k{color:var(--plum)}.cg .k{color:#0A8F43}
+.th p{margin:0;font-size:17px;line-height:1.55;text-wrap:pretty}
+.col.think{justify-content:stretch}
+.col.think>.th{flex:1;align-content:center}
+.fix{display:flex;align-items:center;gap:8px;margin-top:12px!important;padding-top:12px;border-top:1px dashed #D5DAE6;font-size:15px!important;font-weight:600;color:#0A8F43}
+.fix svg{flex:none;width:18px;height:18px;stroke:#16C25F;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.th p small{display:block;font-size:14px;color:var(--sub);margin-top:6px;line-height:1.5}
+/* 기기와 캡션 */
 .device{background:#fff;padding:6px;border-radius:30px;box-shadow:var(--lift);display:inline-block;line-height:0}
-.device img{display:block;height:var(--h,440px);width:auto;border-radius:24px}
-.pair{height:var(--h,420px);width:auto;border-radius:16px;box-shadow:var(--lift);display:block;background:#fff}
-.dcap{font-size:15px;font-weight:700;margin-top:12px;text-align:center;line-height:1.4}
-.dcap small{display:block;font-weight:500;color:var(--sub);font-size:13px;margin-top:2px}
-.num{position:absolute;right:28px;bottom:18px;font-size:13px;color:var(--sub)}
-.foot{position:absolute;left:64px;right:100px;bottom:18px;font-size:13px;color:var(--sub)}
+.device img{display:block;height:var(--h,400px);width:auto;border-radius:24px}
+.shot{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.badge{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:14px;margin-bottom:12px;box-shadow:0 6px 14px -6px rgba(108,79,232,.8)}
+.dcap{font-size:15px;font-weight:700;margin-top:14px;line-height:1.4}
+.dcap small{display:block;font-weight:500;color:var(--sub);font-size:13px;margin-top:3px;line-height:1.45}
+.pair{height:var(--h,400px);width:auto;border-radius:16px;box-shadow:var(--lift);display:block;background:#fff}
+.num{position:absolute;right:30px;bottom:20px;font-size:13px;color:var(--sub)}
+.foot{position:absolute;left:72px;right:110px;bottom:20px;font-size:13px;color:var(--sub);line-height:1.5}
 svg text{font-family:inherit}
-.cover{padding:0}
-.cover .wrap{display:grid;grid-template-columns:1fr 560px;height:100%}
-.cover .l{padding:72px 0 64px 80px;display:flex;flex-direction:column;justify-content:center}
-.logo{font-size:104px;font-weight:800;line-height:1;margin:18px 0 22px;background:var(--accent);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-0.04em}
-.lead{font-size:32px;font-weight:700;line-height:1.35;margin:0 0 18px}
-.one{font-size:18px;color:var(--sub);line-height:1.65;margin:0 0 40px;max-width:520px}
-.team{display:flex;gap:10px;flex-wrap:wrap}
-.team span{background:#fff;border-radius:10px;padding:8px 14px;font-size:16px;font-weight:600;box-shadow:var(--shadow)}
-.team span.lead2{background:var(--ink);color:#fff}
-.cover .r{position:relative}
-.pc{display:grid;grid-template-columns:48px 1fr;gap:14px;background:#fff;border-radius:12px;box-shadow:var(--shadow);padding:14px 18px;align-items:start}
-.av{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:18px}
-.pc b{display:block;font-size:16px;margin-bottom:4px}
-.pc q{display:block;font-size:17px;line-height:1.5;quotes:"“" "”"}
-.pc{padding:16px 20px}
-.band{margin-top:14px;background:var(--ink);color:#fff;border-radius:12px;padding:16px 20px;font-size:17px;line-height:1.55}
+/* 1 표지 */
+.cover{padding:0;background:linear-gradient(120deg,#E3EAFF 0%,#EEE6FF 45%,#FFE6F2 100%)}
+.cover .l{position:absolute;left:84px;top:0;bottom:0;width:560px;display:flex;flex-direction:column;justify-content:center;z-index:2}
+.logo{font-size:120px;font-weight:800;line-height:1;margin:22px 0 26px;background:var(--accent);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-0.045em;filter:drop-shadow(0 10px 24px rgba(108,79,232,.28))}
+.lead{font-size:32px;font-weight:700;line-height:1.38;margin:0 0 18px}
+.one{font-size:18px;color:var(--sub);line-height:1.7;margin:0 0 40px;max-width:500px}
+.team{display:flex;gap:10px}
+.team span{background:#fff;border-radius:999px;padding:9px 18px;font-size:16px;font-weight:600;box-shadow:var(--shadow)}
+.toast{position:absolute;z-index:3;display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 18px 36px -14px rgba(23,43,77,.35);font-size:14px;font-weight:600;line-height:1.4;max-width:300px}
+.toast i{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center}
+.toast i svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* 2 문제 */
+.pc{display:grid;grid-template-columns:56px 1fr;gap:16px;background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:16px 20px;align-items:center}
+.pc b{display:block;font-size:15px;margin-bottom:4px}
+.pc b em{font-style:normal;color:var(--sub);font-weight:600}
+.pc q{display:block;font-size:16px;line-height:1.55;quotes:"“" "”"}
+.band{background:var(--ink);color:#fff;border-radius:16px;padding:18px 22px;font-size:16px;line-height:1.6;display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:center}
 .band b{color:#C9D3FF}
-.qt{font-size:23px;font-weight:700;line-height:1.45;margin:0;quotes:"“" "”"}
-.qt::before{content:open-quote;color:var(--violet)}.qt::after{content:close-quote;color:var(--violet)}
-.qw{font-size:14px;color:var(--sub);margin:6px 0 0}
-.card{background:#fff;border-radius:12px;box-shadow:var(--shadow);padding:18px 22px}
-.lanes{display:grid;grid-template-columns:110px repeat(4,1fr);gap:10px;width:100%}
-.lanes .h{font-size:15px;font-weight:700;text-align:center;padding:8px 6px;border-radius:10px;background:#fff;border:1px solid var(--line)}
-.lanes .who{display:flex;align-items:center;justify-content:center;border-radius:10px;color:#fff;font-weight:700;font-size:16px}
-.lanes .c{background:#fff;border-radius:10px;box-shadow:var(--shadow);padding:12px 14px;font-size:15px;line-height:1.5}
-.lanes .c.t{border:2px solid var(--ink)}
-.blank{background:rgba(255,255,255,.75);border-radius:14px;padding:22px 26px;border:2px dashed #C9CFDE}
+/* 6 */
+.card{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:20px 24px;position:relative}
+.qt{font-size:22px;font-weight:700;line-height:1.5;margin:0}
+.qw{font-size:14px;color:var(--sub);margin:10px 0 0}
+/* 8 */
+.lanes{display:grid;grid-template-columns:130px repeat(4,1fr);grid-template-rows:auto 1fr 1fr;gap:14px;width:100%;flex:1;min-height:0}
+.lanes .h{display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:700;padding:10px 6px;border-radius:12px;background:#fff;box-shadow:var(--shadow)}
+.lanes .h svg{width:18px;height:18px;stroke:var(--violet);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lanes .who{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:14px;color:#fff;font-weight:700;font-size:16px}
+.lanes .who svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lanes .c{background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:16px 18px;font-size:16px;line-height:1.6;display:flex;align-items:center;text-wrap:pretty}
+.lanes .c.t{outline:2px solid var(--ink);outline-offset:-2px}
+/* 9 */
+.blank{background:rgba(255,255,255,.7);border-radius:18px;padding:26px 28px;border:2px dashed #C9CFDE;display:flex;flex-direction:column}
+.blank .hd{display:flex;align-items:center;gap:12px}
 .blank h2{font-size:20px;margin:0}
 #help{position:fixed;right:12px;top:10px;color:#5A6782;font:13px system-ui;background:#fffc;padding:4px 10px;border-radius:8px;transition:opacity .4s}#help.hide{opacity:0}
 </style>
 </head>
 <body>
+<!-- 아이콘 모음 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3E5FD9"/><stop offset=".55" stop-color="#6C4FE8"/><stop offset="1" stop-color="#B3519E"/></linearGradient>
+    <linearGradient id="gB" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#6C4FE8"/><stop offset="1" stop-color="#FF8FC7"/></linearGradient>
+    <symbol id="clover" viewBox="0 0 40 40"><circle cx="13" cy="13" r="10"/><circle cx="27" cy="13" r="10"/><circle cx="13" cy="27" r="10"/><circle cx="27" cy="27" r="10"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V5M7 10l5-5 5 5M5 19h14"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-tap" viewBox="0 0 24 24"><path d="M9 11V5a2 2 0 0 1 4 0v5l4 .8a2 2 0 0 1 1.6 2.3l-.8 4.6A3 3 0 0 1 14.9 20H11a3 3 0 0 1-2.4-1.2L5.5 14.6a1.6 1.6 0 0 1 2.4-2.1z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.4.2 4.3 1.8 4.8 4.3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 6H14a3 3 0 0 1 0 6h-4a3 3 0 0 0 0 6h6.5"/></symbol>
+    <symbol id="i-screen" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/></symbol>
+    <symbol id="i-plusminus" viewBox="0 0 24 24"><path d="M4 8h7M7.5 4.5v7M13 17h7"/><path d="M15 4L9 20"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.7L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.7L20 16M20 20v-4h-4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+  </defs>
+</svg>
+
 <div id="deck">
 
+<!-- 1 표지 -->
 <section class="slide cover">
-  <div class="wrap">
-    <div class="l">
-      <div><span class="chip"><i></i>인간 컴퓨터 상호작용 · 3조</span></div>
-      <p class="logo">Baton</p>
-      <p class="lead">묻지 않아도 서로의 진행 상황을<br>알 수 있도록</p>
-      <p class="one">결과물을 단계별로 올리면 그게 곧 진행 기록이 되어, 서로 어디까지 했는지 한 화면에 보이는 가입 없는 웹 링크</p>
-      <div class="team"><span class="lead2">조장 박제훈</span><span>오예원</span><span>오유진</span></div>
-    </div>
-    <div class="r">
-      <svg viewBox="0 0 560 720" width="560" height="720" style="position:absolute;inset:0" aria-hidden="true">
-        <defs>
-          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3E5FD9"/><stop offset=".55" stop-color="#6C4FE8"/><stop offset="1" stop-color="#B3519E"/></linearGradient>
-          <symbol id="clover" viewBox="0 0 40 40"><circle cx="13" cy="13" r="10"/><circle cx="27" cy="13" r="10"/><circle cx="13" cy="27" r="10"/><circle cx="27" cy="27" r="10"/></symbol>
-        </defs>
-        <circle cx="330" cy="360" r="250" fill="#fff" opacity=".45"/>
-        <circle cx="330" cy="360" r="170" fill="#fff" opacity=".5"/>
-        <g transform="translate(-6 196) rotate(-6) scale(.9)">
-          <rect width="250" height="230" rx="16" fill="#fff" filter="drop-shadow(0 12px 18px rgba(62,95,217,.18))"/>
-          <text x="20" y="34" font-size="15" font-weight="700" fill="#172B4D">진행 보드</text>
-          <g font-size="12" fill="#5A6782"><text x="20" y="72">김민수</text><text x="20" y="118">이수아</text><text x="20" y="164">한도윤</text><text x="20" y="210">정예린</text></g>
-          <g transform="translate(96 52)">
-            <use href="#clover" width="28" height="28" fill="#16C25F"/><use href="#clover" x="50" width="28" height="28" fill="#16C25F"/><use href="#clover" x="100" width="28" height="28" fill="#CFD4E0"/>
-            <use href="#clover" y="46" width="28" height="28" fill="#CFD4E0"/><use href="#clover" x="50" y="46" width="28" height="28" fill="#8FA6FF"/><use href="#clover" x="100" y="46" width="28" height="28" fill="#CFD4E0"/>
-            <use href="#clover" y="92" width="28" height="28" fill="#16C25F"/><use href="#clover" x="50" y="92" width="28" height="28" fill="#EB7B2F"/><use href="#clover" x="100" y="92" width="28" height="28" fill="#CFD4E0"/>
-            <use href="#clover" y="138" width="28" height="28" fill="#DDA0A6"/><use href="#clover" x="50" y="138" width="28" height="28" fill="#CFD4E0"/><use href="#clover" x="100" y="138" width="28" height="28" fill="#CFD4E0"/>
-          </g>
-        </g>
-        <g transform="translate(120 560) rotate(-24)">
-          <rect width="250" height="38" rx="19" fill="url(#g1)"/>
-          <rect x="18" y="8" width="90" height="8" rx="4" fill="#fff" opacity=".45"/>
-        </g>
-        <circle cx="120" cy="640" r="30" fill="#fff"/><circle cx="120" cy="640" r="19" fill="#8FA6FF"/>
-        <circle cx="372" cy="520" r="30" fill="#fff"/><circle cx="372" cy="520" r="19" fill="#B3519E"/>
-      </svg>
-      <div class="device" style="position:absolute;right:48px;top:96px;--h:500px"><img src="../report/images/06-team.png" alt="06 팀 진행 화면"></div>
-    </div>
+  <svg class="deco" viewBox="0 0 1280 720" width="1280" height="720" style="inset:0" aria-hidden="true">
+    <path d="M760 -40 C 1000 -20, 1180 60, 1320 40 L1320 760 L700 760 C 640 620, 700 520, 690 400 C 680 260, 600 120, 760 -40Z" fill="url(#gA)"/>
+    <path d="M820 -40 C 1040 0, 1160 120, 1320 120 L1320 -40Z" fill="#fff" opacity=".12"/>
+    <circle cx="1130" cy="600" r="210" fill="url(#gB)" opacity=".55"/>
+    <circle cx="830" cy="120" r="70" fill="#fff" opacity=".14"/>
+    <circle cx="975" cy="360" r="270" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/>
+    <circle cx="975" cy="360" r="330" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2" stroke-dasharray="4 10"/>
+    <use href="#clover" x="760" y="560" width="46" height="46" fill="#16C25F"/>
+    <use href="#clover" x="1180" y="90" width="38" height="38" fill="#FFD84D"/>
+    <use href="#clover" x="1200" y="430" width="30" height="30" fill="#fff" opacity=".85"/>
+    <use href="#clover" x="745" y="250" width="26" height="26" fill="#8FA6FF"/>
+    <g fill="#fff"><circle cx="1080" cy="70" r="5"/><circle cx="1230" cy="300" r="4"/><circle cx="880" cy="650" r="6"/><circle cx="800" cy="420" r="3"/></g>
+    <g transform="translate(560 610) rotate(-20)"><rect width="230" height="34" rx="17" fill="#fff" opacity=".95"/><rect x="0" y="0" width="230" height="34" rx="17" fill="url(#gA)" opacity=".85"/><rect x="16" y="8" width="80" height="7" rx="3.5" fill="#fff" opacity=".5"/></g>
+  </svg>
+  <div class="l">
+    <div><span class="chip"><b>3</b>인간 컴퓨터 상호작용 · 3조</span></div>
+    <p class="logo">Baton</p>
+    <p class="lead">묻지 않아도 서로의 진행 상황을<br>알 수 있도록</p>
+    <p class="one">결과물을 단계별로 올리면 그게 곧 진행 기록이 되어, 서로 어디까지 했는지 한 화면에 보이는 가입 없는 웹 링크</p>
+    <div class="team"><span>박제훈</span><span>오예원</span><span>오유진</span></div>
   </div>
+  <div class="device" style="position:absolute;left:860px;top:86px;--h:520px;transform:rotate(3deg);z-index:2;box-shadow:0 40px 70px -24px rgba(23,23,77,.55)"><img src="../report/images/06-team.png" alt="06 팀 진행 화면"></div>
+  <div class="toast" style="left:700px;top:150px"><i style="background:#16C25F"><svg><use href="#i-check"/></svg></i>‘초안’ 칸에 올렸어요.</div>
+  <div class="toast" style="left:1010px;top:480px;max-width:250px"><i style="background:#6C4FE8"><svg><use href="#i-chat"/></svg></i>김민수님에게 ‘확인했어요’를 카톡으로 보냈어요</div>
+  <div class="toast" style="left:628px;top:452px;max-width:230px"><i style="background:#EB7B2F"><svg><use href="#i-clock"/></svg></i>마감 늘리기는 허락 없이 바로 바뀌어요</div>
 </section>
 
+<!-- 2 문제 -->
 <section class="slide">
-  <div class="top"><span class="chip"><i></i>문제 · 인터뷰 11명, 퍼소나 3명</span></div>
+  <svg class="deco" viewBox="0 0 200 200" width="200" height="200" style="right:-40px;top:-50px" aria-hidden="true"><circle cx="100" cy="100" r="90" fill="#fff" opacity=".45"/><text x="62" y="128" font-size="84" font-weight="800" fill="#6C4FE8" opacity=".35">?</text><text x="112" y="104" font-size="54" font-weight="800" fill="#B3519E" opacity=".3">?</text></svg>
+  <div class="top"><span class="chip"><b>2</b>문제 · 인터뷰 11명, 퍼소나 3명</span></div>
   <h1>진행 상황을 알고 싶었지만, 서로에게 부담을 주고 싶지는 않았다</h1>
-  <div class="grid" style="align-items:center;padding-bottom:24px">
-    <div class="col" style="gap:12px">
-      <div class="pc"><div class="av" style="background:#1E2F98">김</div><div><b>팀장 김민수 · 묻는 사람</b><q>노션에 체크박스를 만들어 놨는데 아무도 체크를 안 해서 결국 한 명씩…</q></div></div>
-      <div class="pc"><div class="av" style="background:#6C4FE8">이</div><div><b>미리 하는 팀원 이수아 · 눈치 보는 사람</b><q>아무도 안 올렸는데 저만 올리면 재촉하는 것처럼 보일까 봐요.</q></div></div>
-      <div class="pc"><div class="av" style="background:#B3519E">한</div><div><b>막판형 팀원 한도윤 · 말 못 하는 사람</b><q>오늘 안에 준다고 하고, 새벽 4시에 보냈어요. 기한은… 넘긴 거죠.</q></div></div>
-      <p class="note">기획 인터뷰 카드에 적힌 말 그대로</p>
-    </div>
-    <div class="col">
-      <svg viewBox="0 0 640 320" width="100%" height="320" aria-label="단톡방과 체크리스트 그림">
-        <rect x="0" y="0" width="330" height="320" rx="18" fill="#fff"/>
-        <path d="M18 0 H312 A18 18 0 0 1 330 18 V48 H0 V18 A18 18 0 0 1 18 0Z" fill="#EEF0F6"/>
-        <text x="20" y="31" font-size="15" font-weight="700" fill="#172B4D">조별과제 단톡방 · 4</text>
-        <circle cx="34" cy="92" r="14" fill="#1E2F98"/><text x="34" y="97" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">김</text>
-        <rect x="56" y="74" width="180" height="38" rx="12" fill="#EEF0F6"/><text x="70" y="98" font-size="14" fill="#172B4D">자료 언제쯤 될까요?</text>
-        <text x="244" y="108" font-size="12" fill="#B3519E" font-weight="700">1</text>
-        <rect x="56" y="126" width="150" height="16" rx="8" fill="#EEF0F6" opacity=".8"/>
-        <rect x="56" y="150" width="110" height="16" rx="8" fill="#EEF0F6" opacity=".6"/>
-        <g opacity=".5"><rect x="56" y="180" width="200" height="12" rx="6" fill="#EEF0F6"/><rect x="56" y="200" width="170" height="12" rx="6" fill="#EEF0F6"/><rect x="56" y="220" width="190" height="12" rx="6" fill="#EEF0F6"/></g>
-        <text x="165" y="266" font-size="13" fill="#5A6782" text-anchor="middle">알림이 백 개씩 쌓여</text>
-        <text x="165" y="286" font-size="13" fill="#5A6782" text-anchor="middle">맨 마지막 공지만 본다</text>
-        <rect x="360" y="34" width="280" height="252" rx="18" fill="#fff"/>
-        <text x="384" y="70" font-size="15" font-weight="700" fill="#172B4D">진행 체크리스트</text>
-        <g font-size="14" fill="#172B4D">
-          <rect x="384" y="94" width="20" height="20" rx="5" fill="none" stroke="#CFD4E0" stroke-width="2"/><text x="416" y="110">자료조사</text>
-          <rect x="384" y="134" width="20" height="20" rx="5" fill="none" stroke="#CFD4E0" stroke-width="2"/><text x="416" y="150">초안</text>
-          <rect x="384" y="174" width="20" height="20" rx="5" fill="none" stroke="#CFD4E0" stroke-width="2"/><text x="416" y="190">발표자료</text>
-          <rect x="384" y="214" width="20" height="20" rx="5" fill="none" stroke="#CFD4E0" stroke-width="2"/><text x="416" y="230">완성</text>
-        </g>
-        <text x="500" y="268" font-size="13" fill="#5A6782" text-anchor="middle">아무도 체크하지 않는다</text>
-      </svg>
-      <div class="band">기존 도구는 <b>"체크하는 사람"</b>을 전제로 한다. 체크는 아무도 안 하고, 단톡방은 기록이 쌓여 흐름이 끊긴다. 결국 확인은 <b>묻는 사람 한 명의 일</b>이 된다.</div>
-    </div>
-  </div>
-</section>
-
-<section class="slide">
-  <div class="top"><span class="chip"><i></i>해결 · 생각한 순서</span></div>
-  <h1>진행 상황을 확인하는 일이 누군가의 역할이 되지 않도록 했다</h1>
-  <div class="grid wide">
-    <div class="col think">
-      <div class="th"><span class="lb">문제</span><p>체크하는 사람이 없으면 진행이 안 보인다<small>체크는 아무도 안 하고, 묻는 건 팀장 몫</small></p></div>
-      <div class="th t2"><span class="lb">생각</span><p><b>올리는 행동 하나로</b> 기록과 공유가 동시에 끝나야 한다</p></div>
-      <div class="th t3"><span class="lb">그래서</span><p>올리면 칸이 바뀌는 진행판, 허락 없는 마감 늘리기, 한 번 누르는 "확인했어요"<small>회의 시간 잡기, 팀 채팅, 기여도 점수화는 하지 않는다</small></p></div>
-    </div>
-    <div class="col center">
-      <div style="display:flex;gap:26px;align-items:flex-end">
-        <div style="text-align:center"><div class="device" style="--h:400px"><img src="../report/images/06b-uploaded.png" alt="올린 직후 진행판"></div><div class="dcap">① 올리면 진행판이 바뀐다<small>체크박스 없음</small></div></div>
-        <div style="text-align:center"><div class="device" style="--h:350px"><img src="../report/images/09-extend.png" alt="마감 늘리기"></div><div class="dcap">② 허락 없이 마감 늘리기<small>사유 하나, 팀원에게 카톡으로</small></div></div>
-        <div style="text-align:center"><div class="device" style="--h:350px"><img src="../report/images/07-check.png" alt="확인했어요"></div><div class="dcap">③ "확인했어요" 한 번<small>읽음 숫자 대신 반응</small></div></div>
+  <div class="grid">
+    <div class="col" style="gap:14px;justify-content:stretch">
+      <div class="pc" style="flex:1">
+        <svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><rect width="56" height="56" rx="16" fill="#E3E8FF"/><circle cx="28" cy="23" r="9" fill="#F4C7A1"/><path d="M19 22c0-7 4-10 9-10s9 3 9 9c-3-2-6-3-9-3s-6 1-9 4z" fill="#1E2F98"/><path d="M12 50c2-9 8-14 16-14s14 5 16 14z" fill="#1E2F98"/></svg>
+        <div><b>팀장 김민수 <em>· 묻는 사람</em></b><q>노션에 체크박스를 만들어 놨는데 아무도 체크를 안 해서 결국 한 명씩…</q></div>
+      </div>
+      <div class="pc" style="flex:1">
+        <svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><rect width="56" height="56" rx="16" fill="#ECE4FF"/><path d="M17 30c-1-12 4-18 11-18s12 6 11 18c-2 4-20 4-22 0z" fill="#3A2A6B"/><circle cx="28" cy="25" r="8.5" fill="#F7D2B4"/><path d="M19.5 23c1-5 4.5-8 8.5-8s7.5 3 8.5 8c-3-3-14-3-17 0z" fill="#3A2A6B"/><path d="M12 50c2-9 8-14 16-14s14 5 16 14z" fill="#6C4FE8"/></svg>
+        <div><b>미리 하는 팀원 이수아 <em>· 눈치 보는 사람</em></b><q>아무도 안 올렸는데 저만 올리면 재촉하는 것처럼 보일까 봐요.</q></div>
+      </div>
+      <div class="pc" style="flex:1">
+        <svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><rect width="56" height="56" rx="16" fill="#FCE4F0"/><circle cx="28" cy="24" r="9" fill="#EDBE98"/><path d="M18 22c1-6 5-9 10-9s9 3 10 9l-3-1-2-3-5 2-5-2-2 3z" fill="#4A2C2A"/><path d="M12 50c2-9 8-14 16-14s14 5 16 14z" fill="#B3519E"/><text x="40" y="18" font-size="11" font-weight="700" fill="#B3519E">z</text><text x="45" y="12" font-size="8" font-weight="700" fill="#B3519E">z</text></svg>
+        <div><b>막판형 팀원 한도윤 <em>· 말 못 하는 사람</em></b><q>오늘 안에 준다고 하고, 새벽 4시에 보냈어요. 기한은… 넘긴 거죠.</q></div>
       </div>
     </div>
+    <div class="col" style="gap:14px;justify-content:stretch">
+      <div class="stage" style="flex:1;height:auto;padding:22px;gap:20px">
+        <svg viewBox="0 0 300 250" width="300" height="250" aria-label="단톡방 그림">
+          <rect width="300" height="250" rx="18" fill="#fff"/>
+          <path d="M18 0H282a18 18 0 0 1 18 18V44H0V18A18 18 0 0 1 18 0z" fill="#EEF0F6"/>
+          <text x="18" y="28" font-size="14" font-weight="700" fill="#172B4D">조별과제 단톡방 · 4</text>
+          <circle cx="32" cy="80" r="13" fill="#1E2F98"/><text x="32" y="85" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">김</text>
+          <rect x="52" y="63" width="166" height="36" rx="12" fill="#EEF0F6"/><text x="64" y="86" font-size="14" fill="#172B4D">자료 언제쯤 될까요?</text>
+          <text x="224" y="96" font-size="12" fill="#B3519E" font-weight="700">1</text>
+          <g opacity=".75"><rect x="52" y="112" width="140" height="14" rx="7" fill="#EEF0F6"/><rect x="52" y="134" width="100" height="14" rx="7" fill="#EEF0F6"/></g>
+          <g opacity=".45"><rect x="52" y="160" width="190" height="11" rx="5.5" fill="#EEF0F6"/><rect x="52" y="178" width="160" height="11" rx="5.5" fill="#EEF0F6"/></g>
+          <rect x="226" y="10" width="58" height="24" rx="12" fill="#FF2442"/><text x="255" y="27" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">99+</text>
+          <text x="150" y="222" font-size="13" fill="#5A6782" text-anchor="middle">알림이 쌓여 마지막 공지만 본다</text>
+        </svg>
+        <svg viewBox="0 0 220 250" width="220" height="250" aria-label="체크리스트 그림">
+          <rect width="220" height="250" rx="18" fill="#fff"/>
+          <text x="20" y="34" font-size="14" font-weight="700" fill="#172B4D">진행 체크리스트</text>
+          <g font-size="14" fill="#172B4D">
+            <rect x="20" y="56" width="20" height="20" rx="5" fill="none" stroke="#CFD4E0" stroke-width="2"/><text x="52" y="72">자료조사</text>
+            <rect x="20" y="94" width="20" height="20" rx="5" fill="none" stroke="#CFD4E0" stroke-width="2"/><text x="52" y="110">초안</text>
+            <rect x="20" y="132" width="20" height="20" rx="5" fill="none" stroke="#CFD4E0" stroke-width="2"/><text x="52" y="148">발표자료</text>
+            <rect x="20" y="170" width="20" height="20" rx="5" fill="none" stroke="#CFD4E0" stroke-width="2"/><text x="52" y="186">완성</text>
+          </g>
+          <text x="110" y="222" font-size="13" fill="#5A6782" text-anchor="middle">아무도 체크하지 않는다</text>
+        </svg>
+      </div>
+      <div class="band"><svg viewBox="0 0 24 24" width="32" height="32" style="stroke:#C9D3FF;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><use href="#i-alert"/></svg><div>기존 도구는 <b>"체크하는 사람"</b>을 전제로 한다. 결국 확인은 <b>묻는 사람 한 명의 일</b>이 된다.</div></div>
+    </div>
   </div>
 </section>
 
+<!-- 3 해결 -->
 <section class="slide">
-  <div class="top"><span class="chip"><i></i>서비스 플로우 · 4개 중 핵심 플로우 1</span></div>
+  <div class="top"><span class="chip"><b>3</b>해결 · 생각한 순서</span></div>
+  <h1>진행 상황을 확인하는 일이 누군가의 역할이 되지 않도록 했다</h1>
+  <div class="grid">
+    <div class="col think">
+      <div class="th"><span class="ic"><svg><use href="#i-alert"/></svg></span><div><p class="k">문제</p><p>체크하는 사람이 없으면 진행이 안 보인다<small>체크는 아무도 안 하고, 묻는 건 팀장 몫</small></p></div></div>
+      <div class="th c2"><span class="ic"><svg><use href="#i-bulb"/></svg></span><div><p class="k">생각</p><p><b>올리는 행동 하나로</b> 기록과 공유가 동시에 끝나야 한다</p></div></div>
+      <div class="th c3"><span class="ic"><svg><use href="#i-check"/></svg></span><div><p class="k">그래서</p><p>확인을 사람의 일로 남기지 않는 기능 세 가지<small>회의 시간 잡기, 팀 채팅, 기여도 점수화는 하지 않는다</small></p></div></div>
+    </div>
+    <div class="col"><div class="stage">
+      <div class="shot"><span class="badge">1</span><div class="device" style="--h:340px"><img src="../report/images/06b-uploaded.png" alt="올린 직후 진행판"></div><div class="dcap">올리면 진행판이 바뀐다<small>체크박스 없음</small></div></div>
+      <div class="shot"><span class="badge">2</span><div class="device" style="--h:340px"><img src="../report/images/09-extend.png" alt="마감 늘리기"></div><div class="dcap">허락 없이 마감 늘리기<small>사유 하나, 팀원에게 카톡으로</small></div></div>
+      <div class="shot"><span class="badge">3</span><div class="device" style="--h:340px"><img src="../report/images/07-check.png" alt="확인했어요"></div><div class="dcap">"확인했어요" 한 번<small>읽음 숫자 대신 반응</small></div></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- 4 플로우 -->
+<section class="slide">
+  <div class="top"><span class="chip"><b>4</b>서비스 플로우 · 4개 중 핵심 플로우 1</span></div>
   <h1>팀에 합류하는 순간부터 첫 결과물을 공유하기까지, 다섯 화면이면 충분했다</h1>
-  <div style="flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;align-items:start;position:relative">
-    <svg viewBox="0 0 1152 20" width="1152" height="20" style="position:absolute;left:0;top:150px;z-index:0" aria-hidden="true"><path d="M110 10 H1040" stroke="#6C4FE8" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/></svg>
-    <div style="text-align:center;position:relative"><div class="device" style="--h:300px"><img src="../report/images/04-join.png" alt=""></div><div class="dcap">04 이름만 적고 들어온다<small>"앱 하나 더 깔고 가입하는 게 귀찮아요"</small></div></div>
-    <div style="text-align:center;position:relative"><div class="device" style="--h:300px"><img src="../report/images/06-team.png" alt=""></div><div class="dcap">06 누가 어디까지 했는지 본다<small>"어디까지 했는지 보이면 언제 보내야 할지 덜 고민"</small></div></div>
-    <div style="text-align:center;position:relative"><div class="device" style="--h:300px"><img src="../report/images/07-check.png" alt=""></div><div class="dcap">07 남의 것에 "확인했어요"<small>읽음 숫자만 줄고 반응이 없어 계속 열어 봄</small></div></div>
-    <div style="text-align:center;position:relative"><div class="device" style="--h:300px"><img src="../report/images/08-upload.png" alt=""></div><div class="dcap">08 내 칸에 올린다<small>언제든 다시 올릴 수 있다</small></div></div>
-    <div style="text-align:center;position:relative"><div class="device" style="--h:300px"><img src="../report/images/06b-uploaded.png" alt=""></div><div class="dcap">06-b 칸이 '올림'으로<small>팀원 알림은 가지 않는다 (재촉처럼 보일까 봐)</small></div></div>
+  <div class="stage" style="flex:1;height:auto;padding:22px 26px;gap:0;align-items:stretch">
+    <svg class="deco" viewBox="0 0 1080 40" width="1080" height="40" style="left:56px;top:22px" aria-hidden="true"><path d="M60 15 H1020" stroke="url(#gA)" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 10"/></svg>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px;width:100%;position:relative">
+      <div class="shot"><span class="badge"><svg viewBox="0 0 24 24" width="16" height="16" style="stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round"><use href="#i-link"/></svg></span><div class="device" style="--h:268px"><img src="../report/images/04-join.png" alt=""></div><div class="dcap">04 이름만 적고 들어온다<small>"앱 하나 더 깔고 가입하는 게 귀찮아요"</small></div></div>
+      <div class="shot"><span class="badge">2</span><div class="device" style="--h:268px"><img src="../report/images/06-team.png" alt=""></div><div class="dcap">06 누가 어디까지 했는지 본다<small>"어디까지 했는지 보이면 언제 보내야 할지 덜 고민"</small></div></div>
+      <div class="shot"><span class="badge">3</span><div class="device" style="--h:268px"><img src="../report/images/07-check.png" alt=""></div><div class="dcap">07 남의 것에 "확인했어요"<small>읽음 숫자만 줄고 반응이 없어 계속 열어 봄</small></div></div>
+      <div class="shot"><span class="badge">4</span><div class="device" style="--h:268px"><img src="../report/images/08-upload.png" alt=""></div><div class="dcap">08 내 칸에 올린다<small>언제든 다시 올릴 수 있다</small></div></div>
+      <div class="shot"><span class="badge"><svg viewBox="0 0 24 24" width="16" height="16" style="stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"><use href="#i-check"/></svg></span><div class="device" style="--h:268px"><img src="../report/images/06b-uploaded.png" alt=""></div><div class="dcap">06-b 칸이 '올림'으로<small>팀원 알림은 가지 않는다 (재촉처럼 보일까 봐)</small></div></div>
+    </div>
   </div>
   <p class="foot">누르는 횟수 8번(바로 올리면 5번)은 줄이지 않기로 팀이 판단 · 막다른 화면이 없게 뒤로 가는 길을 모두 이음</p>
 </section>
 
+<!-- 5 시연 -->
 <section class="slide">
-  <div class="top"><span class="chip"><i></i>시연 · 최종 목업</span></div>
+  <div class="top"><span class="chip"><b>5</b>시연 · 최종 목업</span></div>
   <h1>처음 받은 링크 하나로 조별과제를 시작할 수 있다</h1>
-  <div class="grid wide">
+  <div class="grid">
     <div class="col think">
-      <div class="th"><span class="lb">볼 것</span><p>앱을 처음 쓰는 팀원이 <b>그만두지 않고 첫 결과물을 올리기까지</b> 가는지<small>사용성 평가 목표 ①과 같은 길</small></p></div>
-      <div class="th t2"><span class="lb">순서</span><p style="font-size:16px;line-height:1.75">① 받은 링크로 들어가기<br>② 이름만 적기 &nbsp;③ 내 파트 고르기<br>④ 팀원 것에 "확인했어요"<br>⑤ '초안' 칸에 올리기 &nbsp;⑥ 단톡에 알리기</p></div>
-      <div class="th t3"><span class="lb">링크</span><p style="font-size:15px">claude.ai/artifact/<br>K8jEzaV5wCaKpkjS2R3bXF</p></div>
+      <div class="th"><span class="ic"><svg><use href="#i-eye"/></svg></span><div><p class="k">볼 것</p><p>앱을 처음 쓰는 팀원이 <b>그만두지 않고 첫 결과물을 올리기까지</b> 가는지<small>사용성 평가 목표 ①과 같은 길</small></p></div></div>
+      <div class="th c2"><span class="ic"><svg><use href="#i-tap"/></svg></span><div><p class="k">누를 순서</p><p style="line-height:1.85">① 받은 링크로 들어가기<br>② 이름만 적기 &nbsp;③ 내 파트 고르기<br>④ 팀원 것에 "확인했어요"<br>⑤ '초안' 칸에 올리기 &nbsp;⑥ 단톡에 알리기</p></div></div>
+      <div class="th c3"><span class="ic"><svg><use href="#i-link"/></svg></span><div><p class="k">링크</p><p style="font-size:15px">claude.ai/artifact/<br>K8jEzaV5wCaKpkjS2R3bXF</p></div></div>
     </div>
-    <div class="col center">
-      <div style="display:flex;gap:28px;align-items:flex-end">
-        <div style="text-align:center"><div class="device" style="--h:420px"><img src="../report/images/00-onboarding.png" alt="00 소개"></div><div class="dcap">00 소개 3장<small>글 대신 아이콘</small></div></div>
-        <div style="text-align:center"><div class="device" style="--h:420px"><img src="../report/images/05-pick-part.png" alt="05 내 파트 고르기"></div><div class="dcap">05 내 파트 고르기<small>내 일부터 먼저</small></div></div>
+    <div class="col"><div class="stage" style="gap:40px">
+      <div class="shot"><div class="device" style="--h:380px"><img src="../report/images/00-onboarding.png" alt="00 소개"></div><div class="dcap">00 소개 3장<small>글 대신 아이콘</small></div></div>
+      <div class="shot" style="position:relative"><div class="device" style="--h:380px"><img src="../report/images/05-pick-part.png" alt="05 내 파트 고르기"></div><div class="dcap">05 내 파트 고르기<small>내 일부터 먼저</small></div>
+        <svg viewBox="0 0 64 64" width="64" height="64" style="position:absolute;left:52px;top:76px;filter:drop-shadow(0 6px 10px rgba(23,43,77,.35))" aria-hidden="true"><circle cx="24" cy="20" r="16" fill="#6C4FE8" opacity=".25"/><circle cx="24" cy="20" r="8" fill="#6C4FE8" opacity=".5"/><use href="#i-tap" x="10" y="8" width="40" height="40" style="fill:#fff;stroke:#172B4D;stroke-width:1.5;stroke-linejoin:round"/></svg>
       </div>
-    </div>
+      <svg class="deco" viewBox="0 0 80 80" width="80" height="80" style="right:22px;top:20px" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="url(#gA)"/><use href="#i-play" x="22" y="20" width="40" height="40" style="fill:#fff"/></svg>
+    </div></div>
   </div>
 </section>
 
+<!-- 6 사용성 평가 -->
 <section class="slide">
-  <div class="top"><span class="chip"><i></i>사용성 평가 · 클로드 평가 → 사람 3명</span></div>
+  <div class="top"><span class="chip"><b>6</b>사용성 평가 · 클로드 평가 → 사람 3명</span></div>
   <h1>연락 기능은 만들었지만, 사용자는 여전히 카카오톡을 찾았다</h1>
-  <div class="grid" style="align-items:center;padding-bottom:24px">
+  <div class="grid">
     <div class="col think">
-      <div class="th"><span class="lb">11/27</span><p>클로드 평가<small>클로드가 퍼소나 3명이 되어 과제 1~3. 나온 F1~F4를 먼저 고침</small></p></div>
-      <div class="th t2"><span class="lb">사람</span><p>대학생 3명, 과제 0~4<small>진행 관리 앱을 거의 안 써 본 사람. 소리 내어 생각하기, 진행자는 돕지 않음</small></p></div>
-      <div class="th t3"><span class="lb">결과</span><p>문제 13개 (중간 2, 낮음 11)<small>쉬움 점수가 가장 낮은 곳: 과제 2 마감 늘리기, P1 2점</small></p></div>
+      <div class="th"><span class="ic"><svg><use href="#i-spark"/></svg></span><div><p class="k">11/27 클로드 평가</p><p>클로드가 퍼소나 3명이 되어 과제 1~3<small>여기서 나온 F1~F4를 먼저 고침</small></p></div></div>
+      <div class="th c2"><span class="ic"><svg><use href="#i-people"/></svg></span><div><p class="k">사람 평가</p><p>대학생 3명, 과제 0~4<small>진행 관리 앱을 거의 안 써 본 사람. 소리 내어 생각하기, 진행자는 돕지 않음</small></p></div></div>
+      <div class="th c3"><span class="ic"><svg><use href="#i-flag"/></svg></span><div><p class="k">결과</p><p>문제 13개 (중간 2, 낮음 11)<small>쉬움 점수가 가장 낮은 곳: 과제 2 마감 늘리기, P1 2점</small></p></div></div>
     </div>
-    <div class="col" style="gap:16px">
-      <div class="card">
+    <div class="col" style="gap:16px;justify-content:stretch">
+      <div class="card" style="padding-left:84px;flex:1;display:flex;flex-direction:column;justify-content:center">
+        <svg viewBox="0 0 48 48" width="44" height="44" style="position:absolute;left:24px;top:28px" aria-hidden="true"><path d="M6 30c0-10 6-17 15-19l1 4c-5 2-8 6-8 10h7v13H6zM27 30c0-10 6-17 15-19l1 4c-5 2-8 6-8 10h7v13H27z" fill="url(#gA)"/></svg>
         <p class="qt">카톡처럼 상대방 폰에 알림이 바로 울리는 건지, 아니면 김민수 님이 앱에 들어와야만 보이는 건지는 좀 애매했어요</p>
         <p class="qw">P2 · 과제 1 &nbsp;·&nbsp; P3도 과제 4에서 "카톡으로 연락했습니다"</p>
       </div>
-      <div class="card" style="padding:16px 22px">
-        <div style="font-size:15px;font-weight:700;margin-bottom:6px">누가 찾았나 (문제 수)</div>
-        <svg viewBox="0 0 640 120" width="100%" height="118" aria-label="클로드와 사람이 찾은 문제 수">
+      <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><svg viewBox="0 0 24 24" width="22" height="22" style="stroke:#6C4FE8;fill:none;stroke-width:2;stroke-linecap:round"><use href="#i-search"/></svg><b style="font-size:15px">누가 찾았나 (문제 수)</b></div>
+        <svg viewBox="0 0 620 116" width="100%" height="112" aria-label="클로드와 사람이 찾은 문제 수">
           <g font-size="14" fill="#172B4D">
-            <text x="0" y="25">사람에게서만</text><rect x="110" y="8" width="315" height="24" rx="6" fill="#6C4FE8"/><text x="434" y="26" font-weight="700">7</text>
-            <text x="0" y="65">둘 다</text><rect x="110" y="48" width="135" height="24" rx="6" fill="#3E5FD9"/><text x="254" y="66" font-weight="700">3</text>
-            <text x="0" y="105">클로드만</text><rect x="110" y="88" width="45" height="24" rx="6" fill="#B3519E"/><text x="164" y="106" font-weight="700">1</text>
+            <text x="0" y="24">사람에게서만</text><rect x="104" y="7" width="308" height="24" rx="12" fill="#6C4FE8"/><text x="422" y="25" font-weight="700">7</text>
+            <text x="0" y="64">둘 다</text><rect x="104" y="47" width="132" height="24" rx="12" fill="#3E5FD9"/><text x="246" y="65" font-weight="700">3</text>
+            <text x="0" y="104">클로드만</text><rect x="104" y="87" width="44" height="24" rx="12" fill="#B3519E"/><text x="158" y="105" font-weight="700">1</text>
           </g>
-          <g font-size="13" fill="#5A6782"><text x="460" y="26">화면 순서, 글 부담, 정말 닿았나</text><text x="280" y="66">버튼 이름과 말</text></g>
+          <g font-size="13" fill="#5A6782"><text x="444" y="25">화면 순서, 글 부담, 정말 닿았나</text><text x="270" y="65">버튼 이름과 말</text></g>
         </svg>
-        <div style="font-size:12px;color:#5A6782">클로드만 찾은 F2·F4는 사람 평가 전에 고쳐서 셈에서 뺌</div>
+        <div style="font-size:12px;color:#5A6782;margin-top:4px">클로드만 찾은 F2·F4는 사람 평가 전에 고쳐서 셈에서 뺌</div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- 7 개선 ① -->
 <section class="slide">
-  <div class="top"><span class="chip"><i></i>개선 ① · 13개 중 11개 고침</span></div>
+  <div class="top"><span class="chip"><b>7</b>개선 ① · 13개 중 11개 고침</span></div>
   <h1>새로운 연락 방식을 강요하기보다, 익숙한 방식에 연결했다</h1>
-  <div class="grid wide">
+  <div class="grid">
     <div class="col think">
-      <div class="th"><span class="lb">발견</span><p>3명 모두 웹에서 보낸 것이 닿는지 믿지 못해 <b>카톡으로 다시 연락</b>했다</p></div>
-      <div class="th t2"><span class="lb">방향</span><p>연락 통로는 카톡, <b>웹은 연락을 만들어 보내는 곳</b><small>사과는 개인적으로 카톡으로 하는 게 맞다 (팀 의견)</small></p></div>
-      <div class="th t3"><span class="lb">바꾼 것</span><p>07-c "카톡으로 물어보기", 보낸 뒤 "…님에게 카톡으로 보냈어요", 마감 늘리기 알림도 카톡으로<small>로그인 화면도 빼고 링크 초대만 남김</small></p></div>
+      <div class="th"><span class="ic"><svg><use href="#i-search"/></svg></span><div><p class="k">발견</p><p>3명 모두 웹에서 보낸 것이 닿는지 믿지 못해 <b>카톡으로 다시 연락</b>했다</p></div></div>
+      <div class="th c2"><span class="ic"><svg><use href="#i-bulb"/></svg></span><div><p class="k">방향</p><p>연락 통로는 카톡, <b>웹은 연락을 만들어 보내는 곳</b><small>사과는 개인적으로 카톡으로 하는 게 맞다 (팀 의견)</small></p></div></div>
+      <div class="th c3"><span class="ic"><svg><use href="#i-chat"/></svg></span><div><p class="k">바꾼 것</p><p>07-c "카톡으로 물어보기", 보낸 뒤 "…님에게 카톡으로 보냈어요", 마감 늘리기 알림도 카톡으로<small>로그인 화면도 빼고 링크 초대만 남김</small></p></div></div>
     </div>
-    <div class="col center" style="flex-direction:row;gap:26px">
-      <svg viewBox="0 0 170 300" width="170" height="300" aria-label="웹에서 만든 문장이 카톡으로 가는 그림">
-        <rect x="10" y="10" width="150" height="104" rx="14" fill="#fff"/>
-        <text x="85" y="40" font-size="14" font-weight="700" fill="#3E5FD9" text-anchor="middle">Baton</text>
-        <rect x="26" y="54" width="118" height="10" rx="5" fill="#EEF0F6"/><rect x="26" y="72" width="96" height="10" rx="5" fill="#EEF0F6"/><rect x="26" y="90" width="70" height="10" rx="5" fill="#EEF0F6"/>
-        <text x="85" y="136" font-size="13" fill="#5A6782" text-anchor="middle">문장을 만들고</text>
-        <path d="M85 146 V178" stroke="#6C4FE8" stroke-width="3"/><path d="M76 170 L85 182 L94 170" fill="none" stroke="#6C4FE8" stroke-width="3"/>
-        <rect x="10" y="190" width="150" height="72" rx="14" fill="#FEE500"/>
-        <path d="M40 260 l-6 16 l20 -16z" fill="#FEE500"/>
-        <rect x="26" y="210" width="110" height="10" rx="5" fill="#3C1E1E" opacity=".25"/><rect x="26" y="228" width="80" height="10" rx="5" fill="#3C1E1E" opacity=".25"/>
-        <text x="85" y="296" font-size="13" fill="#5A6782" text-anchor="middle">익숙한 카톡으로 보낸다</text>
+    <div class="col"><div class="stage" style="gap:30px">
+      <svg viewBox="0 0 160 330" width="150" height="310" aria-label="웹에서 만든 문장이 카톡으로 가는 그림">
+        <rect x="5" y="10" width="150" height="112" rx="16" fill="#fff" filter="drop-shadow(0 8px 14px rgba(62,95,217,.18))"/>
+        <use href="#clover" x="20" y="24" width="22" height="22" fill="#6C4FE8"/>
+        <text x="50" y="41" font-size="15" font-weight="700" fill="#172B4D">Baton</text>
+        <rect x="20" y="60" width="118" height="10" rx="5" fill="#EEF0F6"/><rect x="20" y="78" width="96" height="10" rx="5" fill="#EEF0F6"/><rect x="20" y="96" width="70" height="10" rx="5" fill="#EEF0F6"/>
+        <text x="80" y="146" font-size="13" fill="#5A6782" text-anchor="middle">문장을 만들고</text>
+        <path d="M80 158 V196" stroke="url(#gA)" stroke-width="4" stroke-linecap="round"/><path d="M70 186 L80 200 L90 186" fill="none" stroke="#B3519E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="5" y="210" width="150" height="76" rx="16" fill="#FEE500" filter="drop-shadow(0 8px 14px rgba(120,100,0,.2))"/>
+        <path d="M36 284 l-7 18 l22 -18z" fill="#FEE500"/>
+        <rect x="22" y="230" width="112" height="10" rx="5" fill="#3C1E1E" opacity=".25"/><rect x="22" y="250" width="80" height="10" rx="5" fill="#3C1E1E" opacity=".25"/>
+        <text x="80" y="324" font-size="13" fill="#5A6782" text-anchor="middle">익숙한 카톡으로 보낸다</text>
       </svg>
-      <div style="text-align:center"><img class="pair" style="--h:410px" src="../report/images/before-after-07c-F8-F6.png" alt="07-c 바꾸기 전과 뒤"><div class="dcap">07-c 기한 지난 팀원<small>버튼 3개 → 이어받기 · 일정 조정 · 카톡으로 물어보기</small></div></div>
-    </div>
+      <div class="shot"><img class="pair" style="--h:370px" src="../report/images/before-after-07c-F8-F6.png" alt="07-c 바꾸기 전과 뒤"><div class="dcap">07-c 기한 지난 팀원<small>버튼 3개 → 이어받기 · 일정 조정 · 카톡으로 물어보기</small></div></div>
+    </div></div>
   </div>
 </section>
 
+<!-- 7 개선 ② -->
 <section class="slide">
-  <div class="top"><span class="chip"><i></i>개선 ② · 처음 쓰는 사람이 멈춘 곳</span></div>
+  <div class="top"><span class="chip"><b>7</b>개선 ② · 처음 쓰는 사람이 멈춘 곳</span></div>
   <h1>누르면 무슨 일이 생길지 보이게, 처음엔 내 일부터 보이게 했다</h1>
-  <div class="grid wide">
-    <div class="col think" style="gap:10px">
-      <div class="th"><span class="lb">F3</span><p>"연장"을 누르면 허락이 필요할 것 같다<small>P1 "연장이라는 버튼이 누르면 안될거 같은 느낌"</small></p></div>
-      <div class="th ok"><span class="lb">바꿈</span><p>"마감 늘리기" + "허락 없이 바로 바뀌어요" 한 줄</p></div>
-      <div class="th t3"><span class="lb">F7</span><p>파트를 맡으러 왔는데 팀 전체 편집이 먼저 나온다<small>P2 "내가 잘못 눌렀나? 팀 전체 일정을 건드리는 데로 왔나?"</small></p></div>
-      <div class="th ok"><span class="lb">바꿈</span><p>"내 파트 고르기"를 맨 위에, 팀 단계는 접어 둠</p></div>
+  <div class="grid" style="grid-template-columns:420px 1fr;padding-bottom:26px">
+    <div class="col think" style="gap:16px">
+      <div class="th"><span class="ic"><svg><use href="#i-alert"/></svg></span><div><p class="k">F3 · P1 · 06 아래 버튼</p><p>"연장"을 누르면 허락이 필요할 것 같다<small>"연장이라는 버튼이 누르면 안될거 같은 느낌"</small></p><p class="fix"><svg><use href="#i-check"/></svg>"마감 늘리기" + "허락 없이 바로 바뀌어요" 한 줄</p></div></div>
+      <div class="th c3"><span class="ic"><svg><use href="#i-alert"/></svg></span><div><p class="k">F7 · P2 · 05 파트 맡기</p><p>파트를 맡으러 왔는데 팀 전체 편집이 먼저 나온다<small>"내가 잘못 눌렀나? 팀 전체 일정을 건드리는 데로 왔나?"</small></p><p class="fix"><svg><use href="#i-check"/></svg>"내 파트 고르기"를 맨 위에, 팀 단계는 접어 둠</p></div></div>
     </div>
-    <div class="col center" style="flex-direction:row;gap:22px">
-      <div style="text-align:center"><img class="pair" style="--h:390px" src="../report/images/before-after-06-F3.png" alt="06 바꾸기 전과 뒤"><div class="dcap">06 아래 버튼</div></div>
-      <div style="text-align:center"><img class="pair" style="--h:390px" src="../report/images/before-after-05-F7.png" alt="05 바꾸기 전과 뒤"><div class="dcap">05 파트 맡기</div></div>
-    </div>
+    <div class="col"><div class="stage" style="gap:24px">
+      <div class="shot"><img class="pair" style="--h:320px" src="../report/images/before-after-06-F3.png" alt="06 바꾸기 전과 뒤"><div class="dcap">06 아래 버튼<small>연장 → 마감 늘리기</small></div></div>
+      <div class="shot"><img class="pair" style="--h:320px" src="../report/images/before-after-05-F7.png" alt="05 바꾸기 전과 뒤"><div class="dcap">05 파트 맡기<small>내 파트 고르기가 먼저</small></div></div>
+    </div></div>
   </div>
   <p class="foot">그 밖에 고친 것: 빨강은 내 급한 일에만(F13), 소개 화면은 아이콘으로(F10), 홈에 단계 막대(F11) · 고치지 않은 것: F5, F12</p>
 </section>
 
+<!-- 8 클로드 -->
 <section class="slide">
-  <div class="top"><span class="chip"><i></i>클로드와 일한 방식</span></div>
+  <svg class="deco" viewBox="0 0 240 240" width="240" height="240" style="right:-30px;top:-40px" aria-hidden="true"><circle cx="120" cy="120" r="100" fill="#fff" opacity=".45"/><use href="#i-spark" x="60" y="60" width="120" height="120" style="stroke:#6C4FE8;stroke-opacity:.45;fill:none;stroke-width:1.6;stroke-linecap:round"/></svg>
+  <div class="top"><span class="chip"><b>8</b>클로드와 일한 방식</span></div>
   <h1>클로드는 화면을 빠르게 만들었지만, 어떤 화면이 필요한지는 우리가 정해야 했다</h1>
-  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:40px">
+  <div style="flex:1;display:flex;flex-direction:column;min-height:0;position:relative">
     <div class="lanes">
-      <div></div><div class="h">플로우</div><div class="h">화면 만들기</div><div class="h">화면 더하고 빼기</div><div class="h">사용성 평가</div>
-      <div class="who" style="background:var(--accent)">클로드</div>
+      <div></div>
+      <div class="h"><svg><use href="#i-flow"/></svg>플로우</div><div class="h"><svg><use href="#i-screen"/></svg>화면 만들기</div><div class="h"><svg><use href="#i-plusminus"/></svg>화면 더하고 빼기</div><div class="h"><svg><use href="#i-search"/></svg>사용성 평가</div>
+      <div class="who" style="background:var(--accent)"><svg><use href="#i-spark"/></svg>클로드</div>
       <div class="c">한 단계씩 이어 그리며 빠진 화면 찾기</div>
       <div class="c">와이어프레임과 스타일 가이드대로 화면을 한 장씩 만들기</div>
       <div class="c">기여도 점수화는 빼자고 제안</div>
       <div class="c">퍼소나가 되어 가상 평가, 결과 정리와 고치기</div>
-      <div class="who" style="background:var(--ink)">우리</div>
+      <div class="who" style="background:var(--ink)"><svg><use href="#i-people"/></svg>우리</div>
       <div class="c t">핵심 플로우로 시나리오 B, 누르는 횟수 8번은 그대로</div>
       <div class="c t">09-b 도움 요청·10 팀 알림은 필요하다, 13 단톡방 화면은 뺀다</div>
       <div class="c t">14 결과물·15 기여 기록을 점수 없이 기록만으로 추가, 17 로그인은 뺀다</div>
       <div class="c t">F5는 동의하지 않음, F6은 사람 평가 뒤 다시 정함, 고칠 순서</div>
     </div>
-    <p class="note" style="text-align:center;margin-top:22px;font-size:16px">화면 점검표의 "팀 판단" 칸(필요하다 / 뺀다)은 모두 팀이 채웠다</p>
+    <p style="text-align:center;margin:18px 0 6px;font-size:16px;color:var(--sub)">화면 점검표의 "팀 판단" 칸(필요하다 / 뺀다)은 모두 팀이 채웠다</p>
   </div>
 </section>
 
+<!-- 9 돌아보기 -->
 <section class="slide">
-  <div class="top"><span class="chip"><i></i>돌아보기</span></div>
+  <div class="top"><span class="chip"><b>9</b>돌아보기</span></div>
   <h1>만드는 속도보다 중요한 것은 무엇을 왜 만드는지에 대한 판단이었다</h1>
-  <div class="grid" style="grid-template-columns:1fr 1fr 280px;gap:24px;padding-bottom:36px">
-    <div class="blank"><h2>배운 것</h2></div>
-    <div class="blank"><h2>다음에 한다면 바꿀 것</h2></div>
-    <div class="col center">
-      <svg viewBox="0 0 280 300" width="280" height="300" aria-hidden="true">
-        <defs><linearGradient id="g9" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3E5FD9"/><stop offset=".55" stop-color="#6C4FE8"/><stop offset="1" stop-color="#B3519E"/></linearGradient></defs>
-        <circle cx="140" cy="150" r="120" fill="#fff" opacity=".6"/>
-        <g transform="translate(58 214) rotate(-35)"><rect width="200" height="34" rx="17" fill="url(#g9)"/><rect x="16" y="8" width="70" height="7" rx="3.5" fill="#fff" opacity=".45"/></g>
-        <circle cx="86" cy="92" r="22" fill="#16C25F"/><path d="M75 92 l8 8 l15 -16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="214" cy="84" r="10" fill="#EB7B2F"/><circle cx="232" cy="122" r="6" fill="#8FA6FF"/>
+  <div class="grid" style="grid-template-columns:1fr 1fr 260px;gap:24px;padding-bottom:34px">
+    <div class="blank"><div class="hd"><span class="ic"><svg><use href="#i-bulb"/></svg></span><h2>배운 것</h2></div></div>
+    <div class="blank"><div class="hd"><span class="ic" style="background:var(--plum)"><svg><use href="#i-refresh"/></svg></span><h2>다음에 한다면 바꿀 것</h2></div></div>
+    <div class="col" style="align-items:center">
+      <svg viewBox="0 0 260 320" width="260" height="320" aria-hidden="true">
+        <circle cx="130" cy="160" r="118" fill="#fff" opacity=".55"/>
+        <circle cx="130" cy="160" r="118" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 8"/>
+        <g transform="translate(40 226) rotate(-36)"><rect width="200" height="34" rx="17" fill="url(#gA)"/><rect x="16" y="8" width="70" height="7" rx="3.5" fill="#fff" opacity=".45"/></g>
+        <circle cx="74" cy="92" r="24" fill="#16C25F"/><path d="M62 92 l8 8 l16 -17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <use href="#clover" x="176" y="66" width="34" height="34" fill="#8FA6FF"/>
+        <circle cx="206" cy="132" r="7" fill="#EB7B2F"/><circle cx="60" cy="168" r="5" fill="#B3519E"/>
       </svg>
     </div>
   </div>
