@@ -27,8 +27,8 @@ body{font-family:"Apple SD Gothic Neo","Noto Sans KR",Pretendard,"Malgun Gothic"
 .top{display:flex;align-items:center;gap:12px;margin-bottom:14px;position:relative}
 .chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 14px 6px 8px;font-size:14px;font-weight:600;color:var(--sub);box-shadow:var(--shadow)}
 .chip b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px}
-h1{font-size:34px;line-height:1.34;font-weight:700;margin:0 0 30px;max-width:1080px;text-wrap:balance;position:relative}
-.grid{flex:1;display:grid;grid-template-columns:430px 1fr;gap:48px;min-height:0;position:relative}
+h1{font-size:30px;line-height:1.36;font-weight:700;margin:0 0 26px;max-width:1080px;text-wrap:balance;position:relative}
+.grid{flex:0 1 auto;margin:auto 0;display:grid;grid-template-columns:430px 1fr;gap:48px;min-height:0;position:relative}
 .col{display:flex;flex-direction:column;justify-content:center;min-height:0;min-width:0}
 .stage{height:100%;background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.85);border-radius:22px;display:flex;align-items:center;justify-content:center;gap:28px;padding:24px;position:relative;min-height:0}
 /* 생각한 순서 카드 */
@@ -39,7 +39,7 @@ h1{font-size:34px;line-height:1.34;font-weight:700;margin:0 0 30px;max-width:108
 .c2 .ic{background:var(--violet)}.c3 .ic{background:var(--plum)}.cg .ic{background:var(--up)}
 .th .k{font-size:13px;font-weight:700;color:var(--primary);margin:1px 0 4px}
 .c2 .k{color:var(--violet)}.c3 .k{color:var(--plum)}.cg .k{color:#0A8F43}
-.th p{margin:0;font-size:17px;line-height:1.55;text-wrap:pretty}
+.th p{margin:0;font-size:16px;line-height:1.55;text-wrap:pretty}
 .col.think{justify-content:stretch}
 .col.think>.th{flex:1;align-content:center}
 .fix{display:flex;align-items:center;gap:8px;margin-top:12px!important;padding-top:12px;border-top:1px dashed #D5DAE6;font-size:15px!important;font-weight:600;color:#0A8F43}
@@ -133,6 +133,33 @@ svg text{font-family:inherit}
 .split .tc{outline:2px solid var(--ink);outline-offset:-2px;font-weight:600}
 .split code{font:600 11.5px ui-monospace,Menlo,monospace;color:var(--violet);background:#F1EEFF;border-radius:6px;padding:1px 6px}
 .split .sub{color:var(--plum);font-size:13px;font-weight:600}
+/* 꾸밈 (표지 제외) */
+.slide{isolation:isolate}
+.slide:not(.cover)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(560px 440px at 102% -6%,rgba(108,79,232,.26),transparent 70%),
+  radial-gradient(520px 420px at -4% 104%,rgba(255,143,199,.30),transparent 70%),
+  radial-gradient(420px 300px at 62% 112%,rgba(62,95,217,.16),transparent 70%)}
+.slide:not(.cover)::after{content:"";position:absolute;right:26px;bottom:44px;width:200px;height:130px;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(rgba(108,79,232,.32) 1.4px,transparent 1.7px);background-size:16px 16px;
+  -webkit-mask-image:linear-gradient(315deg,#000,transparent 80%);mask-image:linear-gradient(315deg,#000,transparent 80%)}
+.slide:not(.cover) h1::after{content:"";display:block;width:56px;height:5px;border-radius:3px;background:var(--accent);margin-top:12px}
+.slide:not(.cover) .top .chip{border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--accent) border-box}
+.slide:not(.cover) .num{background:#fff;border-radius:999px;padding:3px 11px;box-shadow:var(--shadow);font-weight:600;color:var(--violet)}
+.ic{background:linear-gradient(135deg,#3E5FD9,#6C4FE8);box-shadow:0 8px 16px -8px rgba(62,95,217,.85)}
+.c2 .ic{background:linear-gradient(135deg,#6C4FE8,#A77BFF);box-shadow:0 8px 16px -8px rgba(108,79,232,.85)}
+.c3 .ic{background:linear-gradient(135deg,#B3519E,#F08BC4);box-shadow:0 8px 16px -8px rgba(179,81,158,.85)}
+.cg .ic{background:linear-gradient(135deg,#16C25F,#5ADC9A);box-shadow:0 8px 16px -8px rgba(22,194,95,.85)}
+.th{position:relative;overflow:hidden}
+.th::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:4px;border-radius:0 4px 4px 0;background:var(--accent)}
+.stage,.bastage{background:linear-gradient(155deg,rgba(255,255,255,.78),rgba(255,255,255,.32));box-shadow:0 26px 60px -38px rgba(108,79,232,.6),inset 0 1px 0 #fff}
+.band{background:linear-gradient(120deg,#172B4D 0%,#2A2F78 60%,#4B2B70 100%)!important;box-shadow:0 18px 40px -22px rgba(42,47,120,.7)}
+.bacard,.ev,.card,.pc{position:relative;overflow:hidden}
+.bacard::before,.ev::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--accent)}
+.lk{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:9px 16px;border-radius:12px;box-shadow:0 10px 20px -10px rgba(108,79,232,.9);transition:transform .15s,box-shadow .15s}
+.lk:hover{transform:translateY(-2px);box-shadow:0 14px 26px -10px rgba(108,79,232,.95)}
+.lk svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lk.big{justify-content:center;font-size:16px;padding:13px 16px;border-radius:14px}
+.lk.alt{background:linear-gradient(135deg,#172B4D,#4B2B70)}
 #help{position:fixed;right:12px;top:10px;color:#5A6782;font:13px system-ui;background:#fffc;padding:4px 10px;border-radius:8px;transition:opacity .4s}#help.hide{opacity:0}
 </style>
 </head>
@@ -160,6 +187,7 @@ svg text{font-family:inherit}
     <symbol id="i-screen" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/></symbol>
     <symbol id="i-plusminus" viewBox="0 0 24 24"><path d="M4 8h7M7.5 4.5v7M13 17h7"/><path d="M15 4L9 20"/></symbol>
     <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.7L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.7L20 16M20 20v-4h-4"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
   </defs>
 </svg>
@@ -257,9 +285,9 @@ svg text{font-family:inherit}
       <div class="th c3"><span class="ic"><svg><use href="#i-check"/></svg></span><div><p class="k">그래서</p><p>확인을 사람의 일로 남기지 않는 기능 세 가지<small>회의 시간 잡기, 팀 채팅, 기여도 점수화는 하지 않는다</small></p></div></div>
     </div>
     <div class="col"><div class="stage">
-      <div class="shot"><span class="badge">1</span><div class="device" style="--h:340px"><img src="../report/images/06b-uploaded.png" alt="올린 직후 진행판"></div><div class="dcap">올리면 진행판이 바뀐다<small>체크박스 없음</small></div></div>
-      <div class="shot"><span class="badge">2</span><div class="device" style="--h:340px"><img src="../report/images/09-extend.png" alt="마감 늘리기"></div><div class="dcap">허락 없이 마감 늘리기<small>사유 하나, 팀원에게 카톡으로</small></div></div>
-      <div class="shot"><span class="badge">3</span><div class="device" style="--h:340px"><img src="../report/images/07-check.png" alt="확인했어요"></div><div class="dcap">"확인했어요" 한 번<small>읽음 숫자 대신 반응</small></div></div>
+      <div class="shot"><span class="badge">1</span><div class="device" style="--h:300px"><img src="../report/images/06b-uploaded.png" alt="올린 직후 진행판"></div><div class="dcap">올리면 진행판이 바뀐다<small>체크박스 없음</small></div></div>
+      <div class="shot"><span class="badge">2</span><div class="device" style="--h:300px"><img src="../report/images/09-extend.png" alt="마감 늘리기"></div><div class="dcap">허락 없이 마감 늘리기<small>사유 하나, 팀원에게 카톡으로</small></div></div>
+      <div class="shot"><span class="badge">3</span><div class="device" style="--h:300px"><img src="../report/images/07-check.png" alt="확인했어요"></div><div class="dcap">"확인했어요" 한 번<small>읽음 숫자 대신 반응</small></div></div>
     </div></div>
   </div>
 </section>
@@ -271,11 +299,11 @@ svg text{font-family:inherit}
   <div class="stage" style="flex:1;height:auto;padding:22px 26px;gap:0;align-items:stretch">
     <svg class="deco" viewBox="0 0 1080 40" width="1080" height="40" style="left:56px;top:22px" aria-hidden="true"><path d="M60 15 H1020" stroke="url(#gA)" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 10"/></svg>
     <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px;width:100%;position:relative">
-      <div class="shot"><span class="badge"><svg viewBox="0 0 24 24" width="16" height="16" style="stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round"><use href="#i-link"/></svg></span><div class="device" style="--h:268px"><img src="../report/images/04-join.png" alt=""></div><div class="dcap">04 이름만 적고 들어온다<small>"앱 하나 더 깔고 가입하는 게 귀찮아요"</small></div></div>
-      <div class="shot"><span class="badge">2</span><div class="device" style="--h:268px"><img src="../report/images/06-team.png" alt=""></div><div class="dcap">06 누가 어디까지 했는지 본다<small>"어디까지 했는지 보이면 언제 보내야 할지 덜 고민"</small></div></div>
-      <div class="shot"><span class="badge">3</span><div class="device" style="--h:268px"><img src="../report/images/07-check.png" alt=""></div><div class="dcap">07 남의 것에 "확인했어요"<small>읽음 숫자만 줄고 반응이 없어 계속 열어 봄</small></div></div>
-      <div class="shot"><span class="badge">4</span><div class="device" style="--h:268px"><img src="../report/images/08-upload.png" alt=""></div><div class="dcap">08 내 칸에 올린다<small>언제든 다시 올릴 수 있다</small></div></div>
-      <div class="shot"><span class="badge"><svg viewBox="0 0 24 24" width="16" height="16" style="stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"><use href="#i-check"/></svg></span><div class="device" style="--h:268px"><img src="../report/images/06b-uploaded.png" alt=""></div><div class="dcap">06-b 칸이 '올림'으로<small>팀원 알림은 가지 않는다 (재촉처럼 보일까 봐)</small></div></div>
+      <div class="shot"><span class="badge"><svg viewBox="0 0 24 24" width="16" height="16" style="stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round"><use href="#i-link"/></svg></span><div class="device" style="--h:250px"><img src="../report/images/04-join.png" alt=""></div><div class="dcap">04 이름만 적고 들어온다<small>"앱 하나 더 깔고 가입하는 게 귀찮아요"</small></div></div>
+      <div class="shot"><span class="badge">2</span><div class="device" style="--h:250px"><img src="../report/images/06-team.png" alt=""></div><div class="dcap">06 누가 어디까지 했는지 본다<small>"어디까지 했는지 보이면 언제 보내야 할지 덜 고민"</small></div></div>
+      <div class="shot"><span class="badge">3</span><div class="device" style="--h:250px"><img src="../report/images/07-check.png" alt=""></div><div class="dcap">07 남의 것에 "확인했어요"<small>읽음 숫자만 줄고 반응이 없어 계속 열어 봄</small></div></div>
+      <div class="shot"><span class="badge">4</span><div class="device" style="--h:250px"><img src="../report/images/08-upload.png" alt=""></div><div class="dcap">08 내 칸에 올린다<small>언제든 다시 올릴 수 있다</small></div></div>
+      <div class="shot"><span class="badge"><svg viewBox="0 0 24 24" width="16" height="16" style="stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"><use href="#i-check"/></svg></span><div class="device" style="--h:250px"><img src="../report/images/06b-uploaded.png" alt=""></div><div class="dcap">06-b 칸이 '올림'으로<small>팀원 알림은 가지 않는다 (재촉처럼 보일까 봐)</small></div></div>
     </div>
   </div>
   <p class="foot">누르는 횟수 8번(바로 올리면 5번)은 줄이지 않기로 팀이 판단 · 막다른 화면이 없게 뒤로 가는 길을 모두 이음</p>
@@ -289,11 +317,11 @@ svg text{font-family:inherit}
     <div class="col think">
       <div class="th"><span class="ic"><svg><use href="#i-eye"/></svg></span><div><p class="k">볼 것</p><p>앱을 처음 쓰는 팀원이 <b>그만두지 않고 첫 결과물을 올리기까지</b> 가는지<small>사용성 평가 목표 ①과 같은 길</small></p></div></div>
       <div class="th c2"><span class="ic"><svg><use href="#i-tap"/></svg></span><div><p class="k">누를 순서</p><p style="line-height:1.85">① 받은 링크로 들어가기<br>② 이름만 적기 &nbsp;③ 내 파트 고르기<br>④ 팀원 것에 "확인했어요"<br>⑤ '초안' 칸에 올리기 &nbsp;⑥ 단톡에 알리기</p></div></div>
-      <div class="th c3"><span class="ic"><svg><use href="#i-link"/></svg></span><div><p class="k">링크</p><p style="font-size:15px">claude.ai/artifact/<br>K8jEzaV5wCaKpkjS2R3bXF</p></div></div>
+      <div class="th c3"><span class="ic"><svg><use href="#i-link"/></svg></span><div><p class="k">링크</p><p><a class="lk" href="https://claude.ai/artifact/K8jEzaV5wCaKpkjS2R3bXF" target="_blank" rel="noopener">최종 목업 열기<svg><use href="#i-ext"/></svg></a><small>claude.ai/artifact/K8jEzaV5wCaKpkjS2R3bXF</small></p></div></div>
     </div>
     <div class="col"><div class="stage" style="gap:40px">
-      <div class="shot"><div class="device" style="--h:380px"><img src="../report/images/00-onboarding.png" alt="00 소개"></div><div class="dcap">00 소개 3장<small>글 대신 아이콘</small></div></div>
-      <div class="shot" style="position:relative"><div class="device" style="--h:380px"><img src="../report/images/05-pick-part.png" alt="05 내 파트 고르기"></div><div class="dcap">05 내 파트 고르기<small>내 일부터 먼저</small></div>
+      <div class="shot"><div class="device" style="--h:330px"><img src="../report/images/00-onboarding.png" alt="00 소개"></div><div class="dcap">00 소개 3장<small>글 대신 아이콘</small></div></div>
+      <div class="shot" style="position:relative"><div class="device" style="--h:330px"><img src="../report/images/05-pick-part.png" alt="05 내 파트 고르기"></div><div class="dcap">05 내 파트 고르기<small>내 일부터 먼저</small></div>
         <svg viewBox="0 0 64 64" width="64" height="64" style="position:absolute;left:52px;top:76px;filter:drop-shadow(0 6px 10px rgba(23,43,77,.35))" aria-hidden="true"><circle cx="24" cy="20" r="16" fill="#6C4FE8" opacity=".25"/><circle cx="24" cy="20" r="8" fill="#6C4FE8" opacity=".5"/><use href="#i-tap" x="10" y="8" width="40" height="40" style="fill:#fff;stroke:#172B4D;stroke-width:1.5;stroke-linejoin:round"/></svg>
       </div>
       <svg class="deco" viewBox="0 0 80 80" width="80" height="80" style="right:22px;top:20px" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="url(#gA)"/><use href="#i-play" x="22" y="20" width="40" height="40" style="fill:#fff"/></svg>
@@ -393,7 +421,7 @@ svg text{font-family:inherit}
 
 <!-- 8 클로드 -->
 <section class="slide">
-  <svg class="deco" viewBox="0 0 240 240" width="240" height="240" style="right:-30px;top:-40px" aria-hidden="true"><circle cx="120" cy="120" r="100" fill="#fff" opacity=".45"/><use href="#i-spark" x="60" y="60" width="120" height="120" style="stroke:#6C4FE8;stroke-opacity:.45;fill:none;stroke-width:1.6;stroke-linecap:round"/></svg>
+  <svg class="deco" viewBox="0 0 240 240" width="240" height="240" style="right:-70px;top:-80px" aria-hidden="true"><circle cx="120" cy="120" r="100" fill="#fff" opacity=".45"/><use href="#i-spark" x="60" y="60" width="120" height="120" style="stroke:#6C4FE8;stroke-opacity:.45;fill:none;stroke-width:1.6;stroke-linecap:round"/></svg>
   <div class="top"><span class="chip"><b>8</b>클로드와 일한 방식 · 단계마다 나눈 일</span></div>
   <h1 style="font-size:30px;max-width:1140px;margin-bottom:22px">클로드는 화면을 빠르게 만들었지만, 어떤 화면이 필요한지는 우리가 정해야 했다</h1>
   <div class="split">
@@ -428,11 +456,11 @@ svg text{font-family:inherit}
 <section class="slide">
   <div class="top"><span class="chip"><b>9</b>돌아보기</span></div>
   <h1>만드는 속도보다 중요한 것은 무엇을 왜 만드는지에 대한 판단이었다</h1>
-  <div class="grid" style="grid-template-columns:1fr 1fr 260px;gap:24px;padding-bottom:34px">
+  <div class="grid" style="flex:1;margin:0;grid-template-columns:1fr 1fr 270px;gap:24px;padding-bottom:20px">
     <div class="blank"><div class="hd"><span class="ic"><svg><use href="#i-bulb"/></svg></span><h2>배운 것</h2></div></div>
     <div class="blank"><div class="hd"><span class="ic" style="background:var(--plum)"><svg><use href="#i-refresh"/></svg></span><h2>다음에 한다면 바꿀 것</h2></div></div>
-    <div class="col" style="align-items:center">
-      <svg viewBox="0 0 260 320" width="260" height="320" aria-hidden="true">
+    <div class="col" style="align-items:stretch;gap:12px">
+      <svg viewBox="0 0 260 320" width="270" height="270" aria-hidden="true">
         <circle cx="130" cy="160" r="118" fill="#fff" opacity=".55"/>
         <circle cx="130" cy="160" r="118" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 8"/>
         <g transform="translate(40 226) rotate(-36)"><rect width="200" height="34" rx="17" fill="url(#gA)"/><rect x="16" y="8" width="70" height="7" rx="3.5" fill="#fff" opacity=".45"/></g>
@@ -440,9 +468,10 @@ svg text{font-family:inherit}
         <use href="#clover" x="176" y="66" width="34" height="34" fill="#8FA6FF"/>
         <circle cx="206" cy="132" r="7" fill="#EB7B2F"/><circle cx="60" cy="168" r="5" fill="#B3519E"/>
       </svg>
+      <a class="lk big" href="https://claude.ai/artifact/K8jEzaV5wCaKpkjS2R3bXF" target="_blank" rel="noopener"><svg><use href="#i-screen"/></svg>최종 목업 열기<svg><use href="#i-ext"/></svg></a>
+      <a class="lk big alt" href="https://claude.ai/artifact/Tq3ut5rjRQsE6itNqrXpdG" target="_blank" rel="noopener"><svg><use href="#i-flow"/></svg>서비스 플로우 열기<svg><use href="#i-ext"/></svg></a>
     </div>
   </div>
-  <p class="foot">최종 목업 claude.ai/artifact/K8jEzaV5wCaKpkjS2R3bXF · 서비스 플로우 claude.ai/artifact/Tq3ut5rjRQsE6itNqrXpdG</p>
 </section>
 
 </div>
