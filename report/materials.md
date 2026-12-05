@@ -332,3 +332,4 @@
 | 최종 목업 | `design/mockup.html` | https://claude.ai/artifact/K8jEzaV5wCaKpkjS2R3bXF |
 | 서비스 플로우 | `flow/flow.html` | https://claude.ai/artifact/Tq3ut5rjRQsE6itNqrXpdG |
 | 발표 슬라이드 | `presentation/slides.html` | https://claude.ai/artifact/NhR2GEbEYZ6gAxvYSRpg3n |
+| 발표 대본 | `presentation/script.md` | https://claude.ai/artifact/66fnwKx7uj3ozb6zfY8hyG |
