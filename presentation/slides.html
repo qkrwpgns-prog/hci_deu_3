@@ -164,6 +164,14 @@ svg text{font-family:inherit}
 .lk svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .lk.big{justify-content:center;font-size:16px;padding:13px 16px;border-radius:14px}
 .lk.alt{background:linear-gradient(135deg,#172B4D,#4B2B70)}
+.rf{background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:22px 24px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.rf::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--accent)}
+.rf .hd{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.rf h2{font-size:20px;margin:0}
+.rf ol{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-evenly;counter-reset:r}
+.rf li{counter-increment:r;display:grid;grid-template-columns:28px 1fr;column-gap:12px;font-size:16px;line-height:1.45}
+.rf li::before{content:counter(r);grid-row:span 2;width:26px;height:26px;border-radius:50%;background:#F1EEFF;color:var(--violet);font-weight:800;font-size:13px;display:grid;place-items:center;margin-top:1px}
+.rf li small{display:block;font-size:13.5px;color:var(--sub);line-height:1.5;margin-top:4px;text-wrap:pretty}
 #help{position:fixed;right:12px;top:10px;color:#5A6782;font:13px system-ui;background:#fffc;padding:4px 10px;border-radius:8px;transition:opacity .4s}#help.hide{opacity:0}
 </style>
 </head>
@@ -461,8 +469,20 @@ svg text{font-family:inherit}
   <div class="top"><span class="chip"><b>9</b>돌아보기</span></div>
   <h1>만드는 속도보다 중요한 것은 무엇을 왜 만드는지에 대한 판단이었다</h1>
   <div class="grid" style="flex:1;margin:0;grid-template-columns:1fr 1fr 270px;gap:24px;padding-bottom:20px">
-    <div class="blank"><div class="hd"><span class="ic"><svg><use href="#i-bulb"/></svg></span><h2>배운 것</h2></div></div>
-    <div class="blank"><div class="hd"><span class="ic" style="background:var(--plum)"><svg><use href="#i-refresh"/></svg></span><h2>다음에 한다면 바꿀 것</h2></div></div>
+    <div class="rf"><div class="hd"><span class="ic"><svg><use href="#i-bulb"/></svg></span><h2>배운 것</h2></div>
+      <ol>
+        <li><b>이름만 바꿔서는 풀리지 않았다</b><small>"연장 요청"을 "연장"으로 바꿨지만 P1 · P2는 여전히 허락이 필요할 거라 생각했다. 누르면 무슨 일이 생기는지까지 보여 줘야 했다</small></li>
+        <li><b>클로드 평가는 사람 평가를 대신하지 못한다</b><small>클로드는 말과 이름의 헷갈림을 찾았지만, 화면 순서 · 읽는 부담 · "정말 닿았나"는 사람에게서만 나왔다</small></li>
+        <li><b>습관을 이기려 하기보다 이어 줘야 한다</b><small>재촉하지 않으려고 일부러 만든 07-c에서도 사람들은 카톡으로 나갔다. 처음엔 동의하지 않았던 F6을 다시 정했다</small></li>
+      </ol>
+    </div>
+    <div class="rf"><div class="hd"><span class="ic" style="background:linear-gradient(135deg,#B3519E,#F08BC4)"><svg><use href="#i-refresh"/></svg></span><h2>다음에 한다면 바꿀 것</h2></div>
+      <ol>
+        <li><b>사람에게 더 일찍 보여 주기</b><small>화면을 다 만든 뒤가 아니라 핵심 플로우 화면만 있을 때 먼저 보여 줬다면, 고친 화면을 다시 고치는 일이 줄었을 것이다</small></li>
+        <li><b>연락 통로를 기획 단계에서 정하기</b><small>카톡과 잇는 구조를 사용성 평가 뒤에야 정해서 <span style="white-space:nowrap">07-c · 09</span> · 확인 화면을 다시 고쳤고, 로그인 화면도 마지막에 뺐다</small></li>
+        <li><b>평가 기록을 그 자리에서 다 채우기</b><small>P2의 걸린 시간과 누른 횟수, 과제 3 · 4의 결과 칸이 비어 성공을 판단하기 어려웠다</small></li>
+      </ol>
+    </div>
     <div class="col" style="align-items:stretch;gap:12px">
       <svg viewBox="0 0 260 320" width="270" height="270" aria-hidden="true">
         <circle cx="130" cy="160" r="118" fill="#fff" opacity=".55"/>
