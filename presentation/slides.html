@@ -90,6 +90,49 @@ svg text{font-family:inherit}
 .blank{background:rgba(255,255,255,.7);border-radius:18px;padding:26px 28px;border:2px dashed #C9CFDE;display:flex;flex-direction:column}
 .blank .hd{display:flex;align-items:center;gap:12px}
 .blank h2{font-size:20px;margin:0}
+/* 6 평가 비교 */
+.evals{display:grid;grid-template-columns:1fr 64px 1fr;flex:1;min-height:0}
+.ev{background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:22px 26px;display:flex;flex-direction:column}
+.ev h3{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-size:19px}
+.ev h3 em{font-style:normal;font-size:13px;color:var(--sub);font-weight:600;background:var(--grey);border-radius:999px;padding:3px 10px}
+.ev dl{flex:1;display:grid;grid-template-columns:64px 1fr;align-content:space-evenly;gap:10px 12px;margin:0;font-size:16px;line-height:1.5}
+.ev dt{color:var(--sub);font-weight:700;font-size:13px;padding-top:2px}
+.ev dd{margin:0;text-wrap:pretty}
+.ev dd.hi{font-weight:700;color:var(--violet)}
+.ev dd small{display:block;font-weight:500;color:var(--ink);font-size:14px;margin-top:2px}
+.evmid{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--sub);text-align:center;line-height:1.35}
+.qs{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#C9D3FF}
+.qs span{background:rgba(255,255,255,.1);border-radius:10px;padding:6px 12px;white-space:nowrap}
+.qs q{color:#fff;font-weight:700;margin-left:6px;quotes:"“" "”"}
+/* 7 바꾸기 전과 뒤 */
+.bacols{flex:1;display:grid;grid-template-rows:auto 1fr;grid-auto-flow:column;gap:14px 24px;min-height:0;padding-bottom:22px}
+.bacol{display:contents}
+.bacard{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:16px 20px;display:flex;flex-direction:column;min-width:0}
+.tag{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--sub)}
+.tag em{font-style:normal;background:var(--accent);color:#fff;border-radius:999px;padding:2px 10px;font-size:12px}
+.bacard q{display:block;font-size:16px;font-weight:700;line-height:1.45;margin:9px 0 4px;quotes:"“" "”";text-wrap:pretty}
+.bacard .who{display:block;font-size:12.5px;color:var(--sub);line-height:1.45}
+.bacard .fix{margin-top:auto!important;padding-top:10px}
+.bacard .who{margin-bottom:10px}
+.bastage{flex:1;background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.85);border-radius:20px;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px;min-height:0}
+.ph{display:flex;flex-direction:column;align-items:center;gap:8px}
+.ph .device{padding:5px;border-radius:22px}
+.ph .device img{height:var(--h,250px);border-radius:17px}
+.device.old{background:#F1F2F7;box-shadow:0 12px 26px -14px rgba(23,43,77,.35)}
+.lab{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#fff;color:var(--sub);box-shadow:var(--shadow)}
+.lab.n{background:var(--accent);color:#fff}
+.arr{flex:none}
+/* 8 나눈 일 표 */
+.split{flex:1;display:grid;grid-template-columns:150px 1fr 1fr;grid-template-rows:auto repeat(5,1fr);gap:8px 12px;min-height:0;padding-bottom:26px;position:relative}
+.split .sh{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:16px;border-radius:12px;padding:9px 16px}
+.split svg{width:20px;height:20px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.split .sh svg{stroke:#fff}
+.split .st{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;background:rgba(255,255,255,.6);border-radius:12px;padding:0 14px}
+.split .st svg{stroke:var(--violet);flex:none}
+.split .cc,.split .tc{background:#fff;border-radius:12px;box-shadow:var(--shadow);padding:9px 16px;font-size:14.5px;line-height:1.5;display:flex;flex-wrap:wrap;align-content:center;align-items:center;column-gap:6px;text-wrap:pretty}
+.split .tc{outline:2px solid var(--ink);outline-offset:-2px;font-weight:600}
+.split code{font:600 11.5px ui-monospace,Menlo,monospace;color:var(--violet);background:#F1EEFF;border-radius:6px;padding:1px 6px}
+.split .sub{color:var(--plum);font-size:13px;font-weight:600}
 #help{position:fixed;right:12px;top:10px;color:#5A6782;font:13px system-ui;background:#fffc;padding:4px 10px;border-radius:8px;transition:opacity .4s}#help.hide{opacity:0}
 </style>
 </head>
@@ -260,103 +303,125 @@ svg text{font-family:inherit}
 
 <!-- 6 사용성 평가 -->
 <section class="slide">
-  <div class="top"><span class="chip"><b>6</b>사용성 평가 · 클로드 평가 → 사람 3명</span></div>
+  <div class="top"><span class="chip"><b>6</b>사용성 평가 · 두 번 평가했다</span></div>
   <h1>연락 기능은 만들었지만, 사용자는 여전히 카카오톡을 찾았다</h1>
-  <div class="grid">
-    <div class="col think">
-      <div class="th"><span class="ic"><svg><use href="#i-spark"/></svg></span><div><p class="k">11/27 클로드 평가</p><p>클로드가 퍼소나 3명이 되어 과제 1~3<small>여기서 나온 F1~F4를 먼저 고침</small></p></div></div>
-      <div class="th c2"><span class="ic"><svg><use href="#i-people"/></svg></span><div><p class="k">사람 평가</p><p>대학생 3명, 과제 0~4<small>진행 관리 앱을 거의 안 써 본 사람. 소리 내어 생각하기, 진행자는 돕지 않음</small></p></div></div>
-      <div class="th c3"><span class="ic"><svg><use href="#i-flag"/></svg></span><div><p class="k">결과</p><p>문제 13개 (중간 2, 낮음 11)<small>쉬움 점수가 가장 낮은 곳: 과제 2 마감 늘리기, P1 2점</small></p></div></div>
+  <div style="flex:1;display:flex;flex-direction:column;gap:16px;min-height:0">
+    <div class="evals">
+      <div class="ev">
+        <h3><span class="ic"><svg><use href="#i-spark"/></svg></span>① 클로드 평가 <em>11/27</em></h3>
+        <dl>
+          <dt>누가</dt><dd>클로드가 퍼소나 3명이 되어 (이수아 · 한도윤 · 김민수)</dd>
+          <dt>과제</dt><dd>1~3 · 초안 올리기, 마감 늘리기, 가장 급한 일 찾기</dd>
+          <dt>방법</dt><dd>처음 보는 사람처럼 단계마다 생각을 말로 남김</dd>
+          <dt>결과</dt><dd>9번 모두 성공 · 문제 6개 (C1~C6)</dd>
+          <dt>찾은 것</dt><dd class="hi">버튼 이름과 말<small>"연장 요청"이면 허락이 필요한가, 상태 '초안'과 단계 '초안'</small></dd>
+        </dl>
+      </div>
+      <div class="evmid"><svg viewBox="0 0 56 120" width="56" height="120" aria-hidden="true"><path d="M8 60 H42" stroke="url(#gA)" stroke-width="4" stroke-linecap="round"/><path d="M34 50 L46 60 L34 70" fill="none" stroke="#B3519E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>F1~F4<br>고친 뒤</span></div>
+      <div class="ev">
+        <h3><span class="ic" style="background:var(--violet)"><svg><use href="#i-people"/></svg></span>② 사람 평가 <em>참가자 3명</em></h3>
+        <dl>
+          <dt>누가</dt><dd>대학생 P1 · P2 · P3, 진행 관리 앱을 거의 안 써 본 사람</dd>
+          <dt>과제</dt><dd>0~4 · 처음 들어와 파트 맡기부터 기한 지난 팀원 챙기기까지</dd>
+          <dt>방법</dt><dd>소리 내어 생각하기, 진행자는 돕지 않음 · 성공, 걸린 시간, 쉬움 점수(1~5) 기록</dd>
+          <dt>결과</dt><dd>과제 4개 3/3 성공, 과제 3은 2/3 확인 · 가장 낮은 점수는 과제 2 P1의 2점</dd>
+          <dt>찾은 것</dt><dd class="hi">몸으로 써 봐야 느끼는 것<small>화면 순서(파트 맡기), 글 읽는 부담, 보낸 게 진짜 닿았나</small></dd>
+        </dl>
+      </div>
     </div>
-    <div class="col" style="gap:16px;justify-content:stretch">
-      <div class="card" style="padding-left:84px;flex:1;display:flex;flex-direction:column;justify-content:center">
-        <svg viewBox="0 0 48 48" width="44" height="44" style="position:absolute;left:24px;top:28px" aria-hidden="true"><path d="M6 30c0-10 6-17 15-19l1 4c-5 2-8 6-8 10h7v13H6zM27 30c0-10 6-17 15-19l1 4c-5 2-8 6-8 10h7v13H27z" fill="url(#gA)"/></svg>
-        <p class="qt">카톡처럼 상대방 폰에 알림이 바로 울리는 건지, 아니면 김민수 님이 앱에 들어와야만 보이는 건지는 좀 애매했어요</p>
-        <p class="qw">P2 · 과제 1 &nbsp;·&nbsp; P3도 과제 4에서 "카톡으로 연락했습니다"</p>
-      </div>
-      <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center">
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><svg viewBox="0 0 24 24" width="22" height="22" style="stroke:#6C4FE8;fill:none;stroke-width:2;stroke-linecap:round"><use href="#i-search"/></svg><b style="font-size:15px">누가 찾았나 (문제 수)</b></div>
-        <svg viewBox="0 0 620 116" width="100%" height="112" aria-label="클로드와 사람이 찾은 문제 수">
-          <g font-size="14" fill="#172B4D">
-            <text x="0" y="24">사람에게서만</text><rect x="104" y="7" width="308" height="24" rx="12" fill="#6C4FE8"/><text x="422" y="25" font-weight="700">7</text>
-            <text x="0" y="64">둘 다</text><rect x="104" y="47" width="132" height="24" rx="12" fill="#3E5FD9"/><text x="246" y="65" font-weight="700">3</text>
-            <text x="0" y="104">클로드만</text><rect x="104" y="87" width="44" height="24" rx="12" fill="#B3519E"/><text x="158" y="105" font-weight="700">1</text>
-          </g>
-          <g font-size="13" fill="#5A6782"><text x="444" y="25">화면 순서, 글 부담, 정말 닿았나</text><text x="270" y="65">버튼 이름과 말</text></g>
-        </svg>
-        <div style="font-size:12px;color:#5A6782;margin-top:4px">클로드만 찾은 F2·F4는 사람 평가 전에 고쳐서 셈에서 뺌</div>
-      </div>
+    <div class="band" style="grid-template-columns:36px 1fr auto;padding:16px 22px">
+      <svg viewBox="0 0 24 24" width="32" height="32" style="stroke:#C9D3FF;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><use href="#i-chat"/></svg>
+      <div>두 평가 모두, 기한 지난 팀원에게는 <b>앱을 나가 카톡으로</b> 연락하려 했다 (F6)<br><span style="color:#C9D3FF;font-size:14px">합쳐서 찾은 문제 13개 · 중간 2, 낮음 11</span></div>
+      <div class="qs"><span>클로드 · 김민수 <q>이따 카톡으로</q></span><span>P3 · 과제 4 <q>카톡으로 연락했습니다</q></span></div>
     </div>
   </div>
 </section>
 
 <!-- 7 개선 ① -->
 <section class="slide">
-  <div class="top"><span class="chip"><b>7</b>개선 ① · 13개 중 11개 고침</span></div>
+  <div class="top"><span class="chip"><b>7</b>개선 ① 연락 · 13개 중 11개 고침</span></div>
   <h1>새로운 연락 방식을 강요하기보다, 익숙한 방식에 연결했다</h1>
-  <div class="grid">
-    <div class="col think">
-      <div class="th"><span class="ic"><svg><use href="#i-search"/></svg></span><div><p class="k">발견</p><p>3명 모두 웹에서 보낸 것이 닿는지 믿지 못해 <b>카톡으로 다시 연락</b>했다</p></div></div>
-      <div class="th c2"><span class="ic"><svg><use href="#i-bulb"/></svg></span><div><p class="k">방향</p><p>연락 통로는 카톡, <b>웹은 연락을 만들어 보내는 곳</b><small>사과는 개인적으로 카톡으로 하는 게 맞다 (팀 의견)</small></p></div></div>
-      <div class="th c3"><span class="ic"><svg><use href="#i-chat"/></svg></span><div><p class="k">바꾼 것</p><p>07-c "카톡으로 물어보기", 보낸 뒤 "…님에게 카톡으로 보냈어요", 마감 늘리기 알림도 카톡으로<small>로그인 화면도 빼고 링크 초대만 남김</small></p></div></div>
+  <div class="bacols" style="grid-template-columns:1fr 1fr">
+    <div class="bacol">
+      <div class="bacard"><span class="tag"><em>F6 · F8</em>07-c 기한 지난 팀원</span><q>무조건 따로 연락했을 것 같아요… 바로 카톡 갠톡을 보내서… 그래도 답장 없으면 전화까지</q><span class="who">P2 · 과제 4 &nbsp;·&nbsp; P3 "이 단계 넘겨받기 버튼이 찾기 어렵다"</span><div class="fix"><svg><use href="#i-check"/></svg>버튼 3개 → 상황에 맞는 2개 + "카톡으로 물어보기"</div></div>
+      <div class="bastage"><div class="ph"><div class="device old"><img src="../report/images/ba/before-07c.png" alt="07-c 바꾸기 전"></div><span class="lab">전 · 사람 평가 때</span></div><svg class="arr" viewBox="0 0 30 20" width="30" height="20"><path d="M2 10H24M18 4l7 6-7 6" fill="none" stroke="url(#gA)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="ph"><div class="device"><img src="../report/images/ba/after-07c.png" alt="07-c 바꾼 뒤"></div><span class="lab n">뒤 · 최종 목업</span></div></div>
     </div>
-    <div class="col"><div class="stage" style="gap:30px">
-      <svg viewBox="0 0 160 330" width="150" height="310" aria-label="웹에서 만든 문장이 카톡으로 가는 그림">
-        <rect x="5" y="10" width="150" height="112" rx="16" fill="#fff" filter="drop-shadow(0 8px 14px rgba(62,95,217,.18))"/>
-        <use href="#clover" x="20" y="24" width="22" height="22" fill="#6C4FE8"/>
-        <text x="50" y="41" font-size="15" font-weight="700" fill="#172B4D">Baton</text>
-        <rect x="20" y="60" width="118" height="10" rx="5" fill="#EEF0F6"/><rect x="20" y="78" width="96" height="10" rx="5" fill="#EEF0F6"/><rect x="20" y="96" width="70" height="10" rx="5" fill="#EEF0F6"/>
-        <text x="80" y="146" font-size="13" fill="#5A6782" text-anchor="middle">문장을 만들고</text>
-        <path d="M80 158 V196" stroke="url(#gA)" stroke-width="4" stroke-linecap="round"/><path d="M70 186 L80 200 L90 186" fill="none" stroke="#B3519E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-        <rect x="5" y="210" width="150" height="76" rx="16" fill="#FEE500" filter="drop-shadow(0 8px 14px rgba(120,100,0,.2))"/>
-        <path d="M36 284 l-7 18 l22 -18z" fill="#FEE500"/>
-        <rect x="22" y="230" width="112" height="10" rx="5" fill="#3C1E1E" opacity=".25"/><rect x="22" y="250" width="80" height="10" rx="5" fill="#3C1E1E" opacity=".25"/>
-        <text x="80" y="324" font-size="13" fill="#5A6782" text-anchor="middle">익숙한 카톡으로 보낸다</text>
-      </svg>
-      <div class="shot"><img class="pair" style="--h:370px" src="../report/images/before-after-07c-F8-F6.png" alt="07-c 바꾸기 전과 뒤"><div class="dcap">07-c 기한 지난 팀원<small>버튼 3개 → 이어받기 · 일정 조정 · 카톡으로 물어보기</small></div></div>
-    </div></div>
+    <div class="bacol">
+      <div class="bacard"><span class="tag"><em>F9</em>09 마감 늘리기 · 보낸 뒤</span><q>앱 알림을 제대로 볼지는 잘 모르겠어요</q><span class="who">P2 · 과제 4 &nbsp;·&nbsp; P1 그 팀원이 어떻게 알게 될지 "잘 모르겠다"</span><div class="fix"><svg><use href="#i-check"/></svg>"팀원들에게 카톡으로 이렇게 가요", 보낸 뒤 "…님에게 카톡으로 보냈어요"</div></div>
+      <div class="bastage"><div class="ph"><div class="device old"><img src="../report/images/ba/before-09.png" alt="09 바꾸기 전"></div><span class="lab">전 · 사람 평가 때</span></div><svg class="arr" viewBox="0 0 30 20" width="30" height="20"><path d="M2 10H24M18 4l7 6-7 6" fill="none" stroke="url(#gA)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="ph"><div class="device"><img src="../report/images/ba/after-09.png" alt="09 바꾼 뒤"></div><span class="lab n">뒤 · 최종 목업</span></div></div>
+    </div>
   </div>
+  <p class="foot">팀 의견(인사이트 1): 웹은 카톡과 연결되어 연락을 만들어 보내는 곳 · 사과는 버튼 대신 개인적으로 카톡으로 하는 게 맞다 (인사이트 5)</p>
 </section>
 
 <!-- 7 개선 ② -->
 <section class="slide">
-  <div class="top"><span class="chip"><b>7</b>개선 ② · 처음 쓰는 사람이 멈춘 곳</span></div>
+  <div class="top"><span class="chip"><b>7</b>개선 ② 처음 쓰는 사람이 멈춘 곳</span></div>
   <h1>누르면 무슨 일이 생길지 보이게, 처음엔 내 일부터 보이게 했다</h1>
-  <div class="grid" style="grid-template-columns:420px 1fr;padding-bottom:26px">
-    <div class="col think" style="gap:16px">
-      <div class="th"><span class="ic"><svg><use href="#i-alert"/></svg></span><div><p class="k">F3 · P1 · 06 아래 버튼</p><p>"연장"을 누르면 허락이 필요할 것 같다<small>"연장이라는 버튼이 누르면 안될거 같은 느낌"</small></p><p class="fix"><svg><use href="#i-check"/></svg>"마감 늘리기" + "허락 없이 바로 바뀌어요" 한 줄</p></div></div>
-      <div class="th c3"><span class="ic"><svg><use href="#i-alert"/></svg></span><div><p class="k">F7 · P2 · 05 파트 맡기</p><p>파트를 맡으러 왔는데 팀 전체 편집이 먼저 나온다<small>"내가 잘못 눌렀나? 팀 전체 일정을 건드리는 데로 왔나?"</small></p><p class="fix"><svg><use href="#i-check"/></svg>"내 파트 고르기"를 맨 위에, 팀 단계는 접어 둠</p></div></div>
+  <div class="bacols" style="grid-template-columns:1fr 1fr">
+    <div class="bacol">
+      <div class="bacard"><span class="tag"><em>F3</em>06 아래 버튼 · 쉬움 점수 가장 낮은 곳</span><q>연장이라는 버튼이 누르면 안될거 같은 느낌</q><span class="who">P1 · 과제 2, 쉬움 2점 &nbsp;·&nbsp; P2도 승인이 필요할 거라 생각함</span><div class="fix"><svg><use href="#i-check"/></svg>"연장" → "마감 늘리기" + "허락 없이 바로 바뀌어요" 한 줄</div></div>
+      <div class="bastage"><div class="ph"><div class="device old"><img src="../report/images/ba/before-06.png" alt="06 바꾸기 전"></div><span class="lab">전 · 사람 평가 때</span></div><svg class="arr" viewBox="0 0 30 20" width="30" height="20"><path d="M2 10H24M18 4l7 6-7 6" fill="none" stroke="url(#gA)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="ph"><div class="device"><img src="../report/images/ba/after-06.png" alt="06 바꾼 뒤"></div><span class="lab n">뒤 · 최종 목업</span></div></div>
     </div>
-    <div class="col"><div class="stage" style="gap:24px">
-      <div class="shot"><img class="pair" style="--h:320px" src="../report/images/before-after-06-F3.png" alt="06 바꾸기 전과 뒤"><div class="dcap">06 아래 버튼<small>연장 → 마감 늘리기</small></div></div>
-      <div class="shot"><img class="pair" style="--h:320px" src="../report/images/before-after-05-F7.png" alt="05 바꾸기 전과 뒤"><div class="dcap">05 파트 맡기<small>내 파트 고르기가 먼저</small></div></div>
-    </div></div>
+    <div class="bacol">
+      <div class="bacard"><span class="tag"><em>F7</em>05 파트 맡기</span><q>어? 내가 잘못 눌렀나? 팀 전체 일정을 건드리는 데로 왔나?</q><span class="who">P2 · 과제 0 &nbsp;·&nbsp; 스크롤해서야 '내 파트'가 보임</span><div class="fix"><svg><use href="#i-check"/></svg>"내 파트 고르기"를 맨 위에, 팀 단계와 기한은 한 줄로 접어 둠</div></div>
+      <div class="bastage"><div class="ph"><div class="device old"><img src="../report/images/ba/before-05.png" alt="05 바꾸기 전"></div><span class="lab">전 · 사람 평가 때</span></div><svg class="arr" viewBox="0 0 30 20" width="30" height="20"><path d="M2 10H24M18 4l7 6-7 6" fill="none" stroke="url(#gA)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="ph"><div class="device"><img src="../report/images/ba/after-05.png" alt="05 바꾼 뒤"></div><span class="lab n">뒤 · 최종 목업</span></div></div>
+    </div>
   </div>
-  <p class="foot">그 밖에 고친 것: 빨강은 내 급한 일에만(F13), 소개 화면은 아이콘으로(F10), 홈에 단계 막대(F11) · 고치지 않은 것: F5, F12</p>
+</section>
+
+<!-- 7 개선 ③ -->
+<section class="slide">
+  <div class="top"><span class="chip"><b>7</b>개선 ③ 읽는 부담과 찾기</span></div>
+  <h1>처음 보는 화면은 덜 읽어도 되게, 내 할 일은 바로 찾게 했다</h1>
+  <div class="bacols" style="grid-template-columns:1fr 1fr 1fr;gap:18px">
+    <div class="bacol">
+      <div class="bacard"><span class="tag"><em>F10</em>00 소개 화면</span><q>글이 너무 많다</q><span class="who">P1 &nbsp;·&nbsp; P3 "읽기는 해야되서 처음써보는거라"</span><div class="fix"><svg><use href="#i-check"/></svg>설명 문장 대신 아이콘 3개 + 짧은 이름</div></div>
+      <div class="bastage"><div class="ph"><div class="device old"><img src="../report/images/ba/before-00.png" alt="00 바꾸기 전"></div><span class="lab">전</span></div><svg class="arr" viewBox="0 0 30 20" width="24" height="16"><path d="M2 10H24M18 4l7 6-7 6" fill="none" stroke="url(#gA)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="ph"><div class="device"><img src="../report/images/ba/after-00.png" alt="00 바꾼 뒤"></div><span class="lab n">뒤</span></div></div>
+    </div>
+    <div class="bacol">
+      <div class="bacard"><span class="tag"><em>F11 · F13</em>01 홈 · 내 팀 목록</span><q>빨강색으로 찾았다</q><span class="who">P3 · 과제 3 &nbsp;·&nbsp; P1 "전체 계획중 어느 단계를 하고 있는지"</span><div class="fix"><svg><use href="#i-check"/></svg>단계 막대 + "내 다음", 빨강은 내 급한 일에만</div></div>
+      <div class="bastage"><div class="ph"><div class="device old"><img src="../report/images/ba/before-01.png" alt="01 바꾸기 전"></div><span class="lab">전</span></div><svg class="arr" viewBox="0 0 30 20" width="24" height="16"><path d="M2 10H24M18 4l7 6-7 6" fill="none" stroke="url(#gA)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="ph"><div class="device"><img src="../report/images/ba/after-01.png" alt="01 바꾼 뒤"></div><span class="lab n">뒤</span></div></div>
+    </div>
+    <div class="bacol">
+      <div class="bacard"><span class="tag"><em>F1</em>08 결과물 올리기</span><q>완료를 눌러야 되나, 아니면 초안이니까 초안을 눌러야 되나?</q><span class="who">P2 · 과제 1</span><div class="fix"><svg><use href="#i-check"/></svg>완료 / 초안 / 진행중 → 완료 / 진행중</div></div>
+      <div class="bastage"><div class="ph"><div class="device old"><img src="../report/images/ba/before-08.png" alt="08 바꾸기 전"></div><span class="lab">전</span></div><svg class="arr" viewBox="0 0 30 20" width="24" height="16"><path d="M2 10H24M18 4l7 6-7 6" fill="none" stroke="url(#gA)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="ph"><div class="device"><img src="../report/images/ba/after-08.png" alt="08 바꾼 뒤"></div><span class="lab n">뒤</span></div></div>
+    </div>
+  </div>
+  <p class="foot">고치지 않은 것: F5 (사람 평가에서 문제없음), F12 (기획 범위 밖) · 같은 이유로 로그인 화면은 빼고 링크 초대만 남김</p>
 </section>
 
 <!-- 8 클로드 -->
 <section class="slide">
   <svg class="deco" viewBox="0 0 240 240" width="240" height="240" style="right:-30px;top:-40px" aria-hidden="true"><circle cx="120" cy="120" r="100" fill="#fff" opacity=".45"/><use href="#i-spark" x="60" y="60" width="120" height="120" style="stroke:#6C4FE8;stroke-opacity:.45;fill:none;stroke-width:1.6;stroke-linecap:round"/></svg>
-  <div class="top"><span class="chip"><b>8</b>클로드와 일한 방식</span></div>
-  <h1>클로드는 화면을 빠르게 만들었지만, 어떤 화면이 필요한지는 우리가 정해야 했다</h1>
-  <div style="flex:1;display:flex;flex-direction:column;min-height:0;position:relative">
-    <div class="lanes">
-      <div></div>
-      <div class="h"><svg><use href="#i-flow"/></svg>플로우</div><div class="h"><svg><use href="#i-screen"/></svg>화면 만들기</div><div class="h"><svg><use href="#i-plusminus"/></svg>화면 더하고 빼기</div><div class="h"><svg><use href="#i-search"/></svg>사용성 평가</div>
-      <div class="who" style="background:var(--accent)"><svg><use href="#i-spark"/></svg>클로드</div>
-      <div class="c">한 단계씩 이어 그리며 빠진 화면 찾기</div>
-      <div class="c">와이어프레임과 스타일 가이드대로 화면을 한 장씩 만들기</div>
-      <div class="c">기여도 점수화는 빼자고 제안</div>
-      <div class="c">퍼소나가 되어 가상 평가, 결과 정리와 고치기</div>
-      <div class="who" style="background:var(--ink)"><svg><use href="#i-people"/></svg>우리</div>
-      <div class="c t">핵심 플로우로 시나리오 B, 누르는 횟수 8번은 그대로</div>
-      <div class="c t">09-b 도움 요청·10 팀 알림은 필요하다, 13 단톡방 화면은 뺀다</div>
-      <div class="c t">14 결과물·15 기여 기록을 점수 없이 기록만으로 추가, 17 로그인은 뺀다</div>
-      <div class="c t">F5는 동의하지 않음, F6은 사람 평가 뒤 다시 정함, 고칠 순서</div>
-    </div>
-    <p style="text-align:center;margin:18px 0 6px;font-size:16px;color:var(--sub)">화면 점검표의 "팀 판단" 칸(필요하다 / 뺀다)은 모두 팀이 채웠다</p>
+  <div class="top"><span class="chip"><b>8</b>클로드와 일한 방식 · 단계마다 나눈 일</span></div>
+  <h1 style="font-size:30px;max-width:1140px;margin-bottom:22px">클로드는 화면을 빠르게 만들었지만, 어떤 화면이 필요한지는 우리가 정해야 했다</h1>
+  <div class="split">
+    <div></div>
+    <div class="sh" style="background:var(--accent)"><svg><use href="#i-spark"/></svg>클로드에게 맡긴 것</div>
+    <div class="sh" style="background:var(--ink)"><svg><use href="#i-people"/></svg>팀이 정한 것</div>
+
+    <div class="st"><svg><use href="#i-search"/></svg>자료 · 기획 점검</div>
+    <div class="cc">흩어진 기획서 · 퍼소나 · 인터뷰를 한 장 지도로 정리하고, 플로우와 기획서를 맞춰 보기 <code>/project-map</code> <code>/plan-check</code></div>
+    <div class="tc">점검에서 나온 결정 13개: 단톡 공유 버튼은 06-b 하나로, <span style="white-space:nowrap">도움 요청(09-b)</span> 넣기, 일정 다시 잡기는 누구나</div>
+
+    <div class="st"><svg><use href="#i-flow"/></svg>플로우</div>
+    <div class="cc">시나리오마다 한 단계씩 이어 그리며 빠진 화면과 막다른 곳 찾기 <code>/flow</code></div>
+    <div class="tc">핵심 플로우는 시나리오 B, 누르는 횟수 8번은 줄이지 않는다</div>
+
+    <div class="st"><svg><use href="#i-screen"/></svg>화면</div>
+    <div class="cc">와이어프레임과 스타일 가이드대로 화면을 한 장씩, 참고 사진으로 16 내 정보 <code>/design</code> <code>/add-screen</code><br><span class="sub">기여도 점수화는 빼자고 제안</span></div>
+    <div class="tc">09-b · 10은 필요하다, 13 단톡방 화면은 뺀다, 14 · 15는 점수 없이 기록만으로 추가, 17 로그인은 뺀다</div>
+
+    <div class="st"><svg><use href="#i-eye"/></svg>사용성 평가</div>
+    <div class="cc">퍼소나 3명이 되어 가상 평가, 두 평가를 모아 문제 13개 정리, 고칠 순서 제안 <code>/ut-claude</code> <code>/ut-result</code></div>
+    <div class="tc">F5는 동의하지 않음, F6은 사람 평가 뒤 다시 정함, F10 · F11 · F13은 앞당겨 고침, 인사이트 해석</div>
+
+    <div class="st"><svg><use href="#i-refresh"/></svg>고치기</div>
+    <div class="cc">문제마다 개선안 두 개를 비교해 보여 주고, 고른 안대로 고친 뒤 바뀐 점 기록 <code>/ut-fix</code></div>
+    <div class="tc">어떤 안으로: 상태는 "완료 / 진행중" 2개(F1), 칸마다 버튼 2개만(F8), 연락은 카톡과 연결(인사이트 1)</div>
   </div>
+  <p class="foot">화면 점검표의 "팀 판단" 칸(필요하다 / 뺀다)은 모두 팀이 채웠다</p>
 </section>
 
 <!-- 9 돌아보기 -->
