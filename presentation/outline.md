@@ -129,9 +129,9 @@
   - 누르면 무슨 일이 생길지 모르는 버튼 앞에서 멈춘다 → "연장" → "마감 늘리기" + "허락 없이 바로 바뀌어요" (F3)
   - 처음 쓰는 사람에게 팀 전체 설정이 먼저 나온다 → "파트 맡기"로 들어오면 "내 파트 고르기"가 맨 위 (F7)
 - 넣을 그림: 바꾸기 전(사람 UT 때 화면, 11/30)과 바꾼 뒤(최종 목업, 12/05) 한 쌍씩. 두세 쌍만 크게
-  - `presentation/img/before-after-07c-F8-F6.png`: 07-c 버튼 3개 → 이어받기 · 일정 조정 · 카톡으로 물어보기
-  - `presentation/img/before-after-06-F3.png`: 06 아래 "연장" → "마감 늘리기" + 안내 한 줄
-  - `presentation/img/before-after-05-F7.png`: 단계 편집이 먼저 → 내 파트 고르기가 먼저
+  - `report/images/before-after-07c-F8-F6.png`: 07-c 버튼 3개 → 이어받기 · 일정 조정 · 카톡으로 물어보기
+  - `report/images/before-after-06-F3.png`: 06 아래 "연장" → "마감 늘리기" + 안내 한 줄
+  - `report/images/before-after-05-F7.png`: 단계 편집이 먼저 → 내 파트 고르기가 먼저
   - 시간이 되면: `before-after-00-F10.png`(소개 화면 글 → 아이콘), `before-after-01-F11-F13.png`(홈 팀 카드, 빨강은 내 일에만)
 - 말할 것: 고치지 않기로 한 2개(F5 사람 평가에서 문제없음, F12 기획 범위 밖)와, 사과는 버튼 대신 카톡으로 하는 게 맞다는 팀 결정(인사이트 5). 같은 이유로 로그인 화면을 빼고 링크 초대만 남겼다
 - 근거 파일: `ut/insights.md`, `ut/findings.md`, `ut/changes.md`, `report/materials.md` 2-1·3-1
@@ -172,6 +172,8 @@
 
 ## 그림 파일 목록
 
+슬라이드: `presentation/slides.html` (← → 키로 넘김, F 전체 화면). 화면 이미지는 모두 `report/images/`에 있다 (최종 목업 `design/mockup.html`을 눌러 가며 캡처, 12/05).
+
 | 장 | 그림 | 파일 | 상태 |
 |---|---|---|---|
 | 1 | 06 팀 진행 | 최종 목업 캡처 (`report/summary.html` 주요 화면) | 있음 |
@@ -180,6 +182,6 @@
 | 4 | 플로우 1 | `flow/flow.html` | 있음 |
 | 5 | 시연 | `design/mockup.html` (아티팩트 링크) | 있음 |
 | 6 | 클로드·사람 비교 표, 사람 평가 기록 표 | `report/materials.md` 1-3·1-5 | 표로 만들기 |
-| 7 | 바꾸기 전과 뒤 5쌍 | `presentation/img/before-after-*.png` | 있음 |
+| 7 | 바꾸기 전과 뒤 5쌍 | `report/images/before-after-*.png` | 있음 |
 | 8 | 스킬 순서 한 줄 | `.claude/skills/` | 만들어야 함 |
 | 9 | 링크 | `report/materials.md` 5장 | 있음 |
