@@ -215,6 +215,24 @@ svg text{font-family:inherit}
 .slide.on:not(.cover) .deco{animation:bob 7s ease-in-out infinite}
 .slide.on .arr{animation:bob 2.4s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+/* 목차 */
+.toc{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:18px;min-height:0;padding-bottom:30px}
+.ti{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:22px 22px 20px;color:var(--ink);text-decoration:none;transition:transform .2s,box-shadow .2s}
+.ti:hover{transform:translateY(-4px);box-shadow:0 22px 40px -20px rgba(108,79,232,.6)}
+.ti::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--accent)}
+.ti::after{content:"";position:absolute;right:-50px;top:-50px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(108,79,232,.14),transparent 70%)}
+.ti:nth-child(even)::after{background:radial-gradient(circle,rgba(255,120,190,.18),transparent 70%)}
+.tn{position:absolute;left:20px;top:16px;font-size:44px;font-weight:800;letter-spacing:-.04em;background:var(--accent);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.9}
+.tic{position:absolute;right:20px;top:22px;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#3E5FD9,#6C4FE8);box-shadow:0 8px 16px -8px rgba(62,95,217,.85)}
+.ti:nth-child(even) .tic{background:linear-gradient(135deg,#B3519E,#F08BC4);box-shadow:0 8px 16px -8px rgba(179,81,158,.85)}
+.tic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ti b{font-size:20px}
+.tp{position:absolute;left:22px;top:74px;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--violet);background:#F1EEFF;border-radius:999px;padding:3px 10px}
+.tp svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ti small{font-size:14px;color:var(--sub);line-height:1.45;text-wrap:pretty}
+.slide.on .ti{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.slide.on .ti:nth-child(2){animation-delay:.06s}.slide.on .ti:nth-child(3){animation-delay:.12s}.slide.on .ti:nth-child(4){animation-delay:.18s}
+.slide.on .ti:nth-child(5){animation-delay:.24s}.slide.on .ti:nth-child(6){animation-delay:.3s}.slide.on .ti:nth-child(7){animation-delay:.36s}.slide.on .ti:nth-child(8){animation-delay:.42s}
 #help{position:fixed;right:12px;top:10px;color:#5A6782;font:13px system-ui;background:#fffc;padding:4px 10px;border-radius:8px;transition:opacity .4s}#help.hide{opacity:0}
 </style>
 </head>
@@ -269,7 +287,7 @@ svg text{font-family:inherit}
     <div><span class="chip"><b>3</b>인간 컴퓨터 상호작용 · 3조</span></div>
     <p class="logo">Baton</p>
     <p class="lead">묻지 않아도 서로의 진행 상황을<br>알 수 있도록</p>
-    <p class="one">결과물을 단계별로 올리면 그게 곧 진행 기록이 되어, 서로 어디까지 했는지 한 화면에 보이는 가입 없는 웹 링크</p>
+    <p class="one"><b>진행 보고는 없애고, 진행 상황은 보이게.</b><br>링크 하나로 시작하는 조별과제 협업 서비스.</p>
     <div class="team"><span>박제훈</span><span>오예원</span><span>오유진</span></div>
   </div>
   <div class="device cphone" style="position:absolute;left:860px;top:86px;--h:520px;transform:rotate(3deg);z-index:2;box-shadow:0 40px 70px -24px rgba(23,23,77,.55)"><img src="../report/images/06-team.png" alt="06 팀 진행 화면"></div>
@@ -278,10 +296,26 @@ svg text{font-family:inherit}
   <div class="toast t3" style="left:628px;top:452px;max-width:230px"><i style="background:#EB7B2F"><svg><use href="#i-clock"/></svg></i>마감 늘리기는 허락 없이 바로 바뀌어요</div>
 </section>
 
+<!-- 목차 -->
+<section class="slide">
+  <div class="top"><span class="chip"><b>≡</b>목차</span></div>
+  <h1>오늘 이야기할 순서</h1>
+  <div class="toc">
+      <a class="ti" href="#s3" data-go="3"><span class="tn">01</span><span class="tp">3쪽 <svg><use href="#i-ext"/></svg></span><span class="tic"><svg><use href="#i-alert"/></svg></span><b>문제</b><small>알고 싶지만 묻기는 부담스럽다</small></a>
+      <a class="ti" href="#s4" data-go="4"><span class="tn">02</span><span class="tp">4쪽 <svg><use href="#i-ext"/></svg></span><span class="tic"><svg><use href="#i-bulb"/></svg></span><b>해결</b><small>확인이 누군가의 일이 되지 않게</small></a>
+      <a class="ti" href="#s5" data-go="5"><span class="tn">03</span><span class="tp">5쪽 <svg><use href="#i-ext"/></svg></span><span class="tic"><svg><use href="#i-flow"/></svg></span><b>서비스 플로우</b><small>합류부터 첫 결과물까지 다섯 화면</small></a>
+      <a class="ti" href="#s6" data-go="6"><span class="tn">04</span><span class="tp">6쪽 <svg><use href="#i-ext"/></svg></span><span class="tic"><svg><use href="#i-play"/></svg></span><b>시연</b><small>받은 링크 하나로 시작하기</small></a>
+      <a class="ti" href="#s7" data-go="7"><span class="tn">05</span><span class="tp">7쪽 <svg><use href="#i-ext"/></svg></span><span class="tic"><svg><use href="#i-search"/></svg></span><b>사용성 평가</b><small>클로드 평가와 사람 평가 3명</small></a>
+      <a class="ti" href="#s8" data-go="8"><span class="tn">06</span><span class="tp">8 ~ 10쪽 <svg><use href="#i-ext"/></svg></span><span class="tic"><svg><use href="#i-check"/></svg></span><b>개선</b><small>13개 문제 중 11개를 고친 과정</small></a>
+      <a class="ti" href="#s11" data-go="11"><span class="tn">07</span><span class="tp">11쪽 <svg><use href="#i-ext"/></svg></span><span class="tic"><svg><use href="#i-spark"/></svg></span><b>클로드와 일한 방식</b><small>맡긴 것과 우리가 정한 것</small></a>
+      <a class="ti" href="#s12" data-go="12"><span class="tn">08</span><span class="tp">12쪽 <svg><use href="#i-ext"/></svg></span><span class="tic"><svg><use href="#i-flag"/></svg></span><b>돌아보기</b><small>배운 것, 다음에 바꿀 것</small></a>
+  </div>
+</section>
+
 <!-- 2 문제 -->
 <section class="slide">
   <svg class="deco" viewBox="0 0 200 200" width="200" height="200" style="right:-40px;top:-50px" aria-hidden="true"><circle cx="100" cy="100" r="90" fill="#fff" opacity=".45"/><text x="62" y="128" font-size="84" font-weight="800" fill="#6C4FE8" opacity=".35">?</text><text x="112" y="104" font-size="54" font-weight="800" fill="#B3519E" opacity=".3">?</text></svg>
-  <div class="top"><span class="chip"><b>2</b>문제 · 인터뷰 11명, 퍼소나 3명</span></div>
+  <div class="top"><span class="chip"><b>1</b>문제 · 인터뷰 11명, 퍼소나 3명</span></div>
   <h1>진행 상황을 알고 싶었지만, 서로에게 부담을 주고 싶지는 않았다</h1>
   <div class="grid">
     <div class="col" style="gap:14px;justify-content:stretch">
@@ -331,7 +365,7 @@ svg text{font-family:inherit}
 
 <!-- 3 해결 -->
 <section class="slide">
-  <div class="top"><span class="chip"><b>3</b>해결 · 생각한 순서</span></div>
+  <div class="top"><span class="chip"><b>2</b>해결 · 생각한 순서</span></div>
   <h1>진행 상황을 확인하는 일이 누군가의 역할이 되지 않도록 했다</h1>
   <div class="grid">
     <div class="col think">
@@ -349,7 +383,7 @@ svg text{font-family:inherit}
 
 <!-- 4 플로우 -->
 <section class="slide">
-  <div class="top"><span class="chip"><b>4</b>서비스 플로우 · 4개 중 핵심 플로우 1</span></div>
+  <div class="top"><span class="chip"><b>3</b>서비스 플로우 · 4개 중 핵심 플로우 1</span></div>
   <h1>팀에 합류하는 순간부터 첫 결과물을 공유하기까지, 다섯 화면이면 충분했다</h1>
   <div class="stage" style="flex:1;height:auto;padding:22px 26px;gap:0;align-items:stretch">
     <svg class="deco" viewBox="0 0 1080 40" width="1080" height="40" style="left:56px;top:22px" aria-hidden="true"><path d="M60 15 H1020" stroke="url(#gA)" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 10"/></svg>
@@ -366,7 +400,7 @@ svg text{font-family:inherit}
 
 <!-- 5 시연 -->
 <section class="slide">
-  <div class="top"><span class="chip"><b>5</b>시연 · 최종 목업</span></div>
+  <div class="top"><span class="chip"><b>4</b>시연 · 최종 목업</span></div>
   <h1>처음 받은 링크 하나로 조별과제를 시작할 수 있다</h1>
   <div class="grid">
     <div class="col think">
@@ -386,7 +420,7 @@ svg text{font-family:inherit}
 
 <!-- 6 사용성 평가 -->
 <section class="slide">
-  <div class="top"><span class="chip"><b>6</b>사용성 평가 · 두 번 평가했다</span></div>
+  <div class="top"><span class="chip"><b>5</b>사용성 평가 · 두 번 평가했다</span></div>
   <h1>연락 기능은 만들었지만, 사용자는 여전히 카카오톡을 찾았다</h1>
   <div style="flex:1;display:flex;flex-direction:column;gap:16px;min-height:0">
     <div class="evals">
@@ -422,7 +456,7 @@ svg text{font-family:inherit}
 
 <!-- 7 개선 ① -->
 <section class="slide">
-  <div class="top"><span class="chip"><b>7</b>개선 ① 연락 · 13개 중 11개 고침</span></div>
+  <div class="top"><span class="chip"><b>6</b>개선 ① 연락 · 13개 중 11개 고침</span></div>
   <h1>새로운 연락 방식을 강요하기보다, 익숙한 방식에 연결했다</h1>
   <div class="bacols" style="grid-template-columns:1fr 1fr">
     <div class="bacol">
@@ -439,7 +473,7 @@ svg text{font-family:inherit}
 
 <!-- 7 개선 ② -->
 <section class="slide">
-  <div class="top"><span class="chip"><b>7</b>개선 ② 처음 쓰는 사람이 멈춘 곳</span></div>
+  <div class="top"><span class="chip"><b>6</b>개선 ② 처음 쓰는 사람이 멈춘 곳</span></div>
   <h1>누르면 무슨 일이 생길지 보이게, 처음엔 내 일부터 보이게 했다</h1>
   <div class="bacols" style="grid-template-columns:1fr 1fr">
     <div class="bacol">
@@ -455,7 +489,7 @@ svg text{font-family:inherit}
 
 <!-- 7 개선 ③ -->
 <section class="slide">
-  <div class="top"><span class="chip"><b>7</b>개선 ③ 읽는 부담과 찾기</span></div>
+  <div class="top"><span class="chip"><b>6</b>개선 ③ 읽는 부담과 찾기</span></div>
   <h1>처음 보는 화면은 덜 읽어도 되게, 내 할 일은 바로 찾게 했다</h1>
   <div class="bacols" style="grid-template-columns:1fr 1fr 1fr;gap:18px">
     <div class="bacol">
@@ -477,7 +511,7 @@ svg text{font-family:inherit}
 <!-- 8 클로드 -->
 <section class="slide">
   <svg class="deco" viewBox="0 0 240 240" width="240" height="240" style="right:-70px;top:-80px" aria-hidden="true"><circle cx="120" cy="120" r="100" fill="#fff" opacity=".45"/><use href="#i-spark" x="60" y="60" width="120" height="120" style="stroke:#6C4FE8;stroke-opacity:.45;fill:none;stroke-width:1.6;stroke-linecap:round"/></svg>
-  <div class="top"><span class="chip"><b>8</b>클로드와 일한 방식 · 단계마다 나눈 일</span></div>
+  <div class="top"><span class="chip"><b>7</b>클로드와 일한 방식 · 단계마다 나눈 일</span></div>
   <h1 style="font-size:30px;max-width:1140px;margin-bottom:22px">클로드는 화면을 빠르게 만들었지만, 어떤 화면이 필요한지는 우리가 정해야 했다</h1>
   <div class="split">
     <div></div>
@@ -509,7 +543,7 @@ svg text{font-family:inherit}
 
 <!-- 9 돌아보기 -->
 <section class="slide">
-  <div class="top"><span class="chip"><b>9</b>돌아보기</span></div>
+  <div class="top"><span class="chip"><b>8</b>돌아보기</span></div>
   <h1>만드는 속도보다 중요한 것은 무엇을 왜 만드는지에 대한 판단이었다</h1>
   <div class="grid" style="flex:1;margin:0;grid-template-columns:1fr 1fr 270px;gap:24px;padding-bottom:20px">
     <div class="rf"><div class="hd"><span class="ic"><svg><use href="#i-bulb"/></svg></span><h2>배운 것</h2></div>
@@ -567,7 +601,7 @@ svg text{font-family:inherit}
     else if (e.key === 'End') show(slides.length - 1);
     else if (e.key === 'f' || e.key === 'F') { try { const r = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); if (r && r.catch) r.catch(() => {}); } catch (_) {} }
   });
-  addEventListener('click', e => { if (e.target.closest('a')) return; show(cur + (e.clientX > innerWidth / 2 ? 1 : -1)); });
+  addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); show(+g.dataset.go - 1); return; } if (e.target.closest('a')) return; show(cur + (e.clientX > innerWidth / 2 ? 1 : -1)); });
   const m = /^#s(\d+)$/.exec(location.hash);
   fit(); show(m ? +m[1] - 1 : 0); try { window.focus(); } catch (_) {}
 }
