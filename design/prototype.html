@@ -472,19 +472,11 @@ input[type="date"]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.6}
 .mp-row .val{font-size:13px;color:var(--text-2);white-space:nowrap}
 .mp-row .chev{color:#B4BACA}
 .mp-row.static{cursor:default}
-.mp-row.out{color:var(--red-text)}
-.mp-row.out > svg:first-child{color:var(--red-text)}
 .sw{position:relative;flex:none;width:46px;height:28px;border-radius:14px;background:#D3D8E3;transition:background .2s}
 .sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s}
 .mp-row[aria-checked="true"] .sw{background:var(--primary)}
 .mp-row[aria-checked="true"] .sw::after{transform:translateX(18px)}
 .mp-cap{padding:20px 20px 0;font-size:13px;font-weight:600;color:var(--text-2)}
-/* 17 로그인 */
-.login{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px}
-.login .logo{width:64px;height:64px}
-.login h1{margin:18px 0 6px;font-size:30px;font-weight:700}
-.login p{margin:0;color:var(--text-2);font-size:15px}
-.btn.kakao{background:#FEE500;border:none;color:#191600}
 
 /* 06 보드 아래 연장 소식: 알림 느낌 */
 .bnote{display:flex;flex-direction:column;gap:8px;padding:12px 0 14px;border-top:1px solid #EBEDF3}
@@ -501,8 +493,8 @@ input[type="date"]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.6}
 
 /* 클로버 색 (12/04 팀 요청): 올림 = 쨍한 초록, 내 차례 = 검정 대신 밝은 색 + 흰 화살표 */
 :root{--done:#16C25F;--done-ink:#0A8F43;--turn:#8FA6FF}
-/* 지남 = 더 쨍한 빨강 (12/04 팀 요청). 팀원 지남도 같은 빨강 (F13의 연한 색 대신) */
-:root{--sunday:#FF2442;--red-text:#E5132F;--late:#E5132F;--late-soft:#FF2442;--late-soft-ink:#E5132F}
+/* 내 지남 = 더 쨍한 빨강 (12/04 팀 요청). 팀원 지남은 F13대로 연한 색(--late-soft) 그대로 */
+:root{--sunday:#FF2442;--red-text:#E5132F;--late:#E5132F}
 .stamp.done{color:var(--done-ink)}
 </style>
 </head>
@@ -842,22 +834,29 @@ V.share = function(p){
 V.stages = function(p){
   var t = team(p.team), m = meIn(t), parts = t.openParts || (t.openParts = []);
   var myPart = m.partDraft != null ? m.partDraft : m.part;
-  var h = top(p.edit ? '단계와 파트 고치기' : (t.stages.length ? '이렇게 나눠 볼까요?' : '단계를 만들어 주세요'), esc(t.name) + ', 팀 마감 ' + longDate(t.due));
-  h += '<div class="scroll"><div class="sheet"><div class="sheet-h"><h2>단계 (모든 파트 공통)</h2></div><div class="pad" style="padding-top:4px"><p class="hint" style="margin:0 0 8px">' + (t.stages.length ? '' : '‘추가’로 단계를 만들어 주세요') + '</p>';
+  var h = top(p.part ? '내 파트 고르기' : p.edit ? '단계와 파트 고치기' : (t.stages.length ? '이렇게 나눠 볼까요?' : '단계를 만들어 주세요'), esc(t.name) + ', 팀 마감 ' + longDate(t.due));
+  /* F7: '파트 맡기'로 들어오면 내 파트를 맨 위에, 팀 전체 단계 편집은 접어 둠 */
+  var sh = '';
+  sh += '<div class="sheet"><div class="sheet-h"><h2>단계 (모든 파트 공통)</h2></div><div class="pad" style="padding-top:4px"><p class="hint" style="margin:0 0 8px">' + (t.stages.length ? '' : '‘추가’로 단계를 만들어 주세요') + '</p>';
   t.stages.forEach(function(s, i){
-    h += '<div style="display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:8px 0"><span class="numc">' + (i+1) + '</span><label class="sr" for="sn' + i + '">단계 ' + (i+1) + ' 이름</label><input class="field" style="flex:1 1 auto;min-width:0;height:44px;padding:0 10px;font-size:15px;font-weight:600" id="sn' + i + '" data-a="sname" maxlength="12" value="' + esc(s.label) + '"><label class="sr" for="sd' + i + '">' + esc(s.label) + ' 기한</label><input class="field" style="width:148px;height:44px;font-size:15px" type="date" id="sd' + i + '" data-a="sdate" data-i="' + i + '" value="' + iso(s.due) + '"><button class="iconbtn" data-a="sdel" data-i="' + i + '" aria-label="' + esc(s.label) + ' 단계 빼기">✕</button></div>';
+    sh += '<div style="display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:8px 0"><span class="numc">' + (i+1) + '</span><label class="sr" for="sn' + i + '">단계 ' + (i+1) + ' 이름</label><input class="field" style="flex:1 1 auto;min-width:0;height:44px;padding:0 10px;font-size:15px;font-weight:600" id="sn' + i + '" data-a="sname" maxlength="12" value="' + esc(s.label) + '"><label class="sr" for="sd' + i + '">' + esc(s.label) + ' 기한</label><input class="field" style="width:148px;height:44px;font-size:15px" type="date" id="sd' + i + '" data-a="sdate" data-i="' + i + '" value="' + iso(s.due) + '"><button class="iconbtn" data-a="sdel" data-i="' + i + '" aria-label="' + esc(s.label) + ' 단계 빼기">✕</button></div>';
   });
-  h += '<button class="btn small" style="margin-top:12px;padding:0 20px;height:44px;display:inline-flex;align-items:center;gap:6px;font-weight:600" data-a="sadd">+ 추가</button><p class="err" id="s-err" hidden></p></div></div>';
-  h += '<div class="sheet"><div class="sheet-h"><h2>파트</h2></div><div class="pad" style="padding-top:8px"><label class="label" for="mypart">내 파트</label><input class="field" id="mypart" placeholder="예: 4P 분석" value="' + esc(myPart) + '">';
-  if (parts.length) h += '<div class="chips" style="margin-top:8px">' + parts.map(function(x, i){ return '<button class="chip" data-a="ppick" data-i="' + i + '" aria-pressed="' + (myPart===x) + '">' + esc(x) + '</button>'; }).join('') + '</div>';
+  sh += '<button class="btn small" style="margin-top:12px;padding:0 20px;height:44px;display:inline-flex;align-items:center;gap:6px;font-weight:600" data-a="sadd">+ 추가</button><p class="err" id="s-err" hidden></p></div></div>';
+  var ph = '';
+  if (p.part) ph += '<div class="big" style="padding-top:4px"><p style="margin:0">내가 맡을 파트를 골라 주세요.</p></div>';
+  ph += '<div class="sheet">' + (p.part ? '' : '<div class="sheet-h"><h2>파트</h2></div>') + '<div class="pad" style="padding-top:' + (p.part ? 18 : 8) + 'px"><label class="label" for="mypart">내 파트</label><input class="field" id="mypart" placeholder="예: 4P 분석" value="' + esc(myPart) + '">';
+  if (parts.length) ph += '<div class="chips" style="margin-top:8px">' + parts.map(function(x, i){ return '<button class="chip" data-a="ppick" data-i="' + i + '" aria-pressed="' + (myPart===x) + '">' + esc(x) + '</button>'; }).join('') + '</div>';
   if (!p.edit){
-    h += '<label class="label" for="p-new" style="margin-top:20px">남은 파트 (들어온 사람이 맡아요)</label>';
-    if (parts.length) h += '<div style="margin-bottom:8px">' + parts.map(function(x, i){ return '<div style="display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:6px 0"><span style="flex:1 1 auto;font-size:15px">' + esc(x) + '</span><button class="iconbtn" data-a="pdel" data-i="' + i + '" aria-label="' + esc(x) + ' 파트 빼기">✕</button></div>'; }).join('') + '</div>';
-    h += '<div style="display:flex;gap:8px"><input class="field" id="p-new" placeholder="예: SWOT 분석"><button class="btn small" style="flex:none" data-a="padd">추가</button></div>';
-  } else {
-    
+    ph += '<label class="label" for="p-new" style="margin-top:20px">남은 파트 (들어온 사람이 맡아요)</label>';
+    if (parts.length) ph += '<div style="margin-bottom:8px">' + parts.map(function(x, i){ return '<div style="display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:6px 0"><span style="flex:1 1 auto;font-size:15px">' + esc(x) + '</span><button class="iconbtn" data-a="pdel" data-i="' + i + '" aria-label="' + esc(x) + ' 파트 빼기">✕</button></div>'; }).join('') + '</div>';
+    ph += '<div style="display:flex;gap:8px"><input class="field" id="p-new" placeholder="예: SWOT 분석"><button class="btn small" style="flex:none" data-a="padd">추가</button></div>';
   }
-  h += '</div></div></div>';
+  ph += '</div></div>';
+  if (p.part){
+    h += '<div class="scroll">' + ph + '<div class="sheet"><button class="line" data-a="showstages" aria-expanded="' + !!S.flags.showStages + '" style="padding:16px 20px"><span class="grow"><span class="t" style="font-size:15px">팀 단계와 기한</span><span class="s" style="display:block">' + esc(t.stages.map(function(x){ return x.label + ' ~' + md(x.due); }).join(' · ')) + '</span></span><span class="hint" style="margin:0;flex:none;white-space:nowrap">' + (S.flags.showStages ? '접기' : '고치기') + '</span></button></div>' + (S.flags.showStages ? sh : '') + '</div>';
+  } else {
+    h += '<div class="scroll">' + sh + ph + '</div>';
+  }
   h += p.edit ? '<div class="bar"><button class="btn primary grow" data-a="savestages" data-team="' + t.id + '">저장</button></div>' : '<div class="bar"><button class="btn primary grow" data-a="startteam" data-team="' + t.id + '">이대로 시작하기</button></div>';
   return h;
 };
@@ -891,7 +890,7 @@ V.team = function(p){
   var acks = (S.mine[t.id]||[]).filter(function(a){ return a.k==='ack'; });
   if (acks.length) h += '<button class="line ribbon" data-a="detail" data-team="' + t.id + '" data-m="' + acks[0].m + '"><span class="ic ack" style="width:28px;height:28px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800">✓</span><span class="grow">' + esc(acks[0].text) + (acks[0].note ? ' “' + esc(acks[0].note) + '”' : '') + '</span>' + IC.chev + '</button>';
   if (!m.part || S.flags.noPart){
-    h += '<div class="note warn"><b>아직 맡은 파트가 없어요.</b><div class="acts"><button class="btn small primary" data-a="editstages" data-team="' + t.id + '">파트 맡기</button></div></div>';
+    h += '<div class="note warn"><b>아직 맡은 파트가 없어요.</b><div class="acts"><button class="btn small primary" data-a="pickpart" data-team="' + t.id + '">파트 맡기</button></div></div>';
   }
   if (done === 0 && t.stages.length){
     var missing = t.size - t.members.length, first = t.stages[0], ghosts = '';
@@ -921,9 +920,22 @@ V.team = function(p){
   h += '<div class="tools tgrid"><button data-a="editstages" data-team="' + t.id + '"><span class="tic" style="--c:#3E5FD9">' + IC.stages + '</span>단계·파트</button><button data-a="files" data-team="' + t.id + '"><span class="tic" style="--c:#6C4FE8">' + IC.box + '</span>결과물</button><button data-a="contrib" data-team="' + t.id + '"><span class="tic" style="--c:#B3519E">' + IC.chart + '</span>기여 기록</button></div>';
   h += demoBar([['noPart','맡은 파트가 없을 때'],['allDone','내 칸을 다 올렸을 때']]);
   h += '</div>';
-  h += allDone ? '<div class="bar"><div class="note ok" style="margin:0;flex:1 1 auto">내 칸 다 올렸어요 ✓</div></div>' : '<div class="bar"><button class="btn grow" data-a="extend" data-team="' + t.id + '">연장</button><button class="btn primary grow2" data-a="upload" data-team="' + t.id + '">내 결과물 올리기</button></div>';
+  h += allDone ? '<div class="bar"><div class="note ok" style="margin:0;flex:1 1 auto">내 칸 다 올렸어요 ✓</div></div>' : '<div class="bar" style="flex-wrap:wrap"><p class="hint" style="flex:1 1 100%;margin:0 0 2px;text-align:center">마감 늘리기는 누구의 허락 없이 바로 바뀌어요</p><button class="btn grow" data-a="extend" data-team="' + t.id + '">마감 늘리기</button><button class="btn primary grow2" data-a="upload" data-team="' + t.id + '">내 결과물 올리기</button></div>';
   return h;
 };
+
+/* F8: 일정 조정 칸 (07, 07-c 같이 씀) */
+function reschedBox(t, m, mi, i, key){
+  var s = t.stages[i], dflt = addDays(cellDue(t, m, i) < TODAY ? TODAY : cellDue(t, m, i), cellDue(t, m, i) < TODAY ? 2 : 1); if (dflt > t.due) dflt = t.due;
+  return '<div class="inline"><label class="label" for="rs-date">‘' + esc(s.label) + '’ 새 기한</label><input class="field" type="date" id="rs-date" value="' + iso(dflt) + '"><p class="hint">~' + md(t.due) + ' · ' + esc(m.name) + '님에게만 카톡으로 알림</p><p class="err" id="rs-err" hidden>오늘 이후, 팀 마감 전 날짜를 골라 주세요.</p><div class="acts"><button class="btn small primary" data-a="doresched" data-team="' + t.id + '" data-m="' + mi + '" data-i="' + i + '">새 기한으로 바꾸기</button><button class="btn small" data-a="inlineclose">취소</button></div></div>';
+}
+/* F6: 기한 지난 팀원에게 카톡으로 물어보기 (문장이 채워진 채로) */
+function askBox(t, m, mi, i, key){
+  var s = t.stages[i];
+  if (S.flags.ask !== key) return '<button class="btn text small" style="margin-top:4px" data-a="ask" data-k="' + key + '">' + IC.share + ' 카톡으로 물어보기</button>';
+  var msg = m.name + '님, ‘' + s.label + '’ 어떻게 돼 가요? 바쁘면 일정 조정해도 괜찮고, 도울 일 있으면 말해 주세요!';
+  return '<div class="inline"><label class="label" for="ask-msg">' + esc(m.name) + '님에게 보낼 말</label><textarea class="field" id="ask-msg" maxlength="120" style="height:84px">' + esc(msg) + '</textarea><p class="hint">고쳐서 보내도 돼요. 카톡 개인 채팅으로 가요</p><div class="acts"><button class="btn small primary" data-a="asksend" data-name="' + esc(m.name) + '">카톡으로 보내기</button><button class="btn small" data-a="copymsg">복사</button><button class="btn small" data-a="inlineclose">취소</button></div></div>';
+}
 
 V.detail = function(p){
   var t = team(p.team), m = t.members[p.m], mine = m.name === S.me, col = colOf(t, p.m), anyFile = false;
@@ -947,7 +959,7 @@ V.detail = function(p){
       var notes = c.notes || {};
       Object.keys(notes).forEach(function(n){ h += '<p class="memo" style="margin-top:6px">' + esc(n) + ': “' + esc(notes[n]) + '”</p>'; });
       if (!mine && S.flags.checkOpen === key){
-        h += '<div class="inline"><label class="label" for="ck-note">한 줄 남기기 (선택)</label><div class="chips" style="margin-bottom:8px">' + ['방향 좋아요','분량 딱 맞아요','잘 봤어요'].map(function(x){ return '<button class="chip" data-a="cknote" data-v="' + x + '">' + x + '</button>'; }).join('') + '</div><input class="field" id="ck-note" maxlength="40" placeholder="안 써도 돼요"><div class="acts"><button class="btn small primary" data-a="check" data-team="' + t.id + '" data-m="' + p.m + '" data-i="' + i + '">확인했어요 보내기</button><button class="btn small" data-a="checkclose">취소</button></div></div>';
+        h += '<div class="inline"><label class="label" for="ck-note">한 줄 남기기 (선택)</label><div class="chips" style="margin-bottom:8px">' + ['방향 좋아요','분량 딱 맞아요','잘 봤어요'].map(function(x){ return '<button class="chip" data-a="cknote" data-v="' + x + '">' + x + '</button>'; }).join('') + '</div><input class="field" id="ck-note" maxlength="40" placeholder="안 써도 돼요"><p class="hint">보내면 ' + esc(m.name) + '님에게 카톡으로 가요</p><div class="acts"><button class="btn small primary" data-a="check" data-team="' + t.id + '" data-m="' + p.m + '" data-i="' + i + '">확인했어요 보내기</button><button class="btn small" data-a="checkclose">취소</button></div></div>';
       }
     } else if (c.s==='taken'){
       h += '<p class="memo">' + esc(m.name) + '님 대신 ' + esc(c.by) + '님이 이어서 맡았어요.</p>';
@@ -956,21 +968,23 @@ V.detail = function(p){
       if (mine) h += '<button class="btn small primary" style="margin-top:10px" data-a="upload" data-team="' + t.id + '" data-i="' + i + '">이 칸 올리기</button>';
     } else if (late){
       if (mine){
-        h += '<p class="memo">아직 결과물도 연장도 없어요.</p><div class="grid2" style="margin-top:12px"><button class="btn small" data-a="extend" data-team="' + t.id + '">연장</button><button class="btn small primary" data-a="upload" data-team="' + t.id + '" data-i="' + i + '">이 칸 올리기</button></div>';
+        h += '<p class="memo">아직 결과물도 연장도 없어요.</p><div class="grid2" style="margin-top:12px"><button class="btn small" data-a="extend" data-team="' + t.id + '">마감 늘리기</button><button class="btn small primary" data-a="upload" data-team="' + t.id + '" data-i="' + i + '">이 칸 올리기</button></div><p class="hint" style="margin:6px 0 0">마감 늘리기는 허락 없이 바로 바뀌어요</p>';
       } else {
         h += '<p class="memo">아직 결과물도 연장도 없어요. ' + md(addDays(cellDue(t,m,i),1)) + ' 팀에 알림 보냄</p>';
         if (S.flags.resched === key){
-          var dflt = addDays(TODAY, 2); if (dflt > t.due) dflt = t.due;
-          h += '<div class="inline"><label class="label" for="rs-date">‘' + esc(s.label) + '’ 새 기한</label><input class="field" type="date" id="rs-date" value="' + iso(dflt) + '"><p class="hint">~' + md(t.due) + ' · ' + esc(m.name) + '님에게만 알림</p><p class="err" id="rs-err" hidden>오늘 이후, 팀 마감 전 날짜를 골라 주세요.</p><div class="acts"><button class="btn small primary" data-a="doresched" data-team="' + t.id + '" data-m="' + p.m + '" data-i="' + i + '">새 기한으로 바꾸기</button><button class="btn small" data-a="inlineclose">취소</button></div></div>';
+          h += reschedBox(t, m, p.m, i, key);
         } else if (S.flags.takeover === key){
-          h += '<div class="inline"><p style="margin:0;font-size:15px;line-height:1.55"><b>‘' + esc(s.label) + '’를 이어서 맡을까요?</b><br></p><div class="acts"><button class="btn small primary" data-a="dotakeover" data-team="' + t.id + '" data-m="' + p.m + '" data-i="' + i + '">제가 맡을게요</button><button class="btn small" data-a="inlineclose">취소</button></div></div>';
+          h += '<div class="inline"><p style="margin:0;font-size:15px;line-height:1.55"><b>‘' + esc(s.label) + '’를 이어서 맡을까요?</b><br><span class="hint">' + esc(m.name) + '님에게는 카톡으로 따로 알리고, 팀에는 누가 맡는지만 알려요</span></p><div class="acts"><button class="btn small primary" data-a="dotakeover" data-team="' + t.id + '" data-m="' + p.m + '" data-i="' + i + '">제가 맡을게요</button><button class="btn small" data-a="inlineclose">취소</button></div></div>';
         } else {
-          h += '<div class="grid2" style="margin-top:12px"><button class="btn small" data-a="canhelp" data-team="' + t.id + '" data-m="' + p.m + '" data-i="' + i + '"' + (c.helped ? ' disabled' : '') + '>' + (c.helped ? '도울 수 있다고 알렸어요' : '도울 수 있어요') + '</button><button class="btn small primary" data-a="resched" data-k="' + key + '">일정 다시 잡기</button></div>';
-          h += '<button class="btn text small" style="margin-top:4px" data-a="takeover" data-k="' + key + '">이 단계 넘겨받기</button>';
+          h += '<div class="grid2" style="margin-top:12px"><button class="btn small" data-a="takeover" data-k="' + key + '">이어받기</button><button class="btn small primary" data-a="resched" data-k="' + key + '">일정 조정</button></div>';
+          h += askBox(t, m, p.m, i, key);
         }
       }
+    } else if (!mine && i === nextIdx(m) && c.s !== 'pre'){
+      if (S.flags.resched === key) h += reschedBox(t, m, p.m, i, key);
+      else h += '<div class="grid2" style="margin-top:12px"><button class="btn small" data-a="canhelp" data-team="' + t.id + '" data-m="' + p.m + '" data-i="' + i + '"' + (c.helped ? ' disabled' : '') + '>' + (c.helped ? '도울 수 있다고 알렸어요' : '도울 수 있어요') + '</button><button class="btn small primary" data-a="resched" data-k="' + key + '">일정 조정</button></div>';
     } else if (mine && i === nextIdx(m)){
-      h += '<div class="grid2" style="margin-top:12px"><button class="btn small" data-a="extend" data-team="' + t.id + '">연장</button><button class="btn small primary" data-a="upload" data-team="' + t.id + '" data-i="' + i + '">이 칸 올리기</button></div>';
+      h += '<div class="grid2" style="margin-top:12px"><button class="btn small" data-a="extend" data-team="' + t.id + '">마감 늘리기</button><button class="btn small primary" data-a="upload" data-team="' + t.id + '" data-i="' + i + '">이 칸 올리기</button></div><p class="hint" style="margin:6px 0 0">마감 늘리기는 허락 없이 바로 바뀌어요</p>';
     }
     h += '</div>';
   });
@@ -1036,7 +1050,7 @@ V.extend = function(p){
   var t = team(p.team), m = meIn(t);
   var f = S.flags.extend || (S.flags.extend = {days:1, reason:'', memo:''});
   var x = extendInfo(t, m), i = x.i;
-  var h = top('연장', '‘' + esc(t.stages[i].label) + '’ 칸, 지금 기한 ' + md(x.base) + ' (' + dday(x.base) + ')');
+  var h = top('마감 늘리기', '‘' + esc(t.stages[i].label) + '’ 칸, 지금 기한 ' + md(x.base) + ' (' + dday(x.base) + ')');
   h += '<div class="scroll">';
   if (x.late) h += '<div class="note warn"><b>기한(' + md(x.base) + ')이 지났어요.</b></div>';
   if (x.already) h += '<div class="note warn"><b>이미 ' + x.already + '일 연장했어요.</b><br>~' + md(t.due) + '까지만</div>';
@@ -1048,9 +1062,9 @@ V.extend = function(p){
   ['알바·일정 겹침','다른 과제 마감','막혔어요, 도움 필요','몸이 안 좋아요'].forEach(function(r){ h += '<button class="chip" data-a="ereason" data-v="' + r + '" aria-pressed="' + (f.reason===r) + '">' + r + '</button>'; });
   h += '</div><label class="label" for="e-memo" style="margin-top:18px">덧붙일 말 (선택)</label><textarea class="field" id="e-memo" placeholder="예: 월요일 밤까지 올릴게요">' + esc(f.memo) + '</textarea><p class="err" id="e-err" hidden>사유를 골라 주세요.</p></div></div>';
   var preview = x.help ? '다음 화면에서 팀에 도움을 요청해요.' : S.me + '님이 ‘' + t.stages[i].label + '’ 칸을 ' + f.days + '일 연장 · ' + (f.reason || '사유') + ' (새 기한 ' + dueTime(x.nd) + ')';
-  h += '<div class="sheet"><div class="pad"><div class="hint" style="margin:0 0 8px">팀에 이렇게 보여요 · 허락 없이 바로 바뀌어요</div><div class="kakao">' + esc(preview) + '</div></div></div>';
+  h += '<div class="sheet"><div class="pad"><div class="hint" style="margin:0 0 8px">팀원들에게 카톡으로 이렇게 가요 · 허락 없이 바로 바뀌어요</div><div class="kakao">' + esc(preview) + '</div></div></div>';
   h += demoBar([['demoExt','이미 한 번 연장했을 때'],['demoLate','기한이 이미 지났을 때']]);
-  h += '</div><div class="bar"><button class="btn primary grow" data-a="doextend" data-team="' + t.id + '">' + (x.help ? '다음: 도움 요청' : '연장하고 팀에 알리기') + '</button></div>';
+  h += '</div><div class="bar"><button class="btn primary grow" data-a="doextend" data-team="' + t.id + '">' + (x.help ? '다음: 도움 요청' : '마감 늘리고 팀에 알리기') + '</button></div>';
   return h;
 };
 
@@ -1060,35 +1074,29 @@ V.help = function(p){
   var h = top('도움 요청', '‘' + esc(lab) + '’ 칸, ' + esc(m.part || ''));
   h += '<div class="scroll"><div class="note warn">' + (x.over ? '<b>연장하면 팀 마감(' + md(t.due) + ')을 넘겨요.</b>' : '<b>막혔으면 팀에 알려요</b>') + '</div>';
   h += '<div class="sheet"><div class="pad"><label class="label" for="h-memo">어디서 막혔나요? (선택)</label><textarea class="field" id="h-memo" placeholder="예: 가격 자료 출처를 어디까지 넣을지 모르겠어요">' + esc(f.memo) + '</textarea></div></div>';
-  h += '<div class="sheet"><div class="pad"><div class="hint" style="margin:0 0 8px">팀 알림에는 이렇게 보여요</div><div class="kakao">' + esc(S.me) + '님이 ' + esc(lab) + '에 도움이 필요해요 · ' + esc(why) + '</div></div></div></div>';
+  h += '<div class="sheet"><div class="pad"><div class="hint" style="margin:0 0 8px">팀원들에게 카톡으로 이렇게 가요</div><div class="kakao">' + esc(S.me) + '님이 ' + esc(lab) + '에 도움이 필요해요 · ' + esc(why) + '</div></div></div></div>';
   h += '<div class="bar"><button class="btn primary grow" data-a="dohelp" data-team="' + t.id + '">도움 요청 보내기</button></div>';
   return h;
 };
 
-/* 16 내 정보 (오른쪽 위 이름 버튼). 로그인·로그아웃, 알림, 이름 바꾸기 */
+/* 16 내 정보 (오른쪽 위 이름 버튼). 알림, 이름 바꾸기. 계정 로그인은 없음: 팀 링크로 초대하고 초대받아 들어옴 */
 function myStats(){ var up = 0, late = 0; myTeams().forEach(function(t){ var m = meIn(t); m.cells.forEach(function(c, i){ if (c.s==='done') up++; else if (c.s!=='taken' && isLate(t,m,i)) late++; }); }); return {teams:myTeams().length, up:up, late:late}; }
 V.me = function(){
   var st = myStats(), n = S.notif;
   var sw = function(k, label, icon){ return '<button class="mp-row" role="switch" aria-checked="' + !!n[k] + '" data-a="mtoggle" data-k="' + k + '">' + icon + '<span class="grow">' + label + '</span><span class="sw" aria-hidden="true"></span></button>'; };
   var h = top('내 정보');
   h += '<div class="scroll" style="padding-bottom:32px">';
-  h += '<div class="mp-card"><button class="mp-prof" data-a="rename" aria-label="이름 바꾸기, 지금 ' + esc(S.me) + '">' + av(S.me, PERSONA_COL[S.me]) + '<span class="grow"><span class="nm">' + esc(S.me) + '</span><span class="sb" style="display:block">카카오로 로그인됨</span></span>' + IC.chev + '</button>';
+  h += '<div class="mp-card"><button class="mp-prof" data-a="rename" aria-label="이름 바꾸기, 지금 ' + esc(S.me) + '">' + av(S.me, PERSONA_COL[S.me]) + '<span class="grow"><span class="nm">' + esc(S.me) + '</span><span class="sb" style="display:block">이 기기에서 쓰는 이름</span></span>' + IC.chev + '</button>';
   h += '<div class="mp-stats"><div><span>조별과제</span><b>' + st.teams + '개</b></div><div><span>올린 칸</span><b>' + st.up + '칸</b></div><div><span>지난 칸</span><b' + (st.late ? ' class="red"' : '') + '>' + st.late + '칸</b></div></div></div>';
   h += '<div class="mp-cap">계정</div><div class="mp-card"><button class="mp-row" data-a="rename">' + IC.pen + '<span class="grow">이름 바꾸기</span><span class="val">' + esc(S.me) + '</span>' + IC.chev + '</button></div>';
   h += '<div class="mp-cap">알림</div><div class="mp-card">' + sw('due', '마감 하루 전 알림', IC.bell) + sw('team', '팀원이 올리면 알림', IC.user) + sw('kakao', '카톡으로도 받기', IC.chat) + '</div>';
   h += '<div class="mp-cap">서비스</div><div class="mp-card"><button class="mp-row" data-a="replayonb">' + IC.book + '<span class="grow">사용 방법 다시 보기</span>' + IC.chev + '</button><div class="mp-row static">' + IC.info + '<span class="grow">버전 정보</span><span class="val">최신 버전</span></div></div>';
-  h += '<div class="mp-card" style="margin-top:20px"><button class="mp-row out" data-a="logout">' + IC.out + '<span class="grow">로그아웃</span></button></div>';
   return h + '</div>';
 };
 V.rename = function(){
   var h = top('이름 바꾸기');
   h += '<div class="scroll"><div class="sheet"><div class="pad"><label class="label" for="nm-in">이름</label><input class="field" id="nm-in" maxlength="10" value="' + esc(S.me) + '" autocomplete="name"><p class="hint">팀원에게 이 이름으로 보여요</p><p class="err" id="nm-err" hidden>이름을 입력해 주세요.</p></div></div></div>';
   return h + '<div class="bar"><button class="btn primary grow" data-a="savename">저장</button></div>';
-};
-/* 17 로그인 (로그아웃 뒤) */
-V.login = function(){
-  var h = '<div class="scroll" style="display:flex;flex-direction:column"><div class="login"><span class="logo" aria-hidden="true"></span><h1>Baton</h1><p>조별과제, 어디까지 했는지 한눈에</p></div></div>';
-  return h + '<div class="bar" style="flex-direction:column"><button class="btn kakao grow" style="width:100%" data-a="login">카카오로 로그인</button><button class="btn grow" style="width:100%" data-a="login">학교 이메일로 로그인</button></div>';
 };
 function renameMe(nm){
   var old = S.me; if (nm === old) return;
@@ -1114,7 +1122,7 @@ V.alerts = function(p){
       mineA.forEach(function(a){
         if (a.k==='ack'){ h += '<div class="alert"><span class="ic ack">✓</span><div class="body"><p>' + esc(a.text) + (a.note ? ' “' + esc(a.note) + '”' : '') + '</p><span class="when">' + esc(a.when) + '</span><div class="acts"><button class="btn small" data-a="detail" data-team="' + t.id + '" data-m="' + a.m + '">내 파트 보기</button></div></div></div>'; return; }
         if (a.k==='info'){ h += '<div class="alert"><span class="ic ext" style="font-size:12px">기한</span><div class="body"><p>' + esc(a.text) + '</p><span class="when">' + esc(a.when) + '</span></div></div>'; return; }
-        h += '<div class="alert"><span class="ic me">D-1</span><div class="body"><p><b>' + esc(a.text) + '</b></p>' + (a.sub ? '<div class="hint" style="margin:0 0 6px">' + esc(a.sub) + '</div>' : '') + '<span class="when">' + esc(a.when) + '</span><div class="acts"><button class="btn small" data-a="extend" data-team="' + t.id + '">연장</button><button class="btn small primary" data-a="upload" data-team="' + t.id + '"' + (a.stage != null ? ' data-i="' + a.stage + '"' : '') + '>내 결과물 올리기</button></div></div></div>';
+        h += '<div class="alert"><span class="ic me">D-1</span><div class="body"><p><b>' + esc(a.text) + '</b></p>' + (a.sub ? '<div class="hint" style="margin:0 0 6px">' + esc(a.sub) + '</div>' : '') + '<span class="when">' + esc(a.when) + '</span><div class="acts"><button class="btn small" data-a="extend" data-team="' + t.id + '">마감 늘리기</button><button class="btn small primary" data-a="upload" data-team="' + t.id + '"' + (a.stage != null ? ' data-i="' + a.stage + '"' : '') + '>내 결과물 올리기</button></div><p class="hint" style="margin:6px 0 0">마감 늘리기는 허락 없이 바로 바뀌어요</p></div></div>';
       });
       h += '</div>';
     }
@@ -1285,7 +1293,7 @@ V.errupload = function(p){
 };
 
 /* ───────── 렌더 ───────── */
-var SID_NAME = {'00':'온보딩','01':'홈 · 내 팀 목록','02':'팀 만들기','03':'링크 공유','04':'링크로 들어오기','05':'단계·파트 정하기','06':'팀 진행','06-b':'올린 직후','07':'팀원 파트 · 결과물 보기','07-b':'내 파트','07-c':'기한 지남 팀원','08':'결과물 올리기','09':'연장','09-b':'도움 요청','10':'알림 · 팀 알림','10-b':'알림 · 나에게만','11':'빈 상태','12-A':'오류 · 잘못된 링크','12-B':'오류 · 업로드 실패','14':'결과물 모아보기','15':'기여 기록','15-b':'기여 기록 한눈에 보기','16':'내 정보','16-b':'이름 바꾸기','17':'로그인'};
+var SID_NAME = {'00':'온보딩','01':'홈 · 내 팀 목록','02':'팀 만들기','03':'링크 공유','04':'링크로 들어오기','05':'단계·파트 정하기','06':'팀 진행','06-b':'올린 직후','07':'팀원 파트 · 결과물 보기','07-b':'내 파트','07-c':'기한 지남 팀원','08':'결과물 올리기','09':'마감 늘리기','09-b':'도움 요청','10':'알림 · 팀 알림','10-b':'알림 · 나에게만','11':'빈 상태','12-A':'오류 · 잘못된 링크','12-B':'오류 · 업로드 실패','14':'결과물 모아보기','15':'기여 기록','15-b':'기여 기록 한눈에 보기','16':'내 정보','16-b':'이름 바꾸기'};
 function screenId(){
   var c = S.cur, p = c.p || {}, t = p.team ? team(p.team) : null;
   switch (c.name){
@@ -1296,7 +1304,7 @@ function screenId(){
     case 'alerts': return p.tab === 'mine' ? '10-b' : '10';
     case 'errlink': return '12-A'; case 'errupload': return '12-B';
     case 'files': return '14'; case 'contrib': return '15'; case 'cchart': return '15-b';
-    case 'me': return '16'; case 'rename': return '16-b'; case 'login': return '17';
+    case 'me': return '16'; case 'rename': return '16-b';
   }
   return '';
 }
@@ -1463,18 +1471,20 @@ document.addEventListener('click', function(e){
     case 'cknote': document.getElementById('ck-note').value = d.v; break;
     case 'reupload': S.flags.upload = null; go('upload', {team:d.team, i:+d.i, re:true}); break;
     case 'uwip': saveUpload(); S.flags.upload.st = d.v; render(); break;
-    case 'canhelp': { var mh = t.members[+d.m], chh = mh.cells[+d.i]; chh.helped = true; render(); toast(mh.name + '님에게만 ‘팀원 1명이 ' + t.stages[+d.i].label + '를 도울 수 있대요’라고 알렸어요. 누가 눌렀는지는 안 보여요.'); break; }
-    case 'resched': S.flags.resched = d.k; S.flags.takeover = null; render(); break;
-    case 'takeover': S.flags.takeover = d.k; S.flags.resched = null; render(); break;
-    case 'inlineclose': S.flags.resched = null; S.flags.takeover = null; render(); break;
+    case 'canhelp': { var mh = t.members[+d.m], chh = mh.cells[+d.i]; chh.helped = true; render(); toast(mh.name + '님에게만 ‘팀원 1명이 ' + t.stages[+d.i].label + '를 도울 수 있대요’라고 카톡으로 보냈어요. 누가 눌렀는지는 안 보여요.'); break; }
+    case 'resched': S.flags.resched = d.k; S.flags.takeover = null; S.flags.ask = null; render(); break;
+    case 'takeover': S.flags.takeover = d.k; S.flags.resched = null; S.flags.ask = null; render(); break;
+    case 'ask': S.flags.ask = d.k; S.flags.resched = null; S.flags.takeover = null; render(); var am = document.getElementById('ask-msg'); if (am) am.focus(); break;
+    case 'asksend': S.flags.ask = null; render(); toast(d.name + '님에게 카톡으로 보냈어요. 시연이라 카톡은 열리지 않아요.'); break;
+    case 'inlineclose': S.flags.resched = null; S.flags.takeover = null; S.flags.ask = null; render(); break;
     case 'doresched': {
       var rv = document.getElementById('rs-date').value, rd = rv ? fromIso(rv) : null;
       if (!rd || rd <= TODAY || rd > t.due){ document.getElementById('rs-err').hidden = false; return; }
       var mr = t.members[+d.m], lr = t.stages[+d.i].label;
       mr.cells[+d.i] = {s:'ext', due:rd, reason:'일정 다시 잡음', days:0};
-      (S.teamAlerts[t.id] = S.teamAlerts[t.id] || []).unshift({k:'ext', text:mr.name + '님의 ‘' + lr + '’ 기한을 ' + md(rd) + '로 다시 잡았어요.', when:'방금'});
+      (S.teamAlerts[t.id] = S.teamAlerts[t.id] || []).unshift({k:'ext', text:mr.name + '님의 ‘' + lr + '’ 기한을 ' + md(rd) + '로 조정했어요.', when:'방금'});
       S.flags.resched = null;
-      resetTo([['home'], ['team', {team:t.id, note:'<b>‘' + esc(lr) + '’ 새 기한을 ' + esc(dueTime(rd)) + '로 잡았어요.</b><br>' + esc(mr.name) + '님에게만 새 기한을 알렸어요.'}]]);
+      resetTo([['home'], ['team', {team:t.id, note:'<b>‘' + esc(lr) + '’ 새 기한을 ' + esc(dueTime(rd)) + '로 조정했어요.</b><br>' + esc(mr.name) + '님에게만 카톡으로 새 기한을 보냈어요.'}]]);
       if (S.scen && S.scen.id==='D') finish(); renderGuide();
       break; }
     case 'dotakeover': {
@@ -1482,13 +1492,13 @@ document.addEventListener('click', function(e){
       mt.cells[+d.i] = {s:'taken', by:S.me};
       (S.teamAlerts[t.id] = S.teamAlerts[t.id] || []).unshift({k:'help', text:S.me + '님이 ' + (mt.part || '') + ' ‘' + lt + '’를 이어서 맡아요.', when:'방금'});
       S.flags.takeover = null;
-      resetTo([['home'], ['team', {team:t.id, note:'<b>‘' + esc(lt) + '’를 이어서 맡았어요.</b><br>' + esc(mt.name) + '님에게는 나에게만 알림으로, 팀에는 누가 맡는지만 알렸어요.'}]]);
+      resetTo([['home'], ['team', {team:t.id, note:'<b>‘' + esc(lt) + '’를 이어서 맡았어요.</b><br>' + esc(mt.name) + '님에게는 카톡으로 따로 보냈고, 팀에는 누가 맡는지만 알렸어요.'}]]);
       break; }
     case 'dohelp': {
       var th = team(d.team), mhp = meIn(th), xh = extendInfo(th, mhp), fh = S.flags.extend || {reason:'막혔어요, 도움 필요'}, hm = document.getElementById('h-memo').value.trim(), why = fh.reason === '막혔어요, 도움 필요' ? '막혔어요' : fh.reason;
       S.teamAlerts[th.id].unshift({k:'help', text:S.me + '님이 ' + th.stages[xh.i].label + '에 도움이 필요해요 · ' + why + (hm ? ' “' + hm + '”' : ''), when:'방금'});
       S.flags.extend = null;
-      resetTo([['home'], ['team', {team:th.id, note:'<b>팀에 도움을 요청했어요.</b><br>팀 알림에 한 번 올라갔어요.'}]]);
+      resetTo([['home'], ['team', {team:th.id, note:'<b>팀원들에게 카톡으로 도움을 요청했어요.</b><br>Baton 팀 알림에도 남아요.'}]]);
       if (S.scen && S.scen.id==='C') finish(); renderGuide();
       break; }
     case 'openteam': go('team', {team:d.id}); break;
@@ -1497,8 +1507,6 @@ document.addEventListener('click', function(e){
     case 'savename': { var nin = document.getElementById('nm-in'), nv = nin.value.trim(); if (!nv){ document.getElementById('nm-err').hidden = false; nin.focus(); break; } renameMe(nv); back(); toast('이름을 바꿨어요.'); break; }
     case 'mtoggle': S.notif[d.k] = !S.notif[d.k]; render(); var tg = document.querySelector('[data-a="mtoggle"][data-k="' + d.k + '"]'); if (tg) tg.focus(); break;
     case 'replayonb': go('onboard', {i:0, replay:1}); break;
-    case 'logout': resetTo([['login']]); break;
-    case 'login': resetTo([['home']]); toast('로그인했어요.'); break;
     case 'create': S.flags.create = null; go('create'); break;
     case 'ctype': S.flags.create.type = d.v; S.flags.create.name = document.getElementById('c-name').value; S.flags.create.due = document.getElementById('c-due').value; render(); break;
     case 'docreate': {
@@ -1518,6 +1526,8 @@ document.addEventListener('click', function(e){
     case 'sdel': { t = team(S.cur.p.team); collectStages(t); keepPart(t); t.stages.splice(+d.i, 1); t.members.forEach(function(m){ m.cells.splice(+d.i, 1); }); render(); break; }
     case 'sadd': { t = team(S.cur.p.team); collectStages(t); keepPart(t); var last = t.stages.length ? t.stages[t.stages.length-1].due : TODAY; var nd = addDays(last, 1); if (nd >= t.due) nd = addDays(t.due, -1); t.stages.push({label:t.custom ? (t.stages.length+1) + '단계' : '새 단계', due:nd}); t.members.forEach(function(m){ m.cells.push({s:'todo'}); }); render(); break; }
     case 'editstages': go('stages', {team:d.team, edit:true}); break;
+    case 'pickpart': S.flags.showStages = false; go('stages', {team:d.team, edit:true, part:true}); break;
+    case 'showstages': t = team(S.cur.p.team); keepPart(t); if (S.flags.showStages && !collectStages(t)) return; S.flags.showStages = !S.flags.showStages; render(); break;
     case 'files': go('files', {team:d.team}); break;
     case 'contrib': S.flags.roleEdit = null; go('contrib', {team:d.team}); break;
     case 'cchart': go('cchart', {team:d.team, view:'chart'}); break;
@@ -1553,7 +1563,7 @@ document.addEventListener('click', function(e){
     case 'detail': go('detail', {team:d.team, m:+d.m}); break;
     case 'dl': { if (S.flags.broken){ S.flags.brokenAt = d.m + '-' + d.i; render(); toast(t.members[+d.m].name + '님에게 다시 올려 달라고 알렸어요'); break; } var dm = t.members[+d.m]; download(dm.cells[+d.i].file, fileText(t, dm, +d.i)); break; }
     case 'openlink': { var lk = t.members[+d.m].cells[+d.i].link; if (S.flags.broken){ S.flags.brokenAt = d.m + '-' + d.i; render(); toast(t.members[+d.m].name + '님에게 다시 올려 달라고 알렸어요'); break; } try { window.open(lk.indexOf('http') === 0 ? lk : 'https://' + lk, '_blank', 'noopener'); } catch (er) {} break; }
-    case 'check': { var c = t.members[+d.m].cells[+d.i], cn = (document.getElementById('ck-note') || {}).value; cn = (cn || '').trim(); if (c.checks.indexOf(S.me) < 0) c.checks.push(S.me); if (cn){ c.notes = c.notes || {}; c.notes[S.me] = cn; } S.flags.checkOpen = null; render(); toast(t.members[+d.m].name + '님에게 ‘확인했어요’' + (cn ? '와 한 줄이' : '가') + ' 보여요'); break; }
+    case 'check': { var c = t.members[+d.m].cells[+d.i], cn = (document.getElementById('ck-note') || {}).value; cn = (cn || '').trim(); if (c.checks.indexOf(S.me) < 0) c.checks.push(S.me); if (cn){ c.notes = c.notes || {}; c.notes[S.me] = cn; } S.flags.checkOpen = null; render(); toast(t.members[+d.m].name + '님에게 ‘확인했어요’' + (cn ? '와 한 줄을' : '를') + ' 카톡으로 보냈어요'); break; }
     case 'alerts': go('alerts', {team:d.team, tab:'team'}); break;
     case 'tab': S.cur.p.tab = d.v; render(); break;
     case 'reshare': go('share', {team:d.team, again:true}); break;
@@ -1597,7 +1607,7 @@ document.addEventListener('click', function(e){
       if (S.mine[tx.id]) S.mine[tx.id] = S.mine[tx.id].filter(function(x){ return x.stage !== ix; });
       (S.mine[tx.id] = S.mine[tx.id] || []).unshift({k:'info', text:'‘' + lab + '’ 새 기한 ' + dueTime(ndx) + ' 6시간 전에 다시 알려 드릴게요.', when:'방금'});
       S.flags.extend = null; S.flags.demoExt = false; S.flags.demoLate = false;
-      resetTo([['home'], ['team', {team:tx.id, note:'<b>팀에 알렸어요.</b><br>새 기한 ' + esc(dueTime(ndx)) + ' · 6시간 전에 다시 알려 드릴게요.'}]]);
+      resetTo([['home'], ['team', {team:tx.id, note:'<b>팀원들에게 카톡으로 알렸어요.</b><br>새 기한 ' + esc(dueTime(ndx)) + ' · 6시간 전에 다시 알려 드릴게요.'}]]);
       if (S.scen && S.scen.id==='C'){ advance('team'); finish(); } renderGuide();
       break; }
   }
